@@ -1,0 +1,23 @@
+# Real searches live outside this public repository.
+/private/
+/applications/
+/coordination/
+/criteria/
+/resumes/
+/schedules/
+/archive/
+/reports/
+.env*
+*.key
+*.pem
+*.log
+*.pdf
+*.doc*
+*.rtf
+*.odt
+*.csv
+*.xlsx
+*.sqlite*
+*.zip
+node_modules/
+.DS_Store

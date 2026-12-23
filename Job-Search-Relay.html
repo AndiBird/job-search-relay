@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Job Search Relay · @AndiBird</title>
+<style>
+:root{--ink:#132f2c;--accent:#016757;--sub:#526864;--line:#d9e1da;--paper:#f7f8f2;--white:#fff;--mint:#def4e6;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button,select,input[type=range],input[type=checkbox]{cursor:pointer}button{background:none;border:none;padding:0}
+:focus-visible{outline:3px solid #5275bb;outline-offset:4px}button:active{transform:translateY(1px)}.wrap{width:min(1112px,92%);margin:auto}
+nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap,.brand,.flex,.action,.langs,.mark,.switch,.label,.row,.status,footer{display:flex;align-items:center}
+nav .wrap,.flex,footer{justify-content:space-between;gap:14px}nav .wrap{min-height:77px}.brand{gap:12px;letter-spacing:-.65px;font-size:20px;font-weight:720}.mark{width:37px;height:37px;background:var(--ink);border-radius:12px;justify-content:center}
+.action{justify-content:center;gap:14px;font-size:14px;font-weight:650;border-radius:9px;padding:12px 17px;color:white;background:var(--ink)}.action:hover{background:#065447}.langs{padding:3px;border-radius:10px;background:#f1f3ee}.langs button{width:39px;height:32px;border-radius:7px;font:bold 12px var(--mono);color:#45635b}.langs [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #0b3b301c}
+.hero{padding:39px 0 29px}.label{font:700 11px/1.45 var(--mono);letter-spacing:1.35px;color:var(--accent);text-transform:uppercase;gap:8px}.dot{background:#14836d;box-shadow:0 0 0 4px #d9eee3;width:7px;height:7px;border-radius:50%;margin:0 5px 0 4px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(42px,5vw,64px)/1.04 Georgia,serif;letter-spacing:-2.5px;margin:14px 0 12px}em{color:var(--accent)}.hero p{color:var(--sub);font-size:16px}
+main{display:grid;grid-template-columns:286px minmax(0,1fr);align-items:start;gap:24px}aside,.list{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.pad{padding:23px}.section{padding:20px 0;border-top:1px solid var(--line)}.section:last-child{padding-bottom:0}
+h2{font-size:19px;letter-spacing:-.4px}#reset,.under{font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px}.profile{color:var(--sub);margin:10px 0 20px;font-size:14px}
+output{font-size:26px;letter-spacing:-.75px;font-weight:650;font-variant-numeric:tabular-nums;display:block;margin:5px 0 6px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0;display:block}.ticks{font:11px var(--mono);color:var(--sub);margin-top:7px}.switch{justify-content:space-between;gap:14px;font-size:14px;cursor:pointer}.switch+.switch{margin-top:17px}.switch input{flex:none;appearance:none;width:36px;height:21px;border-radius:15px;background:#a2b1ac;margin:0;padding:3px}.switch input:before{content:"";display:block;width:15px;height:15px;background:white;border-radius:100%}.switch input:checked{background:var(--accent)}.switch input:checked:before{margin-left:auto}
+.note{background:#e8f0e9;color:#34584c;padding:18px 22px;font-size:13px}.note b{display:block;color:#1d4b3e;margin:0 0 3px}
+.top{padding:17px 22px;background:#fff}.top small{font:12px var(--mono);color:var(--sub)}.row{width:100%;text-align:left;border-top:1px solid var(--line);gap:14px;padding:15px 22px;min-height:78px}.row:hover{background:#fafbf8}.initials{display:grid;place-items:center;flex:none;height:42px;width:42px;border-radius:13px;font-size:14px;font-weight:700;letter-spacing:-.4px}.i0,.i1{color:#00534c;background:#d3ebe1}.i2{color:#305887;background:#e0ecf7}.i3{color:#8b4e2b;background:#f8e6d5}.i4{color:#484888;background:#e7e8fa}.i5{color:#61563b;background:#eee8d4}
+.summary{flex:1;min-width:0}.summary strong{font-size:16px;letter-spacing:-.3px}.summary small{display:block;color:var(--sub);font-size:13px;margin-top:2px}.identifier{font:11px var(--mono);color:var(--sub);margin-left:7px;white-space:nowrap}
+.status{font-size:12px;font-weight:600;line-height:1.4;gap:6px;background:#eef0ed;color:#51625e;border-radius:50px;padding:5px 11px;justify-content:center}
+.status:before{content:'';border-radius:50%;width:6px;height:6px;background:currentColor}
+.shortlist{background:var(--mint);color:#036448}.review{color:#875300;background:#fcf1d6}.risk{color:#a03629;background:#ffebe5}.hold{background:#e9eafa;color:#51428a}
+.symbol{font-size:20px;color:var(--sub);width:16px;text-align:center}.row[aria-expanded=true]{padding-bottom:10px;background:#f5fbf6}.explain{padding:0 56px 18px 78px;font-size:14px;color:#36584e;background:#f5fbf6}.explain p+p{margin-top:7px}.explain b{color:#134c3f}
+footer{font-size:12px;color:var(--sub);padding:26px 0 30px}footer strong{color:var(--ink)}
+dialog{margin:auto;border:1px solid var(--line);width:min(92vw,540px);border-radius:21px;padding:28px;color:var(--ink);box-shadow:0 20px 65px #152f2930}dialog::backdrop{background:#0b282777}dialog h2{font-size:24px}#close{font-size:25px;line-height:1;width:32px;height:32px;background:var(--paper);border-radius:50%}dialog p,dialog label{font-size:14px;display:block;margin:14px 0;color:var(--sub)}dialog select,dialog textarea{display:block;width:100%;border-radius:9px;background:var(--paper);border:1px solid #bacdc3;margin:6px 0;padding:12px;font-size:15px;color:var(--ink)}dialog textarea{height:198px;resize:vertical}dialog .action{width:100%}#copied{display:block;text-align:center;font-size:13px;color:var(--accent);margin-top:6px}
+@media(max-width:900px){main{grid-template-columns:238px minmax(0,1fr);gap:16px}.pad,.top{padding:17px}.row{padding:14px;gap:10px}.explain{padding:0 22px 14px 66px}.summary small{font-size:12px}.identifier{display:none}.brand{font-size:18px}}
+@media(max-width:730px){main{grid-template-columns:1fr}.wrap{width:92%}nav .wrap{min-height:65px}.brand{gap:8px;font-size:16px}.mark{width:31px;height:31px;border-radius:9px}.mark svg{width:22px}.flex{gap:9px}.langs button{height:28px;width:31px}.action{padding:10px;gap:6px;font-size:13px}#start svg{display:none}.hero{padding:24px 0 19px}.hero p{font-size:14px}h1{letter-spacing:-1.5px;font-size:39px;margin:10px 0}.section{padding:13px 0}.profile{margin:5px 0 12px}.note{display:none}.switch+.switch{margin-top:9px}.section output{font-size:23px}.row{display:grid;grid-template-columns:38px 1fr 18px;gap:4px 9px}.initials{height:36px;width:36px}.summary strong{font-size:15px}.status{grid-column:2;justify-self:start;font-size:11px;padding:3px 8px}.symbol{grid-column:3;grid-row:1/3}.identifier{display:inline}.explain{padding:0 16px 14px 61px}.top small{font-size:11px}.top h2,h2{font-size:17px}footer{flex-wrap:wrap;gap:5px}dialog{padding:18px}}
+@media(max-width:420px){.brand{font-size:15px}.langs button{width:25px}.action{font-size:12px}nav .wrap,nav .flex{gap:5px}.top h2{font-size:16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="brand"><span class="mark"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32" fill="none"><path d="M4 22h6c8 0 5-13 13-13h4M21 3l6 6-6 6" stroke="#AFF4CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="22" r="4" fill="#fff"/></svg></span>Job Search Relay</div>
+<div class="flex"><div class="langs"><button id="es" lang="es" aria-label="Español">ES</button><button id="en" lang="en" aria-label="English">EN</button></div>
+<button class="action" id="start"><span data-t="start"></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 10h14M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></nav>
+<div class="wrap">
+<header class="hero"><div class="label"><span class="dot"></span><span data-t="sample"></span></div>
+<h1><span data-t="lead"></span> <em id="headline" aria-live="polite"></em></h1><p data-t="sub"></p></header>
+<main>
+<aside><div class="pad">
+<div class="flex"><h2 data-t="rules"></h2><button id="reset" data-t="reset"></button></div>
+<p class="profile" data-t="profile"></p>
+<div class="section"><label for="floor" data-t="floor"></label><output for="floor" id="money"></output>
+<input type="range" id="floor" min="1500" max="3500" step="100" value="2000"><div class="flex ticks"><span>1 500</span><span>3 500</span></div></div>
+<div class="section"><label class="switch"><span data-t="unknown"></span><input id="unknown" type="checkbox"></label>
+<label class="switch"><span data-t="guard"></span><input id="guard" type="checkbox" checked></label></div></div>
+<div class="note"><b data-t="tip"></b><span data-t="tipbody"></span></div></aside>
+<section class="list"><div class="top flex"><h2 data-t="decisions"></h2><small data-t="total"></small></div><div id="rows"></div></section>
+</main>
+<footer><span><span data-t="creator"></span> <strong>Andrés Mauricio Pájaro Solano</strong> · @AndiBird</span><span data-t="footer"></span></footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="flex"><h2 id="dialog-title" data-t="title"></h2><button id="close">×</button></div>
+<p data-t="intro"></p>
+<label><span data-t="mode"></span><select id="mode"><option value="0" data-t="demo"></option><option value="1" data-t="find"></option><option value="2" data-t="draft"></option></select></label>
+<label><span data-t="prompt"></span><textarea id="prompt" readonly></textarea></label>
+<button class="action" id="copy" data-t="copy"></button><span id="copied" role="status"></span></dialog>
+<script type="module">
+// Pure functions. Shared by the offline page, the CLI and the tests.
+// Evidence and identity come from a human or an agent. This code cannot verify a web page.
+function ensure(condition, message) {
+  if (!condition) throw new Error(message);
+}
+const filled = s => typeof s === 'string' && s.trim().length > 0;
+const record = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const validID = s => filled(s) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
+const utc = s => filled(s) && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(s)
+  && Number.isFinite(Date.parse(s)) && new Date(s).toISOString() === (s.includes('.') ? s : s.slice(0, -1) + '.000Z');
+const statuses = ['reserved', 'uncertain', 'not_submitted', 'submitted', 'under_review', 'interview', 'rejected', 'offer', 'withdrawn'];
+const list = a => Array.isArray(a) && a.every(filled);
+const periods = ['hour', 'day', 'week', 'month', 'year'];
+const money = n => Number.isFinite(n) && n >= 0;
+function units(p) {
+  return /^[A-Z]{3}$/.test(p.currency) && periods.includes(p.period) && ['gross_base','net_base','total'].includes(p.basis);
+}
+
+function validateCriteria(c) {
+  ensure(c?.schema_version === 1 && ['active','draft','paused'].includes(c.status), 'criteria.status');
+  ensure(c.private_search === true && filled(c.timezone), 'criteria.privacy/timezone');
+  new Intl.DateTimeFormat('en', { timeZone: c.timezone });
+  ensure([c.target_roles, c.locations, c.official_cv].every(list), 'criteria.roles/locations/cv');
+  ensure(Number.isInteger(c.report_limit) && c.report_limit >= 1 && c.report_limit <= 20, 'criteria.report_limit');
+  const ids = new Set();
+  for (const group of [c.required, c.exclude_if, c.prefer]) {
+    ensure(record(group), 'criteria.rules');
+    for (const [key, description] of Object.entries(group)) {
+      ensure(validID(key) && !ids.has(key) && filled(description), 'criteria.rule_id');
+      ids.add(key);
+    }
+  }
+  const p = c.compensation;
+  if (p !== null) {
+    ensure(record(p) && units(p) && money(p.minimum) && typeof p.inclusive === 'boolean'
+      && ['review','allow'].includes(p.unknown), 'criteria.compensation');
+  }
+  if (c.status === 'active') {
+    ensure(utc(c.updated_at) && c.locations.length && c.target_roles.length && c.required.role && c.required.location,
+      'criteria.active requires role, location, UTC revision and search scope');
+  }
+  return c;
+}
+
+// Reduce lookalike filenames to a manual review. Never infer a second opening from a new slug.
+function slug(s) {
+  ensure(filled(s), 'Missing identity');
+  const part = s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  ensure(part.length && part.length <= 100, 'Incomplete or long identity');
+  return part;
+}
+
+function keyOf(j) {
+  const key = [j.company, j.ats, j.job_id].map(slug).join('--');
+  ensure(new TextEncoder().encode(key).length < 240, 'Identity too long');
+  return key;
+}
+function cleanURL(raw) {
+  const u = new URL(raw);
+  ensure(u.protocol === 'https:' && !u.username && !u.password, 'Unsafe URL');
+  const decoded = decodeURIComponent(u.pathname + u.search + u.hash);
+  ensure(!/(?:token|password|signature|session|secret|auth|email|api[_-]?key)\s*[:=]|[\w.+-]+@[\w.-]+\./i.test(decoded), 'Private URL');
+  for (const name of [...u.searchParams.keys()]) {
+    ensure(!/token|secret|password|signature|session|email|auth|api[_-]?key/i.test(name), 'Private URL');
+    if (/^(utm_.+|gclid|fbclid|trk|source_tracking)$/i.test(name)) u.searchParams.delete(name);
+  }
+  u.searchParams.sort();
+  u.pathname = u.pathname.replace(/\/+$/, '') || '/';
+  return u.href;
+}
+function links(j) {
+  ensure(j.aliases === undefined || list(j.aliases), 'Invalid aliases');
+  return [j.url, ...(j.aliases ?? [])].map(cleanURL);
+}
+function collision(j, previous) {
+  const linksNow = links(j);
+  const key = keyOf(j);
+  const exact = previous.find(p => keyOf(p) === key || links(p).some(url => linksNow.includes(url)));
+  if (exact) return ['uncertain','reserved','not_submitted'].includes(exact.status) ? 'hold' : 'duplicate';
+  const possible = previous.some(p =>
+    (slug(j.ats) === slug(p.ats) && slug(j.job_id) === slug(p.job_id)) ||
+    (slug(j.company) === slug(p.company) && slug(j.role) === slug(p.role) && slug(j.location) === slug(p.location)));
+  return possible ? 'review' : null;
+}
+function verdict(j, id) {
+  const fact = Object.hasOwn(j.evidence ?? {}, id) ? j.evidence[id] : null;
+  return filled(fact?.proof) && ['yes','no'].includes(fact.value) ? fact.value : 'unknown';
+}
+
+// Nothing here grants permission to submit. Preferences only order candidates that pass hard gates.
+function evaluate(c, j, previous = []) {
+  validateCriteria(c);
+  const result = (decision, reasons, matches = []) => ({ decision, reasons, matches });
+  if (c.status !== 'active') return result('hold', ['inactive']);
+  if (!Array.isArray(j.flags) || j.flags.length) return result('risk', ['source']);
+  if (![j.company, j.role, j.location, j.ats, j.job_id, j.url].every(filled) || j.verified !== true) {
+    return result('review', ['identity']);
+  }
+  let match;
+  try { match = collision(j, previous); } catch { return result('review', ['identity']); }
+  if (match) return result(match, [match === 'review' ? 'possible' : 'ledger']);
+  const reject = [], review = [];
+  for (const id of Object.keys(c.required)) {
+    const value = verdict(j, id);
+    if (value === 'no') reject.push(id);
+    if (value === 'unknown') review.push(id);
+  }
+  for (const id of Object.keys(c.exclude_if)) {
+    if (verdict(j, id) === 'yes') reject.push(id);
+  }
+  const floor = c.compensation;
+  if (floor) {
+    const salary = j.vacancy_details?.salary_posted;
+    if (salary === null && floor.unknown === 'allow') {
+      // Only an explicitly absent range qualifies for this exception.
+    } else if (!record(salary) || !money(salary.min) || !money(salary.max) || salary.min > salary.max ||
+        !filled(salary.proof) || ['currency','period','basis'].some(k => floor[k] !== salary[k])) {
+      review.push('salary');
+    } else {
+      const meets = n => floor.inclusive ? n >= floor.minimum : n > floor.minimum;
+      if (!meets(salary.max)) reject.push('salary');
+      else if (!meets(salary.min)) review.push('salary');
+    }
+  }
+  if (reject.length) return result('skip', reject);
+  if (review.length) return result('review', review);
+  const matches = Object.keys(c.prefer).filter(k => verdict(j, k) === 'yes');
+  return result('shortlist', ['fit'], matches);
+}
+function triage(c, jobs, previous = []) {
+  const seen = [...previous];
+  return jobs.map(job => {
+    const result = evaluate(c, job, seen);
+    if (['review','shortlist','skip'].includes(result.decision) && !result.reasons.includes('identity')) {
+      seen.push({ ...job, status: 'seen' });
+    }
+    return { job, ...result };
+  });
+}
+
+function digest(entries, at = new Date().toISOString()) {
+  ensure(utc(at), 'Use UTC');
+  const byStatus = {}, verify = [], due = [];
+  for (const entry of entries) {
+    const s = entry.status;
+    ensure(statuses.includes(s), 'Unknown application state');
+    byStatus[s] = (byStatus[s] ?? 0) + 1;
+    if (['reserved','uncertain'].includes(s)) verify.push(keyOf(entry));
+    if (['submitted','under_review','interview','offer'].includes(s) && entry.follow_up_at &&
+      utc(entry.follow_up_at) && Date.parse(entry.follow_up_at) <= Date.parse(at)) due.push(keyOf(entry));
+  }
+  return { total: entries.length, byStatus, verify, due };
+}
+
+// Fictional event. Domains under .example are never contacted.
+const criteria = {
+  schema_version: 1, status: 'active', updated_at: '2026-06-01T12:00:00Z', timezone: 'America/Lima',
+  target_roles: ['Analista de datos', 'Analista de producto'], locations: ['Remoto desde Perú'],
+  required: {
+    role: 'Analítica de datos o producto', location: 'Admite trabajo remoto desde Perú',
+    skills: 'SQL y tableros demostrables'
+  },
+  exclude_if: { oncall: 'Guardias obligatorias' },
+  prefer: { mentoring: 'Hay mentoría' },
+  compensation: { currency: 'USD', period: 'month', basis: 'gross_base', minimum: 2000, inclusive: true, unknown: 'review' },
+  official_cv: ['base-es-v1'], private_search: true, report_limit: 3
+};
+const jobs = [
+  ['Lumen Sur', 'Analista de producto', 'L-41', 2400, 2800, 'Empresa'],
+  ['Lumen Sur', 'Analista de producto', 'L-41', 2400, 2800, 'Bolsa'],
+  ['Río Nube', 'Analista de datos', 'R-12', null, null, 'Empresa'],
+  ['Taller Cobre', 'Analista de datos', 'T-28', 2900, 3300, 'Empresa'],
+  ['Marea Azul', 'Analista de producto', 'M-05', 2600, 3100, 'Empresa'],
+  ['Papel Norte', 'Analista de datos', 'P-61', 3000, 3600, 'Bolsa']
+].map(([company, role, job_id, min, max, source], index) => ({
+  company, role, job_id, source, location: 'Remoto · Perú', ats: 'example',
+  url: 'https://jobs.example/' + job_id + (index === 1 ? '?utm_source=board' : ''),
+  verified: index !== 5, flags: index === 5 ? ['Solicita un pago para continuar'] : [],
+  evidence: {
+    role: { value: 'yes', proof: role },
+    location: { value: 'yes', proof: 'Remoto desde Perú' },
+    skills: { value: 'yes', proof: 'Anuncio y CV base-es-v1, proyecto de tableros en SQL' },
+    oncall: index === 3 ? { value: 'yes', proof: 'Guardias obligatorias' } : { value: 'unknown' },
+    mentoring: index < 2 ? { value: 'yes', proof: 'Mentoría semanal' } : { value: 'unknown' }
+  },
+  vacancy_details: {
+    modality: 'Remoto desde Perú', work_schedule: 'Tiempo completo', contract_type: null, seniority: null,
+    salary_posted: min === null ? null : { min, max, currency: 'USD', period: 'month', basis: 'gross_base', proof: 'Banda del anuncio' },
+    company_summary: 'Empresa ficticia de análisis de inventario',
+    role_summary: 'Medir el uso del producto y explicar cambios en los indicadores',
+    key_requirements: ['SQL','Tableros'], fit_notes: 'El proyecto de inventario respalda SQL y tableros. Validar el equipo.',
+    cv_used: 'base-es-v1', cv_sent_archive: null, no_attachment_reason: 'Simulación sin archivo'
+  }
+}));
+const previous = [{
+  ...jobs[4], owner_agent: 'Agent 1', status: 'uncertain', run_id: 'sample-1',
+  reserved_at: '2026-06-02T12:00:00Z', submitted_on: null, updated_at: '2026-06-02T12:01:00Z',
+  note: 'Se cortó la conexión después del clic. Verificar acuse antes de actuar.'
+}];
+
+const el = id => document.getElementById(id);
+const words = {
+  start:['Empezar','Start'], sample:['Demo sin conexión · Datos ficticios','Offline demo · Fictional data'],
+  lead:['Seis avisos.','Six listings.'], sub:['Ajusta los criterios y descubre qué recomendaría tu agente antes de postular.','Adjust the criteria to see what your assistant would recommend before applying.'],
+  rules:['Criterios','Criteria'], reset:['Restablecer','Reset'], profile:['Analítica de datos o producto. Trabajo remoto desde Perú. Experiencia en SQL y tableros.','Data or product analytics. Remote from Peru. Experience with SQL and dashboards.'],
+  floor:['Base bruta mínima al mes','Minimum monthly base, gross'],
+  unknown:['Aceptar salario sin publicar','Allow undisclosed pay'], guard:['Excluir guardias obligatorias','Exclude mandatory on-call work'],
+  tip:['Prueba con USD 2.600','Try USD 2,600'], tipbody:['La banda de Lumen Sur cruza ese mínimo. Tu agente tendrá que confirmar el salario antes de avanzar.','The range at Lumen Sur crosses that threshold. Your assistant will need to confirm pay first.'],
+  decisions:['Decisiones del agente','Assistant decisions'], total:['5 vacantes únicas','5 distinct jobs'], creator:['Creado por','Created by'],
+  footer:['Uso personal gratuito · Cero envíos','Free for personal use · No applications sent'],
+  shortlist:['Priorizar','Shortlist'], review:['Verificar','Check'], skip:['Descartar','Skip'], risk:['Riesgo','Risk'],
+  hold:['No reenviar','Do not retry'], duplicate:['Duplicada','Duplicate'],
+  title:['Prueba con tu asistente','Try your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],
+  mode:['Objetivo inicial','First goal'], demo:['Probar seis avisos ficticios','Try six fictional listings'],
+  find:['Encontrar oportunidades','Find opportunities'],draft:['Preparar mi candidatura','Prepare my application'],prompt:['Mensaje para tu agente','Message for your assistant'],
+  copy:['Copiar mensaje','Copy message'],copied:['Mensaje copiado','Copied'],manual:['Texto seleccionado. Usa Copiar en tu dispositivo.','Text selected. Use Copy on your device.'],close:['Cerrar','Close'],
+  board:['Otra bolsa','Other board'], unsaid:['Salario sin publicar','Pay not listed'],
+  more:['Próximo paso','Next step'], month:['al mes','per month'],
+  demos:['Haz la demostración con los seis avisos ficticios. Explica tus decisiones sin usar mis datos ni abrir portales.','Run the six fictional listings. Explain your decisions without using my data or visiting job sites.'],
+  research:['Quiero buscar empleo en privado. Pregúntame solo lo que falte para definir mi perfil y mis filtros. Antes de buscar, resume el alcance. Quiero hasta tres vacantes verificadas con fuente, pruebas de encaje y dudas.','Help me search privately. Ask only for missing constraints and summarize scope before starting. Return up to three verified openings with sources, evidence and gaps.'],
+  prepare:['Ayúdame a comparar una oferta con mi CV en privado. Dime qué requisitos puedo demostrar y prepara los cambios para mi revisión. No inventes experiencia.','Compare an opening with my résumé privately. Show evidence and prepare edits for review. Never invent experience.'],
+  prefix:['Lee SKILL.md en el archivo adjunto o en','Read SKILL.md in the attachment or at'],
+  suffix:['No envíes candidaturas, no contactes a nadie ni publiques datos.','Do not submit, contact anyone or publish data.']
+};
+let lang = 0, opened = 0;
+const t = id => words[id][lang];
+const pick = (a,b) => lang ? b : a;
+const fmt = n => n.toLocaleString(lang ? 'en-US' : 'es-CO');
+const phrase = count => (lang ? ['None ready.','One priority.','Two priorities.','Three priorities.'] :
+ ['Ninguna elegible.','Una prioridad.','Dos prioridades.','Tres prioridades.'])[count];
+
+function explanation(j, decision, reasons) {
+  const salary = j.vacancy_details.salary_posted;
+  if (decision === 'duplicate') return [
+    pick('La bolsa enlaza a la misma requisición L-41 de Lumen Sur.','The board links to the same Lumen Sur requisition, L-41.'),
+    pick('Conservar una sola ficha con el enlace oficial.','Keep just one record with the official link.')];
+  if (decision === 'hold') return [
+    pick('Otro agente perdió la conexión tras pulsar Enviar. No hay acuse.','Another assistant lost the connection after clicking Submit. There is no receipt.'),
+    pick('Comprobar el portal o el correo autorizado sin repetir la solicitud.','Check the portal or authorized inbox without resubmitting.')];
+  if (decision === 'risk') return [
+    pick('El supuesto reclutador pide un pago para acceder a la entrevista.','The purported recruiter asks for money to arrange an interview.'),
+    pick('Detener el proceso y verificar la identidad por un canal oficial.','Stop and check identity through an official channel.')];
+  if (reasons.includes('oncall')) return [
+    pick('El anuncio exige guardias. El salario no compensa una condición excluyente.','On-call work is mandatory. Pay cannot override a hard exclusion.'),
+    pick('Excluir esta vacante de la selección.','Remove this opening from consideration.')];
+  if (decision === 'skip') return [
+    pick('Incluso el máximo está por debajo de tu mínimo.','Even the top of the range falls below the minimum.'),
+    pick('Archivar el motivo del descarte.','Record the reason for skipping.')];
+  if (decision === 'review') return [
+    salary ? pick('Parte del rango queda por debajo del mínimo.','Part of the range falls below the minimum.') :
+      pick('El anuncio no incluye el salario.','Pay is missing from the listing.'),
+    pick('Verificar la base bruta mensual antes de proponer el envío.','Confirm the monthly gross base before suggesting an application.')];
+  return [pick('Admite trabajo remoto desde Perú. El proyecto de inventario demuestra SQL y tableros.', 'Remote work from Peru is allowed. The inventory project demonstrates SQL and dashboards.') +
+    (j.job_id === 'L-41' ? pick(' Ofrece mentoría semanal.',' There is weekly mentoring.') : ''),
+    salary ? pick('Preparar un borrador con ese proyecto y confirmar el tipo de contrato.','Draft with that project and check the contract type.') :
+      pick('Incluir en la selección y señalar el salario pendiente.','Shortlist it and flag the undisclosed pay.')];
+}
+function block(tag, cls, content) {
+  const n = document.createElement(tag);
+  n.className = cls;
+  if (content !== undefined) n.textContent = content;
+  return n;
+}
+function render() {
+  const c = structuredClone(criteria);
+  c.compensation.minimum = Number(el('floor').value);
+  c.compensation.unknown = el('unknown').checked ? 'allow' : 'review';
+  if (!el('guard').checked) c.exclude_if = {};
+  el('money').textContent = 'USD ' + fmt(c.compensation.minimum);
+  const results = triage(c,jobs,previous);
+  el('headline').textContent = phrase(results.filter(r => r.decision === 'shortlist').length);
+  el('rows').replaceChildren();
+  results.forEach(({job:j, decision, reasons}, i) => {
+    const b = block('button','row');
+    b.id = 'btn'+i;
+    b.setAttribute('aria-expanded',String(opened === i));
+    b.setAttribute('aria-controls','more'+i);
+    const name = j.company.split(' ').map(w => w[0]).join('');
+    const logo = block('span','initials i'+i,name);
+    logo.setAttribute('aria-hidden','true');
+    const summary = block('span','summary');
+    const pay = j.vacancy_details.salary_posted;
+    const title = lang ? (j.role.endsWith('producto') ? 'Product analyst' : 'Data analyst') : j.role;
+    const salary = pay ? 'USD '+fmt(pay.min)+'–'+fmt(pay.max)+' '+t('month') : t('unsaid');
+    summary.append(block('strong','',j.company),block('span','identifier',j.job_id),
+      block('small','',title+' · '+ (i===1 ? t('board') : salary)));
+    const symbol = block('span','symbol',opened === i ? '−' : '+');
+    symbol.setAttribute('aria-hidden','true');
+    b.append(logo,summary,block('span','status '+decision,t(decision)),symbol);
+    const desc = block('div','explain');
+    desc.hidden = opened !== i;
+    desc.id = 'more'+i;
+    const [why, step] = explanation(j, decision, reasons);
+    const next = block('p','');
+    next.append(block('b','',t('more')+' · '),step);
+    desc.append(block('p','',why),next);
+    el('rows').append(b,desc);
+    b.addEventListener('click',() => {
+      opened = opened === i ? -1 : i;
+      render();
+      el('btn'+i).focus({preventScroll:true});
+    });
+  });
+}
+function promptText() {
+  el('prompt').value = [t('prefix'),'https://github.com/AndiBird/job-search-relay\n',t(['demos','research','prepare'][el('mode').value]),t('suffix')].join(' ');
+  el('copied').textContent = '';
+}
+function language(n) {
+  lang = n;
+  document.documentElement.lang = n ? 'en' : 'es';
+  document.querySelectorAll('[data-t]').forEach(node=>{node.textContent=t(node.dataset.t);});
+  for (const id of ['es','en']) el(id).setAttribute('aria-pressed',String(id===document.documentElement.lang));
+  el('close').setAttribute('aria-label',t('close'));
+  promptText();
+  render();
+}
+el('es').onclick = () => language(0);
+el('en').onclick = () => language(1);
+el('reset').onclick = () => {
+  el('floor').value = '2000';
+  el('guard').checked = true;
+  el('unknown').checked = false;
+  opened = 0;
+  render();
+};
+for (const id of ['floor','unknown','guard']) el(id).oninput = render;
+el('start').onclick = () => {promptText();el('dialog').showModal();};
+el('close').onclick = () => el('dialog').close();
+el('mode').onchange = promptText;
+el('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(el('prompt').value); el('copied').textContent = t('copied'); }
+  catch { el('prompt').select(); el('copied').textContent = t('manual'); }
+};
+language(0);
+
+</script>
+</body>
+</html>
+<!--
+Job Search Relay, creado por Andrés Mauricio Pájaro Solano (@AndiBird).
+https://github.com/AndiBird/job-search-relay
+Copyright © 2026 Andrés Mauricio Pájaro Solano.
+
+Uso personal y no comercial gratuito con atribución.
+La explotación comercial requiere acuerdo escrito previo y comisión pactada.
+Consulta LICENSE y COMMERCIAL.md en el proyecto original.
+
+Job Search Relay was created by Andrés Mauricio Pájaro Solano (@AndiBird).
+Free for personal and noncommercial use with attribution.
+Commercial use requires a prior signed agreement and an agreed commission.
+
+Job Search Relay
+Licencia de uso personal y no comercial con atribución · Versión 1.0
+Copyright © 2026 Andrés Mauricio Pájaro Solano (@AndiBird)
+https://github.com/AndiBird/job-search-relay
+
+1. Objeto y alcance
+
+En la medida de los derechos que posee, Andrés Mauricio Pájaro Solano,
+en adelante el titular, otorga a cada destinatario una licencia gratuita,
+mundial, no exclusiva y sin transferencia de titularidad para los usos
+señalados en esta licencia. Se aplica a las partes protegidas del código,
+textos, instrucciones, plantillas, ejemplos y recursos originales de Job
+Search Relay, en adelante el proyecto. Rige por el plazo de protección
+aplicable mientras se cumplan estas condiciones. Los materiales de terceros
+identificados por separado conservan sus propias licencias.
+
+2. Usos permitidos sin pago
+
+Puedes leer, ejecutar, reproducir, traducir y adaptar el proyecto para tu
+propia búsqueda de trabajo y otros fines no comerciales. Puedes ayudar a
+otra persona gratuitamente, estudiar el proyecto y compartir copias o
+adaptaciones de forma no comercial bajo esta misma licencia.
+
+Puedes encargar esas tareas a tu asistente de IA, incluso si pagas una
+suscripción general de IA, almacenamiento o cómputo. Los proveedores
+pueden procesar técnicamente esa copia por tu cuenta para prestar ese
+servicio general. Esta excepción no permite incorporar el proyecto a la
+oferta comercial del proveedor.
+
+Encontrar empleo o conseguir contratos para tu trabajo personal no es
+explotación comercial del proyecto. Tu salario, honorarios por tu trabajo
+y demás remuneraciones profesionales no generan comisión al titular por
+haber utilizado el proyecto para encontrar ese trabajo.
+
+3. Reconocimiento
+
+Conserva los avisos de autoría. Incluye esta licencia y el aviso NOTICE
+en las copias o adaptaciones que distribuyas. En la documentación o
+pantalla de créditos visible de una distribución o servicio que incorpore
+el proyecto, identifica de forma legible el origen con el siguiente texto
+o una traducción fiel.
+
+Job Search Relay, creado por Andrés Mauricio Pájaro Solano (@AndiBird).
+https://github.com/AndiBird/job-search-relay
+
+Indica los cambios y su fecha al distribuir una adaptación. No atribuyas
+tus modificaciones al creador original ni sugieras que las respalda.
+No es necesario incluir créditos en CV, cartas, formularios, informes de
+uso personal ni comunicaciones de candidatos. Para entregar la guía a
+un asistente basta conservar su cabecera de atribución y referencia a la
+licencia. La distribución pública de la guía se rige por el párrafo anterior.
+
+4. Explotación comercial reservada
+
+Todo uso de los materiales protegidos o sus adaptaciones dirigido a
+obtener ingresos, compensación o ventaja comercial directa o indirecta,
+salvo las excepciones expresas de la sección 2, requiere ANTES de empezar
+un acuerdo escrito firmado por el titular y el licenciatario que autorice
+el uso específico y estipule una comisión económica positiva a favor
+de Andrés Mauricio Pájaro Solano. El licenciatario deberá rendir cuentas
+y pagar la comisión en los términos del acuerdo.
+
+Esto incluye vender o sublicenciar el proyecto, incorporarlo a productos
+o servicios de pago, ofrecerlo como servicio alojado, usarlo en actividades
+comerciales de selección o consultoría, cobrar por gestionar postulaciones
+con él y financiar una oferta basada en él con publicidad, referidos,
+comisiones, patrocinios o acceso a una versión de pago.
+
+El acuerdo fijará como mínimo las partes, materiales, usos autorizados,
+territorio, plazo, atribución, tasa o fórmula de la comisión, base de
+cálculo, moneda, informes, verificación, vencimientos y forma de pago.
+Esta licencia pública no fija una tarifa ni concede permiso comercial.
+Solicitar permiso, ofrecer un pago, abrir una incidencia, el silencio o
+la disponibilidad pública del proyecto no sustituyen ese acuerdo.
+
+5. Derechos reservados y terminación
+
+El titular conserva los derechos no concedidos. Se respetan las excepciones
+y limitaciones legales y los derechos independientes otorgados por la
+plataforma de alojamiento. Esta licencia no pretende reservar ideas,
+métodos abstractos o hechos, ni derechos sobre datos propios de usuarios
+o documentos personales que no reproduzcan material protegido del proyecto.
+No concede derechos sobre marcas, salvo el uso descriptivo de la atribución.
+
+El incumplimiento extingue los permisos otorgados a quien incumpla. Esa
+persona debe cesar el uso no autorizado. La reanudación exige autorización
+escrita del titular. Quienes hayan recibido copias legítimas y cumplan esta
+licencia conservan sus permisos.
+
+6. Responsabilidad
+
+El proyecto se entrega en su estado actual, sin garantías de resultados,
+empleo, compatibilidad ni disponibilidad. Cada usuario controla los permisos
+de sus asistentes y debe verificar los resultados, la privacidad y las
+condiciones de los servicios que utilice. En la medida permitida por la ley,
+el titular excluye garantías y responsabilidad por daños derivados del uso.
+Esta cláusula no limita derechos irrenunciables.
+
+El texto aplicable es el español. Para solicitar licencia comercial,
+consulta COMMERCIAL.md en el repositorio del proyecto.
+
+English summary for convenience only
+
+Personal job hunting and other noncommercial use are free with attribution.
+You may modify and share the project noncommercially under these same
+terms. Keep LICENSE and NOTICE, credit the original creator and identify
+changes. Candidates owe no commission on employment earnings. Commercial
+use requires a prior written agreement signed by both parties and payment
+of the agreed positive commission to Andrés Mauricio Pájaro Solano.
+The Spanish terms govern.
+-->

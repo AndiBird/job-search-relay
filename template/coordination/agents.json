@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "updated_at": null,
+  "default_buffer_minutes": 30,
+  "agents": [
+    {
+      "id": "agent-1",
+      "owner_agent": "Agent 1",
+      "schedule_path": "schedules/agent-1.json",
+      "status": "pending",
+      "mode": "research",
+      "email_read": false,
+      "mandate": null
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Mensajes para tu asistente
+
+Usa solo el que corresponda al momento de tu búsqueda. El agente debe recordar el alcance autorizado en el espacio privado que hayas elegido.
+
+## Si todavía no sabes cómo se llama el cargo
+
+> A partir de mi experiencia, propón dos familias de cargos y tres títulos que usen los empleadores para cada una. Muéstrame el hecho del CV que sustenta cada opción. Pregúntame cuál priorizar antes de buscar.
+
+## Si tienes poco tiempo
+
+> Busca en páginas oficiales. Quiero como máximo tres oportunidades nuevas, ordenadas por encaje. Para cada una incluye enlace, vigencia, lugar desde el que puedo trabajar, salario publicado y tipo de contrato. Termina con una sola decisión para mí. Si no hay buenas opciones dime qué filtro explica la mayoría de descartes.
+
+## Si necesitas preparar una postulación
+
+> Compara esta vacante con la versión del CV que aprobé. Para cada requisito indica la evidencia y dónde aparece. Si falta algo, escribe «sin evidencia». Propón tres cambios concretos y una respuesta de cinco líneas a por qué me interesa el cargo. Conserva la versión original. No abras el formulario todavía.
+
+## Si quieres incorporar otro agente
+
+> Revisa si mi registro privado ya tiene esta identidad. Propón una franja que no interfiera con las demás y prueba la reserva simultánea con datos ficticios. Déjala pendiente hasta que autorice su acceso y sus tareas.
+
+## Si quieres delegar sin perder control
+
+> Redacta un permiso limitado para que yo lo revise. Incluye agente, canal, empresas o alcance, requisitos, tope diario, fecha y hora de fin, versión de CV, campos permitidos y situaciones en que debes detenerte. No lo consideres aprobado con este mensaje.
+
+## Si un envío quedó en duda
+
+> Revisa únicamente el historial autorizado de esta vacante y busca evidencia de recepción. Si falta, conserva el estado incierto. No vuelvas a postularte y no escribas a la empresa.
+
+## Antes de una entrevista
+
+> Usa el anuncio guardado y la copia exacta del CV que recibió la empresa. Dame dos ejemplos reales de mi trayectoria que respondan a sus necesidades, una brecha para explicar con honestidad y tres preguntas sobre el equipo y las condiciones.
+
+## Para cerrar la semana
+
+> Compara las fuentes por vacantes únicas, candidaturas confirmadas y entrevistas. Separa los procesos recientes que todavía podrían responder. Si la muestra es pequeña, evita sacar conclusiones. Recomienda un solo ajuste para la próxima semana y espera mi decisión.
+
+## Para pausar
+
+> Pausa búsquedas, envíos y rutinas relacionadas. Verifica qué tareas quedaron efectivamente detenidas. Si hay un envío en curso, comprueba su estado sin repetirlo. Cierra tus sesiones y deja una nota para retomar.

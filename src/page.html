@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Job Search Relay · @AndiBird</title>
+<style>
+:root{--ink:#132f2c;--accent:#016757;--sub:#526864;--line:#d9e1da;--paper:#f7f8f2;--white:#fff;--mint:#def4e6;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button,select,input[type=range],input[type=checkbox]{cursor:pointer}button{background:none;border:none;padding:0}
+:focus-visible{outline:3px solid #5275bb;outline-offset:4px}button:active{transform:translateY(1px)}.wrap{width:min(1112px,92%);margin:auto}
+nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap,.brand,.flex,.action,.langs,.mark,.switch,.label,.row,.status,footer{display:flex;align-items:center}
+nav .wrap,.flex,footer{justify-content:space-between;gap:14px}nav .wrap{min-height:77px}.brand{gap:12px;letter-spacing:-.65px;font-size:20px;font-weight:720}.mark{width:37px;height:37px;background:var(--ink);border-radius:12px;justify-content:center}
+.action{justify-content:center;gap:14px;font-size:14px;font-weight:650;border-radius:9px;padding:12px 17px;color:white;background:var(--ink)}.action:hover{background:#065447}.langs{padding:3px;border-radius:10px;background:#f1f3ee}.langs button{width:39px;height:32px;border-radius:7px;font:bold 12px var(--mono);color:#45635b}.langs [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #0b3b301c}
+.hero{padding:39px 0 29px}.label{font:700 11px/1.45 var(--mono);letter-spacing:1.35px;color:var(--accent);text-transform:uppercase;gap:8px}.dot{background:#14836d;box-shadow:0 0 0 4px #d9eee3;width:7px;height:7px;border-radius:50%;margin:0 5px 0 4px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(42px,5vw,64px)/1.04 Georgia,serif;letter-spacing:-2.5px;margin:14px 0 12px}em{color:var(--accent)}.hero p{color:var(--sub);font-size:16px}
+main{display:grid;grid-template-columns:286px minmax(0,1fr);align-items:start;gap:24px}aside,.list{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.pad{padding:23px}.section{padding:20px 0;border-top:1px solid var(--line)}.section:last-child{padding-bottom:0}
+h2{font-size:19px;letter-spacing:-.4px}#reset,.under{font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px}.profile{color:var(--sub);margin:10px 0 20px;font-size:14px}
+output{font-size:26px;letter-spacing:-.75px;font-weight:650;font-variant-numeric:tabular-nums;display:block;margin:5px 0 6px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0;display:block}.ticks{font:11px var(--mono);color:var(--sub);margin-top:7px}.switch{justify-content:space-between;gap:14px;font-size:14px;cursor:pointer}.switch+.switch{margin-top:17px}.switch input{flex:none;appearance:none;width:36px;height:21px;border-radius:15px;background:#a2b1ac;margin:0;padding:3px}.switch input:before{content:"";display:block;width:15px;height:15px;background:white;border-radius:100%}.switch input:checked{background:var(--accent)}.switch input:checked:before{margin-left:auto}
+.note{background:#e8f0e9;color:#34584c;padding:18px 22px;font-size:13px}.note b{display:block;color:#1d4b3e;margin:0 0 3px}
+.top{padding:17px 22px;background:#fff}.top small{font:12px var(--mono);color:var(--sub)}.row{width:100%;text-align:left;border-top:1px solid var(--line);gap:14px;padding:15px 22px;min-height:78px}.row:hover{background:#fafbf8}.initials{display:grid;place-items:center;flex:none;height:42px;width:42px;border-radius:13px;font-size:14px;font-weight:700;letter-spacing:-.4px}.i0,.i1{color:#00534c;background:#d3ebe1}.i2{color:#305887;background:#e0ecf7}.i3{color:#8b4e2b;background:#f8e6d5}.i4{color:#484888;background:#e7e8fa}.i5{color:#61563b;background:#eee8d4}
+.summary{flex:1;min-width:0}.summary strong{font-size:16px;letter-spacing:-.3px}.summary small{display:block;color:var(--sub);font-size:13px;margin-top:2px}.identifier{font:11px var(--mono);color:var(--sub);margin-left:7px;white-space:nowrap}
+.status{font-size:12px;font-weight:600;line-height:1.4;gap:6px;background:#eef0ed;color:#51625e;border-radius:50px;padding:5px 11px;justify-content:center}
+.status:before{content:'';border-radius:50%;width:6px;height:6px;background:currentColor}
+.shortlist{background:var(--mint);color:#036448}.review{color:#875300;background:#fcf1d6}.risk{color:#a03629;background:#ffebe5}.hold{background:#e9eafa;color:#51428a}
+.symbol{font-size:20px;color:var(--sub);width:16px;text-align:center}.row[aria-expanded=true]{padding-bottom:10px;background:#f5fbf6}.explain{padding:0 56px 18px 78px;font-size:14px;color:#36584e;background:#f5fbf6}.explain p+p{margin-top:7px}.explain b{color:#134c3f}
+footer{font-size:12px;color:var(--sub);padding:26px 0 30px}footer strong{color:var(--ink)}
+dialog{margin:auto;border:1px solid var(--line);width:min(92vw,540px);border-radius:21px;padding:28px;color:var(--ink);box-shadow:0 20px 65px #152f2930}dialog::backdrop{background:#0b282777}dialog h2{font-size:24px}#close{font-size:25px;line-height:1;width:32px;height:32px;background:var(--paper);border-radius:50%}dialog p,dialog label{font-size:14px;display:block;margin:14px 0;color:var(--sub)}dialog select,dialog textarea{display:block;width:100%;border-radius:9px;background:var(--paper);border:1px solid #bacdc3;margin:6px 0;padding:12px;font-size:15px;color:var(--ink)}dialog textarea{height:198px;resize:vertical}dialog .action{width:100%}#copied{display:block;text-align:center;font-size:13px;color:var(--accent);margin-top:6px}
+@media(max-width:900px){main{grid-template-columns:238px minmax(0,1fr);gap:16px}.pad,.top{padding:17px}.row{padding:14px;gap:10px}.explain{padding:0 22px 14px 66px}.summary small{font-size:12px}.identifier{display:none}.brand{font-size:18px}}
+@media(max-width:730px){main{grid-template-columns:1fr}.wrap{width:92%}nav .wrap{min-height:65px}.brand{gap:8px;font-size:16px}.mark{width:31px;height:31px;border-radius:9px}.mark svg{width:22px}.flex{gap:9px}.langs button{height:28px;width:31px}.action{padding:10px;gap:6px;font-size:13px}#start svg{display:none}.hero{padding:24px 0 19px}.hero p{font-size:14px}h1{letter-spacing:-1.5px;font-size:39px;margin:10px 0}.section{padding:13px 0}.profile{margin:5px 0 12px}.note{display:none}.switch+.switch{margin-top:9px}.section output{font-size:23px}.row{display:grid;grid-template-columns:38px 1fr 18px;gap:4px 9px}.initials{height:36px;width:36px}.summary strong{font-size:15px}.status{grid-column:2;justify-self:start;font-size:11px;padding:3px 8px}.symbol{grid-column:3;grid-row:1/3}.identifier{display:inline}.explain{padding:0 16px 14px 61px}.top small{font-size:11px}.top h2,h2{font-size:17px}footer{flex-wrap:wrap;gap:5px}dialog{padding:18px}}
+@media(max-width:420px){.brand{font-size:15px}.langs button{width:25px}.action{font-size:12px}nav .wrap,nav .flex{gap:5px}.top h2{font-size:16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="brand"><span class="mark"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32" fill="none"><path d="M4 22h6c8 0 5-13 13-13h4M21 3l6 6-6 6" stroke="#AFF4CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="22" r="4" fill="#fff"/></svg></span>Job Search Relay</div>
+<div class="flex"><div class="langs"><button id="es" lang="es" aria-label="Español">ES</button><button id="en" lang="en" aria-label="English">EN</button></div>
+<button class="action" id="start"><span data-t="start"></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 10h14M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></nav>
+<div class="wrap">
+<header class="hero"><div class="label"><span class="dot"></span><span data-t="sample"></span></div>
+<h1><span data-t="lead"></span> <em id="headline" aria-live="polite"></em></h1><p data-t="sub"></p></header>
+<main>
+<aside><div class="pad">
+<div class="flex"><h2 data-t="rules"></h2><button id="reset" data-t="reset"></button></div>
+<p class="profile" data-t="profile"></p>
+<div class="section"><label for="floor" data-t="floor"></label><output for="floor" id="money"></output>
+<input type="range" id="floor" min="1500" max="3500" step="100" value="2000"><div class="flex ticks"><span>1 500</span><span>3 500</span></div></div>
+<div class="section"><label class="switch"><span data-t="unknown"></span><input id="unknown" type="checkbox"></label>
+<label class="switch"><span data-t="guard"></span><input id="guard" type="checkbox" checked></label></div></div>
+<div class="note"><b data-t="tip"></b><span data-t="tipbody"></span></div></aside>
+<section class="list"><div class="top flex"><h2 data-t="decisions"></h2><small data-t="total"></small></div><div id="rows"></div></section>
+</main>
+<footer><span><span data-t="creator"></span> <strong>Andrés Mauricio Pájaro Solano</strong> · @AndiBird</span><span data-t="footer"></span></footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="flex"><h2 id="dialog-title" data-t="title"></h2><button id="close">×</button></div>
+<p data-t="intro"></p>
+<label><span data-t="mode"></span><select id="mode"><option value="0" data-t="demo"></option><option value="1" data-t="find"></option><option value="2" data-t="draft"></option></select></label>
+<label><span data-t="prompt"></span><textarea id="prompt" readonly></textarea></label>
+<button class="action" id="copy" data-t="copy"></button><span id="copied" role="status"></span></dialog>
+<script type="module">
+/* BUNDLE */
+</script>
+</body>
+</html>

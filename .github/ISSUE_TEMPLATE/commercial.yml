@@ -1,0 +1,27 @@
+name: "Licencia comercial / Commercial licensing"
+description: "Solicitar contacto público. No otorga permiso ni fija una tarifa."
+title: "[Licencia comercial] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Esta conversación es pública.** No incluyas datos de candidatos, cifras ni documentos.
+        Public contact only. Keep confidential terms and personal data out of this form.
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Uso previsto / Intended use"
+      description: "Una frase sobre el producto o servicio. One public sentence about your use case."
+    validations:
+      required: true
+  - type: input
+    id: channel
+    attributes:
+      label: "Perfil profesional público opcional / Optional public professional profile"
+  - type: checkboxes
+    id: understanding
+    attributes:
+      label: "Alcance / Scope"
+      options:
+        - label: "Entiendo que hace falta un acuerdo firmado con comisión. I understand a signed agreement with a commission is required."
+          required: true

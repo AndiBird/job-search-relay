@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "updated_at": null,
+  "timezone": "UTC",
+  "target_roles": [],
+  "locations": [],
+  "required": {},
+  "exclude_if": {},
+  "prefer": {},
+  "compensation": null,
+  "official_cv": [],
+  "private_search": true,
+  "report_limit": 3
+}
