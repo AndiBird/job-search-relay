@@ -116,6 +116,13 @@ test('loopback, temporary session, anti-rebinding, read-only endpoints and share
   const page=await fetch(origin);
   assert.equal(page.headers.get('cache-control'),'no-store');
   assert.match(page.headers.get('content-security-policy'),/frame-ancestors 'none'/);
+  assert.match(page.headers.get('content-security-policy'),/img-src 'self';/);
+  for(const name of ['pico.webp','pico-still.webp']){
+    const picture=await fetch(origin+'/'+name);
+    assert.equal(picture.headers.get('content-type'),'image/webp');
+    assert.equal(Buffer.from(await picture.arrayBuffer()).toString('ascii',8,12),'WEBP');
+  }
+  assert.equal((await fetch(origin+'/docs/panel.webp')).status,404);
   assert(!(await page.text()).includes(token));
   assert.equal((await fetch(origin+'/events')).status,401);
   assert.equal((await fetch(origin+'/events',{headers:{origin:'https://example.org'}})).status,403);

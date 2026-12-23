@@ -31,7 +31,9 @@ async function init(dir) {
   const source = join(root,'template');
   for (const p of await readdir(source)) await copy(join(source,p), join(dest,p));
   await mkdir(join(dest,'docs'), { mode: 0o700 });
-  for (const p of ['SKILL.md','AGENTS.md','docs/registro.md','docs/actividad.md','docs/panel.md','LICENSE','NOTICE']) {
+  for (const p of ['SKILL.md','SKILL.es.md','AGENTS.md','LICENSE','NOTICE',
+    'docs/registro.md','docs/registro.en.md','docs/actividad.md','docs/actividad.en.md',
+    'docs/panel.md','docs/panel.en.md']) {
     await copy(join(root,p), join(dest,p));
   }
   return { created: true, criteria: 'draft', agent: 'pending', submissions: false };

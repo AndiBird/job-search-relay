@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id);
 const words = {
   start:['Empezar','Start'], sample:['Demo sin conexión · Datos ficticios','Offline demo · Fictional data'],
-  lead:['Seis avisos.','Six listings.'], sub:['Prueba los filtros con datos ficticios. Para ver la actividad real, inicia el panel privado con npm run dashboard y conecta tu registro según docs/panel.md.','Try the filters with fictional data. For live activity, start the private dashboard with npm run dashboard and connect your ledger as described in docs/panel.md.'],
+  lead:['Seis avisos.','Six listings.'], sub:['Prueba los filtros con datos ficticios. Para ver la actividad real, inicia el panel privado con npm run dashboard y conecta tu registro según docs/panel.md.','Try the filters with fictional data. For live activity, start the private dashboard with npm run dashboard and connect your ledger as described in docs/panel.en.md.'],
   rules:['Criterios','Criteria'], reset:['Restablecer','Reset'], profile:['Analítica de datos o producto. Trabajo remoto desde Perú. Experiencia en SQL y tableros.','Data or product analytics. Remote from Peru. Experience with SQL and dashboards.'],
   floor:['Base bruta mínima al mes','Minimum monthly base, gross'],
   unknown:['Aceptar salario sin publicar','Allow undisclosed pay'], guard:['Excluir guardias obligatorias','Exclude mandatory on-call work'],
@@ -10,7 +10,7 @@ const words = {
   footer:['Uso personal gratuito · Cero envíos','Free for personal use · No applications sent'],
   shortlist:['Priorizar','Shortlist'], review:['Verificar','Check'], skip:['Descartar','Skip'], risk:['Riesgo','Risk'],
   hold:['No reenviar','Do not retry'], duplicate:['Duplicada','Duplicate'],
-  title:['Prueba con tu asistente','Try your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],
+  title:['Prueba con tu asistente','Try your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.es.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],
   mode:['Objetivo inicial','First goal'], demo:['Probar seis avisos ficticios','Try six fictional listings'],
   find:['Encontrar oportunidades','Find opportunities'],draft:['Preparar mi candidatura','Prepare my application'],prompt:['Mensaje para tu agente','Message for your assistant'],
   copy:['Copiar mensaje','Copy message'],copied:['Mensaje copiado','Copied'],manual:['Texto seleccionado. Usa Copiar en tu dispositivo.','Text selected. Use Copy on your device.'],close:['Cerrar','Close'],
@@ -19,7 +19,7 @@ const words = {
   demos:['Haz la demostración con los seis avisos ficticios. Explica tus decisiones sin usar mis datos ni abrir portales.','Run the six fictional listings. Explain your decisions without using my data or visiting job sites.'],
   research:['Quiero buscar empleo en privado. Pregúntame solo lo que falte para definir mi perfil y mis filtros. Antes de buscar, resume el alcance. Quiero hasta tres vacantes verificadas con fuente, pruebas de encaje y dudas.','Help me search privately. Ask only for missing constraints and summarize scope before starting. Return up to three verified openings with sources, evidence and gaps.'],
   prepare:['Ayúdame a comparar una oferta con mi CV en privado. Dime qué requisitos puedo demostrar y prepara los cambios para mi revisión. No inventes experiencia.','Compare an opening with my résumé privately. Show evidence and prepare edits for review. Never invent experience.'],
-  prefix:['Lee SKILL.md en el archivo adjunto o en','Read SKILL.md in the attachment or at'],
+  prefix:['Lee SKILL.es.md en el archivo adjunto o en','Read SKILL.md in the attachment or at'],
   suffix:['No envíes candidaturas, no contactes a nadie ni publiques datos.','Do not submit, contact anyone or publish data.']
 };
 let lang = 0, opened = 0;
@@ -132,4 +132,4 @@ el('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(el('prompt').value); el('copied').textContent = t('copied'); }
   catch { el('prompt').select(); el('copied').textContent = t('manual'); }
 };
-language(0);
+language(detectLanguage(navigator.languages, navigator.language) === 'es' ? 0 : 1);

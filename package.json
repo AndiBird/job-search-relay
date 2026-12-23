@@ -1,6 +1,6 @@
 {
   "name": "job-search-relay",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A private, evidence-led job search workflow for AI assistants.",
   "private": true,
   "type": "module",

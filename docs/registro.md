@@ -1,10 +1,12 @@
 # Registro privado · Contrato de datos 1.1
 
-Este documento es para el agente o la persona que integra herramientas. Para probar el proyecto basta la guía `SKILL.md`. Todos los nombres de ejemplo son ficticios.
+**[Read in English](registro.en.md)** · Español
+
+Este documento es para el agente o la persona que integra herramientas. Para probar el proyecto basta la guía `SKILL.es.md`. Todos los nombres de ejemplo son ficticios.
 
 ## Preparar una sola vez
 
-**Sin terminal.** En un espacio privado nuevo y confirmado por su titular, copia el contenido de `template/` en la raíz. Conserva el README y el historial de esa carpeta. Añade desde el proyecto `AGENTS.md`, `SKILL.md`, `docs/registro.md`, `docs/actividad.md`, `docs/panel.md`, `LICENSE` y `NOTICE` en las mismas rutas. Sincroniza una única rama privada `main`. No hagas un fork público ni añadas un remoto público. No copies flujos de CI, datos de prueba ni historiales de otras búsquedas.
+**Sin terminal.** En un espacio privado nuevo y confirmado por su titular, copia el contenido de `template/` en la raíz. Conserva el README y el historial de esa carpeta. Añade desde el proyecto `AGENTS.md`, `SKILL.md`, `SKILL.es.md`, `docs/registro.md`, `docs/registro.en.md`, `docs/actividad.md`, `docs/actividad.en.md`, `docs/panel.md`, `docs/panel.en.md`, `LICENSE` y `NOTICE` en las mismas rutas. Sincroniza una única rama privada `main`. No hagas un fork público ni añadas un remoto público. No copies flujos de CI, datos de prueba ni historiales de otras búsquedas.
 
 **Con terminal.** Desde la copia pública usa `node relay.mjs init ../mi-registro`. Crea un directorio nuevo con las mismas piezas. El comando no crea un repositorio remoto, no concede acceso ni cifra el directorio. Revisa los permisos del sistema local, las copias de seguridad, la sincronización de carpetas y el destino remoto antes de usar datos reales. No uses las rutas públicas para trabajar.
 

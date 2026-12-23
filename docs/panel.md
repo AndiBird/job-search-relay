@@ -1,4 +1,6 @@
-# Panel privado · Job Search Relay 1.1
+# Panel privado · Job Search Relay 1.2
+
+**[Read in English](panel.en.md)** · Español
 
 Para que tu agente lo prepare, dile «Quiero el panel privado. Verifica si puedes usar mi equipo y mi registro de forma segura. Si tienes acceso autorizado, instala la versión aprobada, prueba la lectura y déjame un acceso directo. Mantén mis rutinas y permisos. Muéstrame el último registro real sin publicar nada».
 
@@ -9,13 +11,17 @@ La demostración HTML sigue siendo independiente y funciona sin conexión. El pa
 En una terminal del equipo local, desde una carpeta de proyectos, ejecuta lo siguiente.
 
 ```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.2.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
 ```
 
 Verás cambios ficticios durante 24 segundos. Ciérralo con Ctrl+C. Sin opciones ni variables de repositorio, `npm run dashboard` también abre el modo de datos ficticios e imprime el enlace. Con `--open` intenta abrir el navegador automáticamente.
+
+**Idioma.** El panel y la demo usan el primer idioma compatible del navegador. Si ninguno coincide, inician en inglés. Elige **English** o **Español** en el encabezado. El panel conserva la elección en la sesión de esa pestaña y mantiene los filtros al cambiar de idioma. Las notas de los agentes y los registros privados conservan su texto original. La demo HTML no guarda preferencias. Pico se muestra sin animación si tu dispositivo solicita reducir el movimiento.
+
+**Actualizar desde 1.1.** Instala el código público en una carpeta nueva, prueba la demo y conecta la misma fuente privada. El formato de datos sigue en 1.1. No hace falta migrar, cambiar permisos, reconfigurar agentes ni reiniciar el registro. Para volver al panel anterior, cierra el nuevo y abre la copia previa.
 
 ## Conectar tu registro
 
@@ -46,7 +52,7 @@ npm run dashboard -- --dir ../mi-registro --open
 ## Pasar desde la versión 1.0
 
 1. Comprueba el último estado válido y la ausencia de una operación crítica en curso. No vuelvas a inicializar un registro en uso. Mantén intactos sus expedientes, criterios, horarios, documentos y permisos.
-2. Añade `runs/`, `activity/`, `vacancies/` y las guías `docs/actividad.md` y `docs/panel.md`. Incorpora las instrucciones nuevas en las guías privadas conservando las personalizaciones. Fija la versión revisada. Los agentes deben leer [el formato de actividad](actividad.md) en cada turno. Los registros antiguos se pueden visualizar sin inventar eventos. `reconciliation/legacy-applications.json` debe contener una lista `entries` de candidaturas identificables si se usa.
+2. Añade `runs/`, `activity/`, `vacancies/` y ambos idiomas de las guías `docs/actividad.md` y `docs/panel.md`. Incorpora las instrucciones nuevas en las guías privadas conservando las personalizaciones. Fija la versión revisada. Los agentes deben leer [el formato de actividad](actividad.md) en cada turno. Los registros antiguos se pueden visualizar sin inventar eventos. `reconciliation/legacy-applications.json` debe contener una lista `entries` de candidaturas identificables si se usa.
 3. Comprueba que coincidan agentes, turnos e historial. Si hace falta revertir la instrumentación, cierra el panel y revierte solo los cambios de instrucciones y versión. Preserva las bitácoras y cualquier cambio operativo posterior. Nunca retrocedas la rama completa.
 
 **Privacidad.** El servidor escucha en `127.0.0.1` con puerto aleatorio. Usa el enlace completo que imprime al iniciar. Su clave temporal se retira de la barra y se conserva en la sesión de la pestaña. No compartas ese enlace, la terminal, capturas reales ni la pantalla del panel. Evita túneles, reenvío de puertos, servidores web públicos y extensiones no confiables. Con Ctrl+C caduca la sesión. La caché del servidor está en memoria. GitHub, el navegador y el sistema operativo mantienen sus propios controles y registros.

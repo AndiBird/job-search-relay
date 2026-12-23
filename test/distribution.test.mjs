@@ -25,6 +25,9 @@ test('initialization is inert, separate and never overwrites', async t => {
   assert.equal(run('init',join(base,'private')).status,1);
   assert.deepEqual(result('check',dir),{valid:true,criteria:'draft',lock:'idle',active_agents:0,applications:0});
   assert.equal(result('digest',dir).total,0);
+  for (const guide of ['SKILL.md','SKILL.es.md',...['registro','panel','actividad'].flatMap(name=>['docs/'+name+'.md','docs/'+name+'.en.md'])]) {
+    assert.equal(await readFile(join(dir,guide),'utf8'),await file(guide));
+  }
   const path = join(root,'job.json');
   await writeFile(path,JSON.stringify(jobs[0]));
   assert.equal(result('review',dir,path).decision,'hold');
@@ -35,7 +38,7 @@ test('initialization is inert, separate and never overwrites', async t => {
 });
 test('demo has no hidden network calls or stale generated code', async () => {
   const html = await file('Job-Search-Relay.html');
-  const parts = await Promise.all(['src/core.mjs','examples/demo.mjs','src/page.mjs'].map(file));
+  const parts = await Promise.all(['src/core.mjs','src/language.mjs','examples/demo.mjs','src/page.mjs'].map(file));
   const code = parts.join('\n').replace(/^export /gm,'');
   const notice = (await Promise.all(['NOTICE','LICENSE'].map(file))).join('\n');
   assert.equal(html,(await file('src/page.html')).replace('/* BUNDLE */',()=>code) + '<!--\n' + notice + '-->\n');
@@ -76,7 +79,7 @@ test('all slider combinations, languages, details, prompts and clipboard fallbac
   const doc = {createElement:()=>new Tag(),getElementById:get,documentElement:{},querySelectorAll:()=>labels};
   const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
   runInNewContext(script,{document:doc,structuredClone,TextEncoder,URL,navigator:{}},{timeout:2000});
-  assert.equal(get('headline').textContent,'Una prioridad.');
+  assert.equal(get('headline').textContent,'One priority.');
   for(const lang of ['es','en']) {
     get(lang).onclick();
     assert(labels.every(n=>n.textContent));
@@ -102,7 +105,7 @@ test('all slider combinations, languages, details, prompts and clipboard fallbac
       get('mode').value=v;
       get('mode').onchange();
       const p = get('prompt').value;
-      assert(p.includes('SKILL.md') && !p.includes('Perú') && !p.includes('undefined'));
+      assert(p.includes(lang==='es'?'SKILL.es.md':'SKILL.md') && !p.includes('Perú') && !p.includes('undefined'));
     }
     await get('copy').onclick();
     assert(get('prompt').selected);
@@ -121,12 +124,13 @@ test('no broken relative Markdown links', async () => {
     }
   }
 });
-test('the documented example is executable and the cutoff changes the decision', async () => {
+for (const doc of ['docs/registro.md','docs/registro.en.md'])
+test(doc+' has an executable example and the cutoff changes the decision', async () => {
   const root = await mkdtemp(join(tmpdir(),'relay-docs-'));
   try {
     const dir = join(root,'data');
     result('init',dir);
-    const examples = Array.from((await file('docs/registro.md')).matchAll(/```json\n([^]*?)\n```/g),x=>JSON.parse(x[1]));
+    const examples = Array.from((await file(doc)).matchAll(/```json\n([^]*?)\n```/g),x=>JSON.parse(x[1]));
     const [rules,job] = examples;
     const input = join(root,'job.json');
     await writeFile(input,JSON.stringify(job));

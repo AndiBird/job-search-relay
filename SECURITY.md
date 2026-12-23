@@ -1,5 +1,7 @@
 # Privacidad y seguridad
 
+**[Read in English](SECURITY.en.md)** · Español
+
 ## Qué pertenece a cada lugar
 
 | Lugar | Permitido | Mantén fuera |

@@ -1,5 +1,7 @@
 # Mensajes para tu asistente
 
+**[Read in English](conversaciones.en.md)** · Español
+
 Usa solo el que corresponda al momento de tu búsqueda. El agente debe recordar el alcance autorizado en el espacio privado que hayas elegido.
 
 ## Si todavía no sabes cómo se llama el cargo

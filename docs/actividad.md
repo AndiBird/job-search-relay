@@ -1,5 +1,7 @@
 # Actividad de agentes · v1.1
 
+**[Read in English](actividad.en.md)** · Español
+
 Conserva el registro privado como única fuente operativa. Esta ampliación describe lo observado. Las decisiones de envío dependen de los permisos, criterios, horarios, bloqueo, reserva y acuse del contrato de registro. El panel se puede cerrar sin afectar la búsqueda.
 
 ## En cada turno existente

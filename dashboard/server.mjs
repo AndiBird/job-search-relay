@@ -10,9 +10,11 @@ async function assets() {
     bundle:true,write:false,minify:true,legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}});
   const css=await readFile(new URL('./style.css',import.meta.url));
   return new Map([
-    ['/', ['text/html','<!doctype html><html lang="es"><meta charset="UTF-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi búsqueda · Job Search Relay</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><div id="root">Conectando…</div></html>']],
+    ['/', ['text/html','<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My job search · Job Search Relay</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><div id="root">Job Search Relay</div></html>']],
     ['/app.js',['text/javascript',app.outputFiles[0].contents]],
-    ['/style.css',['text/css',css]]
+    ['/style.css',['text/css',css]],
+    ['/pico.webp',['image/webp',await readFile(new URL('../docs/pico.webp',import.meta.url))]],
+    ['/pico-still.webp',['image/webp',await readFile(new URL('../docs/pico-still.webp',import.meta.url))]]
   ]);
 }
 export async function serve(source) {
@@ -55,14 +57,14 @@ export async function serve(source) {
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','no-referrer');
     res.setHeader('X-Frame-Options','DENY');
-    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
     const reject=code=>{res.writeHead(code);res.end();};
     if(req.headers.host!==host || (req.headers.origin && req.headers.origin!=='http://'+host)
       || ![undefined,'none','same-origin'].includes(req.headers['sec-fetch-site']))return reject(403);
     if(req.method!=='GET')return reject(405);
     if(staticFiles.has(req.url)){
       const [type,value]=staticFiles.get(req.url);
-      res.setHeader('Content-Type',type+'; charset=utf-8');
+      res.setHeader('Content-Type',type.startsWith('text/') ? type+'; charset=utf-8' : type);
       return res.end(value);
     }
     if(req.url!=='/events')return reject(404);

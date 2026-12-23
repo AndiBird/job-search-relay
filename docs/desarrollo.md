@@ -1,5 +1,7 @@
 # Herramientas opcionales
 
+**[Read in English](desarrollo.en.md)** · Español
+
 Usa Node.js 22 o posterior desde la raíz. La consola no requiere dependencias. Para el [panel](panel.md) y la suite completa ejecuta `npm ci --ignore-scripts`. El chat y el ejemplo interactivo pueden usarse sin Node.js.
 
 | Comando | Resultado |

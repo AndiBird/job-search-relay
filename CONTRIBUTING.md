@@ -1,5 +1,7 @@
 # Cómo colaborar
 
+**[Read in English](CONTRIBUTING.en.md)** · Español
+
 Puedes proponer problemas de uso, pruebas con datos ficticios, traducciones y mejoras de accesibilidad. Abre una incidencia con el resultado esperado, el resultado obtenido y un ejemplo mínimo. Si afecta la privacidad, sigue [SECURITY.md](SECURITY.md).
 
 Antes de preparar una contribución de código o contenido, acuerda con el creador los derechos necesarios para su incorporación y eventual licencia comercial. El proyecto conserva una licencia no comercial para el público y permite acuerdos separados con terceros. El mantenimiento no debe incorporar material de terceros sin permiso suficiente. No compartas contribuciones de tu empleador sin autorización.

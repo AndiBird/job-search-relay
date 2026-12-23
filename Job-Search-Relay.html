@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,11 +32,13 @@ dialog{margin:auto;border:1px solid var(--line);width:min(92vw,540px);border-rad
 @media(max-width:900px){main{grid-template-columns:238px minmax(0,1fr);gap:16px}.pad,.top{padding:17px}.row{padding:14px;gap:10px}.explain{padding:0 22px 14px 66px}.summary small{font-size:12px}.identifier{display:none}.brand{font-size:18px}}
 @media(max-width:730px){main{grid-template-columns:1fr}.wrap{width:92%}nav .wrap{min-height:65px}.brand{gap:8px;font-size:16px}.mark{width:31px;height:31px;border-radius:9px}.mark svg{width:22px}.flex{gap:9px}.langs button{height:28px;width:31px}.action{padding:10px;gap:6px;font-size:13px}#start svg{display:none}.hero{padding:24px 0 19px}.hero p{font-size:14px}h1{letter-spacing:-1.5px;font-size:39px;margin:10px 0}.section{padding:13px 0}.profile{margin:5px 0 12px}.note{display:none}.switch+.switch{margin-top:9px}.section output{font-size:23px}.row{display:grid;grid-template-columns:38px 1fr 18px;gap:4px 9px}.initials{height:36px;width:36px}.summary strong{font-size:15px}.status{grid-column:2;justify-self:start;font-size:11px;padding:3px 8px}.symbol{grid-column:3;grid-row:1/3}.identifier{display:inline}.explain{padding:0 16px 14px 61px}.top small{font-size:11px}.top h2,h2{font-size:17px}footer{flex-wrap:wrap;gap:5px}dialog{padding:18px}}
 @media(max-width:420px){.brand{font-size:15px}.langs button{width:25px}.action{font-size:12px}nav .wrap,nav .flex{gap:5px}.top h2{font-size:16px}}
+.langs button{width:auto;min-height:34px;padding:0 12px;font-family:inherit;font-size:14px}
+@media(max-width:560px){nav .wrap{flex-wrap:wrap;padding:10px 0;row-gap:9px}nav .flex{width:100%;justify-content:space-between}.langs button{font-size:13px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><div class="brand"><span class="mark"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32" fill="none"><path d="M4 22h6c8 0 5-13 13-13h4M21 3l6 6-6 6" stroke="#AFF4CA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="22" r="4" fill="#fff"/></svg></span>Job Search Relay</div>
-<div class="flex"><div class="langs"><button id="es" lang="es" aria-label="Español">ES</button><button id="en" lang="en" aria-label="English">EN</button></div>
+<div class="flex"><div class="langs"><button id="en" lang="en">English</button><button id="es" lang="es">Español</button></div>
 <button class="action" id="start"><span data-t="start"></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 10h14M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></nav>
 <div class="wrap">
 <header class="hero"><div class="label"><span class="dot"></span><span data-t="sample"></span></div>
@@ -217,6 +219,15 @@ function digest(entries, at = new Date().toISOString()) {
   return { total: entries.length, byStatus, verify, due };
 }
 
+// Respect the first supported browser preference, including regional variants.
+function detectLanguage(languages, fallback) {
+  for (const tag of [...(Array.isArray(languages) ? languages : []), fallback]) {
+    const code = String(tag).toLowerCase().split(/[-_]/)[0];
+    if (code === 'en' || code === 'es') return code;
+  }
+  return 'en';
+}
+
 // Fictional event. Domains under .example are never contacted.
 const criteria = {
   schema_version: 1, status: 'active', updated_at: '2026-06-01T12:00:00Z', timezone: 'America/Lima',
@@ -266,7 +277,7 @@ const previous = [{
 const el = id => document.getElementById(id);
 const words = {
   start:['Empezar','Start'], sample:['Demo sin conexión · Datos ficticios','Offline demo · Fictional data'],
-  lead:['Seis avisos.','Six listings.'], sub:['Prueba los filtros con datos ficticios. Para ver la actividad real, inicia el panel privado con npm run dashboard y conecta tu registro según docs/panel.md.','Try the filters with fictional data. For live activity, start the private dashboard with npm run dashboard and connect your ledger as described in docs/panel.md.'],
+  lead:['Seis avisos.','Six listings.'], sub:['Prueba los filtros con datos ficticios. Para ver la actividad real, inicia el panel privado con npm run dashboard y conecta tu registro según docs/panel.md.','Try the filters with fictional data. For live activity, start the private dashboard with npm run dashboard and connect your ledger as described in docs/panel.en.md.'],
   rules:['Criterios','Criteria'], reset:['Restablecer','Reset'], profile:['Analítica de datos o producto. Trabajo remoto desde Perú. Experiencia en SQL y tableros.','Data or product analytics. Remote from Peru. Experience with SQL and dashboards.'],
   floor:['Base bruta mínima al mes','Minimum monthly base, gross'],
   unknown:['Aceptar salario sin publicar','Allow undisclosed pay'], guard:['Excluir guardias obligatorias','Exclude mandatory on-call work'],
@@ -275,7 +286,7 @@ const words = {
   footer:['Uso personal gratuito · Cero envíos','Free for personal use · No applications sent'],
   shortlist:['Priorizar','Shortlist'], review:['Verificar','Check'], skip:['Descartar','Skip'], risk:['Riesgo','Risk'],
   hold:['No reenviar','Do not retry'], duplicate:['Duplicada','Duplicate'],
-  title:['Prueba con tu asistente','Try your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],
+  title:['Prueba con tu asistente','Try your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.es.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],
   mode:['Objetivo inicial','First goal'], demo:['Probar seis avisos ficticios','Try six fictional listings'],
   find:['Encontrar oportunidades','Find opportunities'],draft:['Preparar mi candidatura','Prepare my application'],prompt:['Mensaje para tu agente','Message for your assistant'],
   copy:['Copiar mensaje','Copy message'],copied:['Mensaje copiado','Copied'],manual:['Texto seleccionado. Usa Copiar en tu dispositivo.','Text selected. Use Copy on your device.'],close:['Cerrar','Close'],
@@ -284,7 +295,7 @@ const words = {
   demos:['Haz la demostración con los seis avisos ficticios. Explica tus decisiones sin usar mis datos ni abrir portales.','Run the six fictional listings. Explain your decisions without using my data or visiting job sites.'],
   research:['Quiero buscar empleo en privado. Pregúntame solo lo que falte para definir mi perfil y mis filtros. Antes de buscar, resume el alcance. Quiero hasta tres vacantes verificadas con fuente, pruebas de encaje y dudas.','Help me search privately. Ask only for missing constraints and summarize scope before starting. Return up to three verified openings with sources, evidence and gaps.'],
   prepare:['Ayúdame a comparar una oferta con mi CV en privado. Dime qué requisitos puedo demostrar y prepara los cambios para mi revisión. No inventes experiencia.','Compare an opening with my résumé privately. Show evidence and prepare edits for review. Never invent experience.'],
-  prefix:['Lee SKILL.md en el archivo adjunto o en','Read SKILL.md in the attachment or at'],
+  prefix:['Lee SKILL.es.md en el archivo adjunto o en','Read SKILL.md in the attachment or at'],
   suffix:['No envíes candidaturas, no contactes a nadie ni publiques datos.','Do not submit, contact anyone or publish data.']
 };
 let lang = 0, opened = 0;
@@ -397,7 +408,7 @@ el('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(el('prompt').value); el('copied').textContent = t('copied'); }
   catch { el('prompt').select(); el('copied').textContent = t('manual'); }
 };
-language(0);
+language(detectLanguage(navigator.languages, navigator.language) === 'es' ? 0 : 1);
 
 </script>
 </body>

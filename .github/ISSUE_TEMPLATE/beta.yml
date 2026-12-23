@@ -1,0 +1,35 @@
+name: "Beta feedback · Comentarios de la beta"
+description: "Tell us what worked or got in your way. Cuéntanos qué funcionó o dónde te atascaste."
+title: "[Beta] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public. Use fictional examples only.** Leave out real names, résumés, screenshots, session links, tokens and private job data. For security issues see [private reporting](https://github.com/AndiBird/job-search-relay/blob/main/SECURITY.en.md).
+
+        **Este informe es público. Usa solo ejemplos ficticios.** Omite nombres reales, CV, capturas, enlaces de sesión, tokens y datos de tu búsqueda. Para temas de seguridad usa el [canal privado](https://github.com/AndiBird/job-search-relay/blob/main/SECURITY.md).
+  - type: dropdown
+    id: experience
+    attributes:
+      label: "What did you try? · ¿Qué probaste?"
+      options:
+        - "First chat · Primer chat"
+        - "Offline demo · Demo sin conexión"
+        - "Dashboard · Panel"
+        - "Language switch · Cambio de idioma"
+        - "Agent coordination · Coordinación de agentes"
+        - "Something else · Otro"
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "What happened? · ¿Cómo te fue?"
+      description: "What did you expect and what happened instead? ¿Qué esperabas y qué ocurrió?"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Optional version, device and language · Versión, dispositivo e idioma opcionales"
+      placeholder: "v1.2.0 · Android · Español"
