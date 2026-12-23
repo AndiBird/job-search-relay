@@ -1,6 +1,8 @@
 import { ensure, filled, keyOf, validID, validateCriteria, collision } from './core.mjs';
 import { validateApplication, validateRegistry, checkUpdate } from './coordination.mjs';
 
+import { progressFiles, validateRun } from './journal.mjs';
+
 const lockPath = 'coordination/active-search.json';
 const allowed = p => /^applications\/[^/]+\.json$/.test(p);
 export async function loadState(read, paths) {
@@ -25,7 +27,16 @@ export async function loadState(read, paths) {
     ensure(!clash || clash === 'review', 'Duplicate in ledger');
     entries.push(app);
   }
-  return { criteria, registry, schedules, lock, entries };
+  const legacyPath = 'reconciliation/legacy-applications.json';
+  const legacy = paths.includes(legacyPath) ? (await read(legacyPath)).entries : [];
+  ensure(Array.isArray(legacy), 'Incomplete historical ledger');
+  for (const old of legacy) {
+    keyOf(old);
+    ensure(filled(old.status) && filled(old.role) && filled(old.location) && filled(old.url) &&
+      (old.additional_job_ids == null || (Array.isArray(old.additional_job_ids) && old.additional_job_ids.every(filled))),
+      'Incomplete legacy identity');
+  }
+  return { criteria, registry, schedules, lock, entries, legacy };
 }
 
 const mutation = 'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input:$input) { commit { oid } } }';
@@ -51,6 +62,8 @@ export function githubStore({ repo, repoId, request }) {
     const tree = await request('GET', route + '/git/trees/' + commit.tree.sha + '?recursive=1');
     ensure(tree.truncated === false && Array.isArray(tree.tree), 'Incomplete inventory');
     const files = new Map(tree.tree.filter(x => x.type !== 'tree').map(x => [x.path,x]));
+    const live=new Set(tree.tree.map(x=>x.sha));
+    for(const key of cache.keys())if(!live.has(key))cache.delete(key);
     const read = async path => {
       const item = files.get(path);
       ensure(item?.type === 'blob' && item.mode === '100644' && item.size <= 256 * 1024, 'Invalid data file');
@@ -61,7 +74,7 @@ export function githubStore({ repo, repoId, request }) {
       }
       return JSON.parse(cache.get(item.sha));
     };
-    return { ...await loadState(read, [...files.keys()]), private: true, revision, files };
+    return { ...await loadState(read, [...files.keys()]), private: true, revision, files, readFile: read };
   }
   async function write(path, value, revision, create) {
     const s = await snapshot();
@@ -70,7 +83,7 @@ export function githubStore({ repo, repoId, request }) {
     else {
       ensure(allowed(path) && path === 'applications/' + keyOf(validateApplication(value)) + '.json', 'Bad path');
       if (create) {
-        ensure(value.status === 'reserved' && !collision(value,s.entries), 'Reserved or ambiguous');
+        ensure(value.status === 'reserved' && !collision(value,[...s.entries,...s.legacy]), 'Reserved or ambiguous');
         ensure(s.lock.status === 'active' && s.lock.owner_agent === value.owner_agent &&
           s.lock.run_id === value.run_id, 'Reservation requires current lock');
       } else {
@@ -79,16 +92,37 @@ export function githubStore({ repo, repoId, request }) {
         checkUpdate(prior,value);
       }
     }
+    return commit({[path]:value}, revision);
+  }
+  async function report(packet,revision) {
+    const s = await snapshot();
+    const run = validateRun(packet.run);
+    ensure(revision === s.revision && filled(revision),'Stale report');
+    const agent=s.registry.agents.find(a=>a.id===run.agent_id && a.status==='active');
+    ensure(agent && s.criteria.status==='active','Inactive reporter');
+    if (run.kind==='portal') ensure(s.lock.status==='active' && s.lock.run_id===run.run_id &&
+      s.lock.owner_agent===agent.owner_agent,'Run does not own the portal');
+    else ensure(agent.email_read && s.lock.status==='idle' && !packet.items?.length,'Wait until portal is idle for email observations');
+    const prev={};
+    for(const kind of ['runs','activity','vacancies']) {
+      const path=kind+'/'+run.run_id+'.json';
+      if(s.files.has(path))prev[kind]=await s.readFile(path);
+    }
+    return commit(progressFiles(packet,prev),revision);
+  }
+  async function commit(changes,revision) {
     await verifyRepo();
     const input = {
       branch: { repositoryNameWithOwner: repo, refName: 'refs/heads/main' }, expectedHeadOid: revision,
       message: { headline: 'Update private search state' },
-      fileChanges: { additions: [{ path, contents: Buffer.from(JSON.stringify(value, null, 2) + '\n').toString('base64') }] }
+      fileChanges: { additions: Object.entries(changes).map(([path,value])=>({
+        path, contents: Buffer.from(JSON.stringify(value, null, 2) + '\n').toString('base64')
+      })) }
     };
     const result = await request('POST','/graphql',{ query: mutation, variables: { input } });
     const oid = result.data?.createCommitOnBranch?.commit?.oid;
     ensure(!result.errors?.length && filled(oid), 'Write unconfirmed. Reconcile before continuing');
     return oid;
   }
-  return { read: snapshot, create: (p,v,r) => write(p,v,r,true), update: (p,v,r) => write(p,v,r,false) };
+  return { read: snapshot, report, create: (p,v,r) => write(p,v,r,true), update: (p,v,r) => write(p,v,r,false) };
 }

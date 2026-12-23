@@ -2,7 +2,7 @@
 import { readFile, readdir, realpath, mkdir, lstat, copyFile, constants, chmod } from 'node:fs/promises';
 import { join, relative, isAbsolute, resolve, dirname, basename, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ensure, triage, digest, evaluate } from './src/core.mjs';
+import { ensure, triage, digest, evaluate, collision } from './src/core.mjs';
 import { loadState } from './src/store.mjs';
 import { criteria, jobs, previous } from './examples/demo.mjs';
 
@@ -31,7 +31,7 @@ async function init(dir) {
   const source = join(root,'template');
   for (const p of await readdir(source)) await copy(join(source,p), join(dest,p));
   await mkdir(join(dest,'docs'), { mode: 0o700 });
-  for (const p of ['SKILL.md','AGENTS.md','docs/registro.md','LICENSE','NOTICE']) {
+  for (const p of ['SKILL.md','AGENTS.md','docs/registro.md','docs/actividad.md','docs/panel.md','LICENSE','NOTICE']) {
     await copy(join(root,p), join(dest,p));
   }
   return { created: true, criteria: 'draft', agent: 'pending', submissions: false };
@@ -49,6 +49,11 @@ async function snapshot(dir) {
     ensure((await lstat(join(base,d))).isDirectory(), 'Missing folder or unsafe link');
     for (const p of await readdir(join(base,d))) paths.push(d + '/' + p);
   }
+  if (paths.includes('reconciliation')) {
+    const folder = join(base, 'reconciliation');
+    ensure((await lstat(folder)).isDirectory(),'Unsafe reconciliation folder');
+    for(const p of await readdir(folder)) paths.push('reconciliation/'+p);
+  }
   return loadState(p => json(join(base,p)), paths);
 }
 async function main([cmd, dir, input]) {
@@ -59,11 +64,13 @@ async function main([cmd, dir, input]) {
   ensure(dir && ['init','check','review','digest'].includes(cmd), 'See node relay.mjs --help');
   if (cmd === 'init') return init(dir);
   const s = await snapshot(dir);
+  const all = [...s.entries, ...s.legacy.filter(x => !['duplicate','hold'].includes(collision(x,s.entries)) &&
+    !s.entries.some(current=>['duplicate','hold'].includes(collision(current,[x]))))];
   if (cmd === 'check') return { valid: true, criteria: s.criteria.status, lock: s.lock.status,
-    active_agents: s.registry.agents.filter(a => a.status === 'active').length, applications: s.entries.length };
-  if (cmd === 'digest') return digest(s.entries,input);
+    active_agents: s.registry.agents.filter(a => a.status === 'active').length, applications: all.length };
+  if (cmd === 'digest') return digest(all,input);
   ensure(input, 'Provide a job JSON file');
-  return evaluate(s.criteria, await json(input), s.entries);
+  return evaluate(s.criteria, await json(input), [...s.entries,...s.legacy]);
 }
 try {
   console.log(JSON.stringify(await main(process.argv.slice(2)), null, 2));

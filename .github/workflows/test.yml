@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node --test
       - run: node src/build.mjs
       - run: git diff --exit-code -- Job-Search-Relay.html

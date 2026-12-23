@@ -6,6 +6,23 @@
 
 Creado por **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Uso personal gratuito con atribución. Tu sueldo es tuyo.
 
+## Nuevo en v1.1 · Tu búsqueda en vivo
+
+**¿Qué encontró tu agente y por qué descartó esa vacante?** Abre el panel privado, filtra por agente y sigue cada candidatura desde la reserva hasta la entrevista o la oferta. El navegador se actualiza con los cambios que el agente registra. Funciona en tu equipo, incluso si los agentes trabajan desde otros dispositivos con tu registro privado de GitHub.
+
+![Panel local con dos agentes, vacantes descartadas y una entrevista. Datos ficticios.](docs/panel.webp)
+
+[Conectar mi registro y ver los requisitos](docs/panel.md) · [Formato para agentes](docs/actividad.md) · [Ver los cambios](CHANGELOG.md)
+
+Pídele a tu agente «Configura el panel local de Job Search Relay siguiendo docs/panel.md y comprueba que muestre mi historial». Para probarlo con datos ficticios, desde la raíz del proyecto con Node.js 22 o posterior ejecuta lo siguiente.
+
+```sh
+npm ci --ignore-scripts
+npm run dashboard -- --demo --open
+```
+
+El panel es opcional. El chat y la demo HTML siguen funcionando sin instalar paquetes.
+
 ## Empieza en el chat que ya usas
 
 Copia este mensaje en tu conversación con Dots, Grok Bot, Muse AI u otro asistente que pueda leer instrucciones. Puedes hacerlo sin instalar nada.
@@ -55,10 +72,11 @@ Es un ejemplo ficticio. Para experimentar, descarga [Job-Search-Relay.html](Job-
 
 ## Para quienes desarrollan herramientas
 
-Con Node.js 22 o posterior, sin instalar paquetes, ejecuta desde la raíz lo siguiente.
+La demostración de consola usa solo Node.js 22 o posterior. Para las pruebas del panel instala también las dependencias.
 
 ```sh
 node relay.mjs demo
+npm ci --ignore-scripts
 node --test
 ```
 

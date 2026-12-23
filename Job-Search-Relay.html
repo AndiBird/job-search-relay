@@ -138,7 +138,9 @@ function links(j) {
 function collision(j, previous) {
   const linksNow = links(j);
   const key = keyOf(j);
-  const exact = previous.find(p => keyOf(p) === key || links(p).some(url => linksNow.includes(url)));
+  const exact = previous.find(p => keyOf(p) === key ||
+    (slug(j.ats) === slug(p.ats) && p.additional_job_ids?.some(id => slug(id) === slug(j.job_id))) ||
+    links(p).some(url => linksNow.includes(url)));
   if (exact) return ['uncertain','reserved','not_submitted'].includes(exact.status) ? 'hold' : 'duplicate';
   const possible = previous.some(p =>
     (slug(j.ats) === slug(p.ats) && slug(j.job_id) === slug(p.job_id)) ||
@@ -264,7 +266,7 @@ const previous = [{
 const el = id => document.getElementById(id);
 const words = {
   start:['Empezar','Start'], sample:['Demo sin conexión · Datos ficticios','Offline demo · Fictional data'],
-  lead:['Seis avisos.','Six listings.'], sub:['Ajusta los criterios y descubre qué recomendaría tu agente antes de postular.','Adjust the criteria to see what your assistant would recommend before applying.'],
+  lead:['Seis avisos.','Six listings.'], sub:['Prueba los filtros con datos ficticios. Para ver la actividad real, inicia el panel privado con npm run dashboard y conecta tu registro según docs/panel.md.','Try the filters with fictional data. For live activity, start the private dashboard with npm run dashboard and connect your ledger as described in docs/panel.md.'],
   rules:['Criterios','Criteria'], reset:['Restablecer','Reset'], profile:['Analítica de datos o producto. Trabajo remoto desde Perú. Experiencia en SQL y tableros.','Data or product analytics. Remote from Peru. Experience with SQL and dashboards.'],
   floor:['Base bruta mínima al mes','Minimum monthly base, gross'],
   unknown:['Aceptar salario sin publicar','Allow undisclosed pay'], guard:['Excluir guardias obligatorias','Exclude mandatory on-call work'],

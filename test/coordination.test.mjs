@@ -37,8 +37,7 @@ function simulatedGitHub() {
       assert.equal(i.branch.repositoryNameWithOwner,repo);
       assert.equal(i.branch.refName,'refs/heads/main');
       if (i.expectedHeadOid !== getVersion()) return {errors:[{message:'Changed head'}]};
-      const file = i.fileChanges.additions[0];
-      data[file.path] = JSON.parse(Buffer.from(file.contents,'base64'));
+      for (const file of i.fileChanges.additions) data[file.path] = JSON.parse(Buffer.from(file.contents,'base64'));
       head++;
       if (options.failure) throw new Error('Connection lost after commit');
       return {data:{createCommitOnBranch:{commit:{oid:getVersion()}}}};
@@ -167,4 +166,67 @@ test('an extra private field or raw archive link cannot enter a reservation', as
     await assert.rejects(reserve(f.store,'a','r',withExtra,approval(s.revision),at));
   }
   assert.equal((await f.store.read()).entries.length,0);
+});
+test('legacy alternative IDs stop a second reservation without editing history',async()=>{
+  const f=simulatedGitHub();
+  const legacy={...job,job_id:'former',url:'https://example.org/old',status:'submitted',additional_job_ids:[job.job_id]};
+  f.data['reconciliation/legacy-applications.json']={entries:[legacy]};
+  const s=await acquire(f.store,'a','r',now);
+  await assert.rejects(reserve(f.store,'a','r',job,approval(s.revision),at));
+  assert.equal((await f.store.read()).entries.length,0);
+  assert.equal(f.getVersion(),s.revision);
+});
+
+test('one conditional commit per update, current holder only, re-read after reporting',async()=>{
+  const f=simulatedGitHub();
+  const run={schema_version:1,agent_id:'a',run_id:'run-a',kind:'portal',status:'running',
+    stage:'searching',started_at:at,updated_at:at};
+  const packet={run,events:[{id:'e1',stage:'searching',at,text:'Checking listings'}]};
+  await assert.rejects(f.store.report(packet,f.getVersion()));
+  const s=await acquire(f.store,'a','run-a',now);
+  await assert.rejects(f.store.report({run:{...run,agent_id:'b'}},s.revision));
+  const rev=await f.store.report(packet,s.revision);
+  assert.equal(f.data['runs/run-a.json'].stage,'searching');
+  assert.equal(f.data['activity/run-a.json'].events.length,1);
+  assert.deepEqual(f.data['vacancies/run-a.json'].items,[]);
+  await assert.rejects(f.store.report({run},s.revision));
+  await assert.rejects(f.store.report(packet,rev));
+  assert.equal(f.getVersion(),rev);
+  const ticket=await reserve(f.store,'a','run-a',job,approval(rev),at);
+  await verifyReservation(f.store,'a','run-a',ticket,at);
+});
+
+test('viewer uses conditional GET only, respects poll intervals and rechecks privacy on unchanged heads',async()=>{
+  const {remoteSource}=await import('../dashboard/source.mjs');
+  const f=simulatedGitHub(),token='test-only';
+  let conditional=false,deny=false,limit=false;
+  const bodies={};
+  const getBody=(path)=>{
+    if(path==='/repos/'+repo)return f.meta;
+    if(path.endsWith('/heads/main'))return {object:{type:'commit',sha:'version'}};
+    if(path.includes('/commits/'))return {tree:{sha:'tree'}};
+    if(path.includes('/trees/'))return {truncated:false,tree:Object.entries(f.data).map(([name,data],i)=>{
+      const sha='blob'+i;
+      bodies[sha]={sha,encoding:'base64',content:Buffer.from(JSON.stringify(data)).toString('base64')};
+      return {path:name,mode:'100644',type:'blob',size:100,sha};
+    })};
+    return bodies[path.split('/').at(-1)];
+  };
+  const fetcher=async(url,o)=>{
+    assert.equal(o.method,'GET');assert.equal(o.redirect,'error');assert.equal(o.headers.Authorization,'Bearer '+token);
+    assert.equal(new URL(url).origin,'https://api.github.com');
+    const path=new URL(url).pathname;
+    if(limit)return new Response(null,{status:429,headers:{'retry-after':'125'}});
+    if(deny)return new Response(JSON.stringify({...f.meta,private:false}));
+    if(o.headers['If-None-Match']){conditional=true;return new Response(null,{status:304});}
+    return new Response(JSON.stringify(getBody(path)),{headers:{etag:'"1"','x-poll-interval':'36'}});
+  };
+  const reader=remoteSource({repo,repoId:'7',token,fetcher});
+  const first=await reader.read();
+  assert.equal(reader.wait,36000);
+  assert.equal(await reader.read(),first);assert(conditional);
+  limit=true;
+  await assert.rejects(reader.read(),x=>x.delay===125000);
+  limit=false;deny=true;
+  await assert.rejects(reader.read(),x=>x.denied===true);
 });

@@ -1,10 +1,10 @@
-# Registro privado · Contrato de datos 1.0
+# Registro privado · Contrato de datos 1.1
 
 Este documento es para el agente o la persona que integra herramientas. Para probar el proyecto basta la guía `SKILL.md`. Todos los nombres de ejemplo son ficticios.
 
 ## Preparar una sola vez
 
-**Sin terminal.** En un espacio privado nuevo y confirmado por su titular, copia el contenido de `template/` en la raíz. Conserva el README y el historial de esa carpeta. Añade desde el proyecto `AGENTS.md`, `SKILL.md`, `docs/registro.md`, `LICENSE` y `NOTICE` en las mismas rutas. Sincroniza una única rama privada `main`. No hagas un fork público ni añadas un remoto público. No copies flujos de CI, datos de prueba ni historiales de otras búsquedas.
+**Sin terminal.** En un espacio privado nuevo y confirmado por su titular, copia el contenido de `template/` en la raíz. Conserva el README y el historial de esa carpeta. Añade desde el proyecto `AGENTS.md`, `SKILL.md`, `docs/registro.md`, `docs/actividad.md`, `docs/panel.md`, `LICENSE` y `NOTICE` en las mismas rutas. Sincroniza una única rama privada `main`. No hagas un fork público ni añadas un remoto público. No copies flujos de CI, datos de prueba ni historiales de otras búsquedas.
 
 **Con terminal.** Desde la copia pública usa `node relay.mjs init ../mi-registro`. Crea un directorio nuevo con las mismas piezas. El comando no crea un repositorio remoto, no concede acceso ni cifra el directorio. Revisa los permisos del sistema local, las copias de seguridad, la sincronización de carpetas y el destino remoto antes de usar datos reales. No uses las rutas públicas para trabajar.
 
@@ -13,6 +13,8 @@ Este documento es para el agente o la persona que integra herramientas. Para pro
 3. Importa el historial manual comprobado. Si un expediente antiguo carece de evidencia, marca su identidad como pendiente de conciliación fuera de `applications/` y detén los envíos que puedan coincidir. La versión 1 solo valida expedientes completos. No fabriques un recibo o un CV histórico para pasar una prueba.
 4. Tras aprobación, registra la revisión del cambio y pasa los criterios y la identidad a `active`. Si ya existe un registro con otro formato, prepara una migración revisable en una copia privada. Nunca inicialices encima.
 5. Trabaja siempre con la revisión actual. No mezcles dos empleos de personas distintas en un registro. El titular puede pausar mediante `criteria.status = "paused"`. Antes de desactivar un agente verifica sus sesiones y bloqueo, luego conserva su entrada como `inactive`. Una reactivación requiere autorización.
+
+La actividad se registra en paralelo al expediente según [la bitácora privada](actividad.md). Para actualizar una instalación existente revisa la [migración del panel](panel.md).
 
 ## Criterios y pruebas
 

@@ -1,6 +1,6 @@
 # Herramientas opcionales
 
-Usa Node.js 22 o posterior desde la raíz. Sin dependencias de ejecución ni instalación de paquetes. El chat y el ejemplo interactivo pueden usarse sin Node.js.
+Usa Node.js 22 o posterior desde la raíz. La consola no requiere dependencias. Para el [panel](panel.md) y la suite completa ejecuta `npm ci --ignore-scripts`. El chat y el ejemplo interactivo pueden usarse sin Node.js.
 
 | Comando | Resultado |
 | --- | --- |
@@ -9,7 +9,7 @@ Usa Node.js 22 o posterior desde la raíz. Sin dependencias de ejecución ni ins
 | `node relay.mjs check ../mi-registro` | Valida presencia y estructura básica, incluso si la ficha todavía es un borrador |
 | `node relay.mjs review ../mi-registro ../oferta.json` | Compara una oferta estructurada con la ficha y las candidaturas conocidas |
 | `node relay.mjs digest ../mi-registro` | Cuenta estados y lista reservas o envíos por verificar y seguimientos vencidos |
-| `node --test` | Pruebas sin red, incluidos conflictos de escritura simulados |
+| `node --test` | Pruebas locales sin acceso externo, incluidos conflictos de escritura simulados |
 | `node src/build.mjs` | Regenera el HTML combinando la plantilla de página, reglas, casos ficticios y controles |
 
 Para la primera prueba de `review`, usa los dos primeros bloques JSON del [contrato del registro](registro.md) en una carpeta nueva descartable. Sustituye los criterios de prueba en la copia y guarda la oferta aparte en `../oferta.json`. El resultado esperado es `shortlist`. Si cambias el mínimo a 2600, verás `review`. El control de expedientes no evalúa permisos de navegación y no envía nada. Mantén las salidas de consola privadas.
@@ -32,6 +32,8 @@ Para la primera prueba de `review`, usa los dos primeros bloques JSON del [contr
 El flujo de chat puede usar un conector autorizado con las operaciones del [contrato](registro.md). Para una integración en Node.js, `src/store.mjs` exporta `githubStore({repo, repoId, request})`. Fija el nombre y el ID real del repositorio privado independiente. Proporciona una función autenticada de tu plataforma que acepte método, ruta relativa al API de GitHub y cuerpo JSON opcional. Debe rechazar errores HTTP, redirecciones y destinos distintos, devolver JSON y no reintentar escrituras. No almacenes tokens en archivos ni en argumentos.
 
 El adaptador comprueba metadatos, lee la referencia de `main`, fija la revisión y recorre su árbol. Rechaza inventarios truncados, archivos de datos no regulares o de más de 256 KiB y formatos no compatibles. Conserva en memoria datos por SHA durante la vida del adaptador. Crea una instancia por sesión y titular. La escritura utiliza [createCommitOnBranch](https://docs.github.com/en/graphql/reference/commits) con `expectedHeadOid`. Si se adelantó la rama, reevalúa el estado antes de una nueva decisión. Revisa también la visibilidad antes de cada sesión. Un cambio de permisos en el servicio no es atómico con un commit.
+
+Usa [el registro de actividad](actividad.md) entre fases seguras, siempre fuera de la sección crítica de envío. El servidor del panel es independiente y consume únicamente lecturas.
 
 ### Secuencia de integración
 

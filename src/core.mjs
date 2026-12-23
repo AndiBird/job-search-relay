@@ -76,7 +76,9 @@ function links(j) {
 export function collision(j, previous) {
   const linksNow = links(j);
   const key = keyOf(j);
-  const exact = previous.find(p => keyOf(p) === key || links(p).some(url => linksNow.includes(url)));
+  const exact = previous.find(p => keyOf(p) === key ||
+    (slug(j.ats) === slug(p.ats) && p.additional_job_ids?.some(id => slug(id) === slug(j.job_id))) ||
+    links(p).some(url => linksNow.includes(url)));
   if (exact) return ['uncertain','reserved','not_submitted'].includes(exact.status) ? 'hold' : 'duplicate';
   const possible = previous.some(p =>
     (slug(j.ats) === slug(p.ats) && slug(j.job_id) === slug(p.job_id)) ||

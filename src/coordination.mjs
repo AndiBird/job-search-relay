@@ -203,7 +203,7 @@ export async function reserve(store, id, run, job, permission, at) {
     const count = s.entries.filter(e => date(e.reserved_at) === date(at) && e.owner_agent === me.owner_agent).length;
     ensure(count < m.max_per_day, 'Daily cap');
   }
-  ensure(evaluate(s.criteria, job, s.entries).decision === 'shortlist', 'Blocked by criteria or ledger');
+  ensure(evaluate(s.criteria, job, [...s.entries,...(s.legacy ?? [])]).decision === 'shortlist', 'Blocked by criteria or ledger');
   ensure(s.criteria.official_cv.includes(job.vacancy_details?.cv_used), 'Unapproved CV');
   ensure(job.vacancy_details.salary_expectation_submitted == null, 'Do not pre-record an unsent salary expectation');
   const { company, role, location, ats, job_id, url, aliases = [], vacancy_details } = job;

@@ -21,3 +21,9 @@
 *.zip
 node_modules/
 .DS_Store
+
+/runs/
+/activity/
+/vacancies/
+/reconciliation/
+*.local.json

@@ -6,6 +6,14 @@
 
 Created by **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Free for personal use. Your salary stays yours.
 
+## New in v1.1 · Private live dashboard
+
+See what your assistants are doing, why they skipped an opening, and how each application progressed. The optional Spanish-language dashboard runs on your computer. It reads an external local directory or a private GitHub ledger. Agents report their work in the ledger. A connected dashboard does not start jobs or grant permissions.
+
+![Local dashboard showing two assistants, skipped openings and an interview. Fictional data.](docs/panel.webp)
+
+From the project directory with Node.js 22 or later, run `npm ci --ignore-scripts` and `npm run dashboard -- --demo --open` to see fictional data. Replace `--demo` with `--dir ../my-ledger` for local data or `--repo owner/private-ledger --id 123456` with a read-only credential in `JOB_RELAY_TOKEN` or an authorized GitHub CLI session. See the [setup guide](docs/panel.md) and [agent event format](docs/actividad.md).
+
 ## Paste this into your usual chat
 
 ```text
@@ -37,7 +45,7 @@ One assistant is enough. For multiple assistants, use one private ledger. A shar
 
 ## Optional developer tools
 
-From the root with Node.js 22 or later, run `node relay.mjs demo` and `node --test`. No package installation is required. `node relay.mjs init ../my-ledger` creates an inactive local starter directory outside this project. Verify access and privacy before adding information.
+From the root with Node.js 22 or later, run `node relay.mjs demo` without packages. Run `node --test` after installing the dashboard dependencies. `node relay.mjs init ../my-ledger` creates an inactive local starter directory outside this project. Verify access and privacy before adding information.
 
 The optional code reviews structured evidence and coordinates private state. Discovery, document editing, authorizations and scheduling depend on the assistant. The code never submits applications. See the [ledger contract](docs/registro.md), [developer notes](docs/desarrollo.md) and [privacy guide](SECURITY.md) in Spanish.
 

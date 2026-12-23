@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id);
 const words = {
   start:['Empezar','Start'], sample:['Demo sin conexión · Datos ficticios','Offline demo · Fictional data'],
-  lead:['Seis avisos.','Six listings.'], sub:['Ajusta los criterios y descubre qué recomendaría tu agente antes de postular.','Adjust the criteria to see what your assistant would recommend before applying.'],
+  lead:['Seis avisos.','Six listings.'], sub:['Prueba los filtros con datos ficticios. Para ver la actividad real, inicia el panel privado con npm run dashboard y conecta tu registro según docs/panel.md.','Try the filters with fictional data. For live activity, start the private dashboard with npm run dashboard and connect your ledger as described in docs/panel.md.'],
   rules:['Criterios','Criteria'], reset:['Restablecer','Reset'], profile:['Analítica de datos o producto. Trabajo remoto desde Perú. Experiencia en SQL y tableros.','Data or product analytics. Remote from Peru. Experience with SQL and dashboards.'],
   floor:['Base bruta mínima al mes','Minimum monthly base, gross'],
   unknown:['Aceptar salario sin publicar','Allow undisclosed pay'], guard:['Excluir guardias obligatorias','Exclude mandatory on-call work'],

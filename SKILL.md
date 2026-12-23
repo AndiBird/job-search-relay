@@ -4,7 +4,7 @@ description: Organize a private job search with an existing assistant. Use for f
 license: Job Search Relay 1.0. Personal noncommercial use with attribution. Commercial use requires a signed agreement and commission. See LICENSE.
 metadata:
   author: "Andrés Mauricio Pájaro Solano (@AndiBird)"
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Job Search Relay · Guía para el agente
@@ -21,6 +21,12 @@ Si ya hay una búsqueda configurada, lee el estado privado vigente y retoma el �
 - Haz la simulación de la sección 2 si la persona te pide una demostración o solo te pasa el proyecto. Usa exclusivamente los datos ficticios. Si pide empezar con su caso, ve al siguiente punto.
 - Aprovecha su contexto autorizado y agrupa un máximo de tres preguntas. «¿Qué trabajo buscas y desde dónde puedes hacerlo? ¿Qué condiciones descartan una oferta y cuáles solo prefieres? ¿Qué CV o experiencia aprobada puedo usar y qué quieres delegar?». Omite lo que ya sabes. La persona puede empezar sin CV.
 - Propón una primera entrega corta, con oportunidades verificables y una decisión por resolver. El modo inicial es **investigar**. Confirma el alcance antes de cualquier acción adicional. Si la persona pidió solo la demo, detente al terminarla.
+
+## Panel privado opcional · 1.1
+
+Al configurar la búsqueda, ofrece una vez el panel local. Explica qué mostrará y comprueba si tienes acceso autorizado al equipo. Si lo acepta y puedes actuar, sigue `docs/panel.md` desde la versión aprobada. Prepara la lectura local, comprueba el resultado y, con acceso al escritorio, ofrece dejar un acceso directo sin secretos. Si solo puedes conversar, da el comando exacto y explica los pasos pendientes. El HTML independiente es una demostración. Nunca publiques el registro ni supongas que el panel ya está instalado.
+
+Al retomar un registro con v1.1, lee `docs/actividad.md` en cada turno. En la rama privada usa el mismo ID de ejecución para `runs/`, `activity/` y `vacancies/`. Informa inicio, cambios, hallazgos con decisión y motivo, esperas y cierre. Agrupa escrituras condicionadas y vuelve a leer la revisión. Conserva `applications/` y la conciliación histórica como fuentes de estado. Nunca intercales observaciones entre reserva y resultado. Si falla la bitácora, conserva la rutina y los controles originales e informa la limitación en el resumen habitual.
 
 ## 2. Demostración sin permisos
 

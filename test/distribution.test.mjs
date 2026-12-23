@@ -111,7 +111,7 @@ test('all slider combinations, languages, details, prompts and clipboard fallbac
   }
 });
 test('no broken relative Markdown links', async () => {
-  for (const path of (await readdir(base,{recursive:true})).filter(p => p.endsWith('.md') && !p.startsWith('.git/'))) {
+  for (const path of (await readdir(base,{recursive:true})).filter(p => p.endsWith('.md') && !p.startsWith('.git/') && !p.startsWith('node_modules/'))) {
     const body = await file(path);
     for (const [,link] of body.matchAll(/\]\(([^)\s]+)\)/g)) {
       if (/^(https?:|#)/.test(link)) continue;
