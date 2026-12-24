@@ -42,13 +42,15 @@ These are fictional dashboard examples. For a real search, ask for up to three v
 **Try the dashboard** with [Node.js](https://nodejs.org/) 22 or later and Git. This starts a 24-second simulation with fictional data.
 
 ```sh
-git clone --branch v1.2.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.3.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
 ```
 
 Choose **English** or **Español** in the header. The dashboard and offline demo start in the first supported browser language and fall back to English. The dashboard reads updates agents save to a separate local folder or private GitHub repository. You can close it while agents work. [Connect a private ledger](docs/panel.en.md) · [How agents report activity](docs/actividad.en.md).
+
+Open **Insights** to see which filters ruled out the most jobs and which mandatory skills came up repeatedly. Select a date range and expand any row for evidence. In the demo, two jobs require Python after the second assessment. You can also ask any participating agent privately. Agents offer interview preparation only after verified progress, using the exact résumé sent.
 
 **Prefer a quick experiment?** Save [Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html) and open it in a browser. Raise the monthly minimum from USD 2,000 to 2,600. Lumen Sur now needs a salary check. Select **Start** to copy a prompt. This standalone page works offline and uses only sample data.
 

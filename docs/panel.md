@@ -1,4 +1,4 @@
-# Panel privado · Job Search Relay 1.2
+# Panel privado · Job Search Relay 1.3
 
 **[Read in English](panel.en.md)** · Español
 
@@ -11,7 +11,7 @@ La demostración HTML sigue siendo independiente y funciona sin conexión. El pa
 En una terminal del equipo local, desde una carpeta de proyectos, ejecuta lo siguiente.
 
 ```sh
-git clone --branch v1.2.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.3.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
@@ -21,7 +21,13 @@ Verás cambios ficticios durante 24 segundos. Ciérralo con Ctrl+C. Sin opciones
 
 **Idioma.** El panel y la demo usan el primer idioma compatible del navegador. Si ninguno coincide, inician en inglés. Elige **English** o **Español** en el encabezado. El panel conserva la elección en la sesión de esa pestaña y mantiene los filtros al cambiar de idioma. Las notas de los agentes y los registros privados conservan su texto original. La demo HTML no guarda preferencias. Pico se muestra sin animación si tu dispositivo solicita reducir el movimiento.
 
-**Actualizar desde 1.1.** Instala el código público en una carpeta nueva, prueba la demo y conecta la misma fuente privada. El formato de datos sigue en 1.1. No hace falta migrar, cambiar permisos, reconfigurar agentes ni reiniciar el registro. Para volver al panel anterior, cierra el nuevo y abre la copia previa.
+**Actualizar desde 1.1 o 1.2.** Prueba primero la demo en una carpeta nueva. En una revisión privada sin operación crítica en curso, conserva las instrucciones propias e incorpora las guías aprobadas y su versión. La base sigue en 1.1. La carpeta opcional `assessments/` se crea en la primera escritura autorizada. No inicialices, reclasifiques ni reescribas registros. Compara antes y después los identificadores de archivo de criterios, coordinación, horarios, CV, conciliación, postulaciones y bitácoras. Ejecuta `node relay.mjs check ../mi-registro` y comprueba los recuentos y lecturas con `node relay.mjs insights ../mi-registro` en privado. Ante diferencias, revisa los cambios de rama. Para volver atrás conserva las evaluaciones y todo el historial, restaura solo las instrucciones y versión anteriores y abre el código previo.
+
+## Análisis bajo consulta
+
+En **Análisis** selecciona fechas inclusivas de decisión en la zona del registro. El rango personalizado se aplica a esta pestaña. Borrar las fechas recupera «Hoy» o «Total». Despliega cada criterio para ver el motivo, la prueba, el agente y la referencia. Una plaza puede tener varios motivos. Los datos omitidos y las dudas quedan fuera de los descartes definitivos. Los motivos sin clasificación aparecen aparte.
+
+El **Radar de competencias** cuenta vacantes afines distintas por requisito obligatorio sin acreditar. Abre **Vacantes afines** para comparar lo demostrado, lo que falta acreditar y las competencias deseables. En **Postulaciones**, un avance confirmado permite pedir preparación a tu agente. El panel no lee archivos de CV ni mensajes. Consulta [el cálculo](actividad.md) y [las reglas de preparación](registro.md).
 
 ## Conectar tu registro
 

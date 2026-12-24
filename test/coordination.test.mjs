@@ -230,3 +230,39 @@ test('viewer uses conditional GET only, respects poll intervals and rechecks pri
   limit=false;deny=true;
   await assert.rejects(reader.read(),x=>x.denied===true);
 });
+
+test('a recorded mandatory gap blocks a later reservation including aliases and stripped packets',async()=>{
+  const f=simulatedGitHub();
+  const run={schema_version:1,agent_id:'a',run_id:'run-a',kind:'portal',status:'running',
+    stage:'evaluating',started_at:at,updated_at:at};
+  const items=[{id:'one',at,company:job.company,role:job.role,url:'https://jobs.example/old',
+    ats:job.ats,job_id:'old',decision:'skip',reason:'Python is required and undocumented.'}];
+  const assessments=[{id:'one',aliases:[job.url],filters:[{criterion:'skills',outcome:'excluded',proof:items[0].reason}],
+    near_match:{met:[{name:'SQL',proof:'Inventory project.'}],missing_required:[{name:'Python',proof:items[0].reason}]}}];
+  const s=await acquire(f.store,'a',run.run_id,now);
+  const revision=await f.store.report({run,items,assessments},s.revision);
+  assert.equal(f.data['assessments/run-a.json'].items.length,1);
+  assert.deepEqual(f.data['vacancies/run-a.json'].items,items);
+  await assert.rejects(reserve(f.store,'a',run.run_id,job,approval(revision),at),/skill gaps/);
+  assert.equal(f.getVersion(),revision);
+  assert.equal((await f.store.read()).entries.length,0);
+});
+
+test('only a verified transition records a subsequent round, preserving receipt, follow-up and private evidence',async()=>{
+  const f=simulatedGitHub();
+  const s=await acquire(f.store,'a','round',now);
+  const ticket=await reserve(f.store,'a','round',job,approval(s.revision),at);
+  const sent=transition(ticket.entry,{status:'submitted',submitted_on:at,at,evidence:'receipt-1',follow_up_at:'2026-06-04T08:00:00Z'});
+  const rev=await f.store.update(ticket.path,sent,ticket.revision);
+  const advance={kind:'next_stage',source:'portal',verified:true,summary:'Technical screening requested.'};
+  const next=transition(sent,{status:'under_review',at,evidence:'round-1',advance});
+  const forged=structuredClone(next);
+  forged.history.at(-1).advance.verified=false;
+  await assert.rejects(f.store.update(ticket.path,forged,rev));
+  const written=await f.store.update(ticket.path,next,rev);
+  const latest=await f.store.read();
+  assert.equal(latest.revision,written);
+  assert.equal(latest.entries[0].follow_up_at,sent.follow_up_at);
+  assert.equal(latest.entries[0].receipt,sent.receipt);
+  assert.deepEqual(latest.entries[0].history.at(-1).advance,advance);
+});

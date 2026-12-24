@@ -1,4 +1,4 @@
-# Actividad de agentes · v1.1
+# Actividad de agentes · v1.1 y ampliación 1.3
 
 **[Read in English](actividad.en.md)** · Español
 
@@ -31,7 +31,7 @@ Ejemplo ficticio de un solo lote en tres archivos. Un conector de GitHub puede e
 `vacancies/r-01.json` añade decisiones al final de `items`.
 
 ```json
-{"schema_version":1,"run_id":"r-01","agent_id":"agent-1","items":[{"id":"v1","at":"2026-06-01T14:02:00Z","company":"Ejemplo Sur","role":"Analista","source":"Portal directo","location":"Lima","ats":"example","job_id":"J4","url":"https://example.org/jobs/J4","decision":"skip","reason":"Exige tres días en la oficina. La búsqueda exige remoto.","vacancy_details":{"modality":"Híbrido","key_requirements":["SQL"]}}]}
+{"schema_version":1,"run_id":"r-01","agent_id":"agent-1","items":[{"id":"v1","at":"2026-06-01T14:02:00Z","company":"Ejemplo Sur","role":"Analista","source":"Portal directo","location":"Lima","ats":"example","job_id":"J4","url":"https://jobs.example/J4","decision":"skip","reason":"Exige tres días en la oficina. La búsqueda exige remoto.","vacancy_details":{"modality":"Híbrido","key_requirements":["SQL"]}}]}
 ```
 
 - Usa `running` con `starting`, `searching`, `evaluating`, `preparing`, `submitting`, `following` o `closing`. Para `waiting`, `finished` y `failed` pon el mismo valor en ambos campos. No reabras ejecuciones cerradas.
@@ -41,3 +41,43 @@ Ejemplo ficticio de un solo lote en tres archivos. Un conector de GitHub puede e
 - En GitHub verifica destino y revisión. Escribe sobre el árbol actual mediante comparación de la revisión esperada, sin forzar. Si cambia, vuelve a leer, identifica lo ya guardado y conserva los cambios ajenos. Nunca sobrescribas el archivo de otro agente. Un informe sin confirmar exige conciliación antes de reintentar.
 
 Con el adaptador opcional `githubStore`, usa `await store.report({run, events, items}, revision)`. Pasa solo las filas nuevas. El adaptador combina y valida los tres documentos en un único commit condicional. Verifica la revisión devuelta por lectura. Los conectores que escriben directamente deben conservar las listas completas. Respeta el límite de tamaño y, si se alcanza, informa la falta de cobertura y conserva lo ya registrado.
+
+## Versión 1.3 · Evaluaciones vinculadas
+
+En cada turno de portal ya autorizado, anota los descartes y las dudas verificables junto con sus pruebas. Mantén los archivos v1.1 exactamente en su formato. Añade `assessments/<run_id>.json` al mismo lote privado para las filas `skip` o `review` identificables. La pareja `run_id` e `id` enlaza cada evaluación con una sola observación de `vacancies/`. Conserva el mismo `agent_id`. Los lectores anteriores pueden seguir usando la bitácora. Si faltan datos, conserva el motivo real y deja la evaluación sin clasificar.
+
+Ejemplo ficticio. Añade esta segunda fila a `items` de `vacancies/r-01.json` del ejemplo anterior.
+
+```json
+{"id":"v2","at":"2026-06-01T14:03:00Z","company":"Ámbar Sur","role":"Analista","source":"Portal directo","url":"https://jobs.example/J5","decision":"skip","reason":"Cumple SQL y las demás condiciones. Python es obligatorio y falta acreditarlo."}
+```
+
+Este es el archivo complementario `assessments/r-01.json` para ambas filas.
+
+```json
+{
+  "schema_version":1,"run_id":"r-01","agent_id":"agent-1",
+  "items":[
+    {"id":"v1","filters":[{"criterion":"modality","outcome":"excluded","proof":"Exige tres días presenciales. Solo se admite remoto."}]},
+    {"id":"v2","filters":[{"criterion":"skills","outcome":"excluded","proof":"El anuncio exige automatizar informes con Python."}],
+      "near_match":{
+        "met":[{"name":"SQL","proof":"Proyecto de inventario del perfil autorizado."}],
+        "missing_required":[{"name":"Python","proof":"Obligatorio en la sección técnica. Sin evidencia en el perfil autorizado."}],
+        "optional":["Tableau"]
+      }
+    }
+  ]
+}
+```
+
+- **Identidad.** Usa URL oficial limpia o empresa, ATS e ID. Las vacantes afines siempre requieren enlace. Si confirmaste equivalencias, la evaluación admite `aliases` con enlaces limpios y `additional_job_ids` del mismo ATS y empresa. Máximo 20 por lista. Investiga coincidencias dudosas. Nunca unifiques solo por cargo.
+- **Filtros.** Registra de 1 a 30 causas distintas. Usa IDs estables como `salary`, `location`, `modality`, `contract`, `skills`, `experience`, `schedule`, `role`, `education` o un identificador específico en minúsculas con guiones. Cada `proof` describe el hecho y su contraste, hasta 300 caracteres. Omite preferencias y ausencias permitidas. Usa `excluded` para un incumplimiento probado, `unreported` para un dato que el anuncio omite y `pending` para información que falta comprobar, como un rango que cruza el mínimo. Un `skip` tiene al menos un descarte probado y puede incluir dudas de otros criterios. Un `review` solo lleva dudas. Nunca deduzcas motivos de palabras sueltas.
+- **Afinidad.** Reserva `near_match` para una vacante verificada con encaje alto, las demás condiciones satisfechas y solo `skills` como descarte. Comprueba en la fuente qué es obligatorio y contrasta el perfil aprobado. Registra de 1 a 25 competencias acreditadas y de 1 a 25 obligatorias sin acreditar, con prueba individual. Hasta 25 deseables en `optional`. Usa nombres consistentes de hasta 100 caracteres. No confundas falta de evidencia con falta de capacidad. Si dudas de la obligatoriedad, usa `review` y omite `near_match`. No inventes competencias, retoques el CV, reserves, postules ni avises por estas vacantes.
+- **Escritura.** Con el adaptador pasa las filas nuevas a `store.report({run, events, items, assessments}, revision)`. Con un conector conserva las listas completas, solo añade filas y verifica la revisión. No repitas un ID, reabras turnos, clasifiques el pasado automáticamente ni interrumpas un envío. No escribas vacantes ni evaluaciones durante el turno de correo. Antes de reservar, todos los agentes contrastan también los descartes afines anteriores y sus alias. Si el enlace entre archivos falla, comprueba la evidencia antes de continuar.
+- **Consulta privada.** Solo en el panel o a petición. Lee la revisión vigente, incluidas las demás identidades autorizadas. Usa `node relay.mjs insights ../mi-registro 2026-06-01 2026-06-30` si dispones del código local. Sin fechas usa todo el historial. Sin terminal aplica las reglas siguientes con el conector privado.
+
+### Cálculo común a todos los agentes
+
+1. Usa días inclusivos en la zona de los criterios. Agrupa por empresa, ATS e ID o por URL canónica, incluidos alias encadenados. Selecciona la última decisión del período sin contar `found` ni `duplicate`. Omite plazas con expediente al cierre del período. Después aplica el filtro de agente si se pidió. Solo analiza `skip` y `review` con identidad fiable. Separa las decisiones sin clasificar, observaciones sin identidad y archivos inválidos. No adivines causas ni reconstruyas el historial.
+2. Para «¿Hubo alguna vacante para la cual estuve cerca de cumplir los requisitos?» muestra empresa, cargo, enlace, motivo y las pruebas de ambas listas de cada `near_match`. Para el radar agrupa solo `missing_required` por nombre, unifica espacios y mayúsculas y conserva signos distintivos como en C++ y C#. Cuenta vacantes distintas, ordena de mayor a menor y da ejemplos verificables.
+3. Para «¿Qué criterio está limitando más mi búsqueda laboral?» ordena solo `excluded`. Cuenta cada plaza una vez por criterio. Indica período, cobertura, empates, cifras, ejemplos y referencias al registro. Informa `unreported` y `pending` por separado. Las categorías pueden solaparse. Si no hay descartes clasificados, dilo. Solo ante esta consulta puedes sugerir un ajuste. Espera autorización sin cambiar criterios ni exceder límites. Mantén silencio por defecto, también si no hay resultados postulables.

@@ -1,7 +1,8 @@
 import { ensure, filled, keyOf, validID, validateCriteria, collision } from './core.mjs';
 import { validateApplication, validateRegistry, checkUpdate } from './coordination.mjs';
 
-import { progressFiles, validateRun } from './journal.mjs';
+import { progressFiles, readJournal, validateRun } from './journal.mjs';
+import { recordedGap } from './openings.mjs';
 
 const lockPath = 'coordination/active-search.json';
 const allowed = p => /^applications\/[^/]+\.json$/.test(p);
@@ -86,6 +87,10 @@ export function githubStore({ repo, repoId, request }) {
         ensure(value.status === 'reserved' && !collision(value,[...s.entries,...s.legacy]), 'Reserved or ambiguous');
         ensure(s.lock.status === 'active' && s.lock.owner_agent === value.owner_agent &&
           s.lock.run_id === value.run_id, 'Reservation requires current lock');
+        if([...s.files.keys()].some(p=>p.startsWith('assessments/') && p.endsWith('.json'))) {
+          const journal=await readJournal(s,{decisionsOnly:true});
+          ensure(!journal.incompleteAssessments && !recordedGap(value,journal),'Verify outstanding skill gaps before reserving');
+        }
       } else {
         const prior = s.entries.find(e => keyOf(e) === keyOf(value));
         ensure(prior, 'Missing history');
@@ -104,7 +109,7 @@ export function githubStore({ repo, repoId, request }) {
       s.lock.owner_agent===agent.owner_agent,'Run does not own the portal');
     else ensure(agent.email_read && s.lock.status==='idle' && !packet.items?.length,'Wait until portal is idle for email observations');
     const prev={};
-    for(const kind of ['runs','activity','vacancies']) {
+    for(const kind of ['runs','activity','vacancies','assessments']) {
       const path=kind+'/'+run.run_id+'.json';
       if(s.files.has(path))prev[kind]=await s.readFile(path);
     }

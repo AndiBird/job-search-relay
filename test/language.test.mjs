@@ -67,8 +67,10 @@ test('sample language changes never touch private data, identities, decisions or
 test('examples in both activity guides follow the same ledger schema',async()=>{
   for (const doc of ['actividad.md','actividad.en.md']) {
     const body=await readFile(new URL('../docs/'+doc,import.meta.url),'utf8');
-    const [run,activity,vacancies]=Array.from(body.matchAll(/```json\n([^]*?)\n```/g),x=>JSON.parse(x[1]));
+    const [run,activity,vacancies,extra,assessments]=Array.from(body.matchAll(/```json\n([^]*?)\n```/g),x=>JSON.parse(x[1]));
     const files=progressFiles({run,events:activity.events,items:vacancies.items});
     assert.deepEqual(files,{'runs/r-01.json':run,'activity/r-01.json':activity,'vacancies/r-01.json':vacancies});
+    const extended=progressFiles({run,items:[...vacancies.items,extra],assessments:assessments.items});
+    assert.deepEqual(extended['assessments/r-01.json'],assessments);
   }
 });

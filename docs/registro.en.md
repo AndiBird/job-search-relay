@@ -127,3 +127,18 @@ A reservation adds `status`, `owner_agent`, `run_id`, `reserved_at`, `updated_at
 ## Recovery
 
 After an agent interruption pause new searches. Identify owner and run. Ask that agent or the person to confirm tab closure and each reservation's state. Check the portal and receipts with permission. Elapsed time cannot prove closure. Record reconciliation and release only the matching run using the latest revision. If a service is unavailable, report pending work without creating a second ledger or duplicating the application.
+
+## Confirmed advances · Protocol 1.3
+
+During authorized follow-up verify the source, company, opening, application and actual wording of the invitation or advancement. A receipt, profile view, generic review status, ad or assumption never triggers preparation. Without confirmed progress, generate no questions, notices or preparation material. Stay within existing permissions for mail, portals and files.
+
+For a genuine advancement, append a transition to the same application's history with a minimal stable reference in `evidence` and an optional `advance` object. Preserve the receipt, submission, attachments and previous history. Here is a fictional event.
+
+```json
+{"from":"under_review","to":"interview","at":"2026-06-04T15:00:00Z","evidence":"technical-round-1","advance":{"kind":"virtual_interview","source":"portal","verified":true,"summary":"Technical SQL interview on inventory turnover."}}
+```
+
+- `source` accepts `portal`, `email` or `candidate`. The agent verifies the facts. Never copy messages, meeting links, contacts or résumés into the event. Limit the reference to 160 characters and `summary` to 300. Never reuse a receipt or duplicate the same round across agents.
+- From `submitted` or `under_review`, an explicit move to another stage uses `kind: "next_stage"` and status `under_review`. Use `virtual_interview`, `onsite_interview` or `interview` for an invitation with unknown format, with status `interview`. After an interview keep `interview` for another round or stage. A same-state update requires new evidence of progress. Never reopen closed applications or alter historical records to trigger this feature.
+- On confirmation of a new step, offer preparation once through the authorized channel. If accepted, compare the saved description, responsibilities and requirements with the **exact file sent** from the verified private `cv_sent_archive` and confirmed process facts. Check SHA-256 if present. If the exact copy, description or access is missing, explain the limitation and request the original privately. Never substitute the current résumé or reconstruct material.
+- Suggest three likely questions based on responsibilities and stage, strengths with examples traceable to that résumé, and specific topics to review for gaps. For an inventory assessment, ask how to detect stockouts in SQL and point to a relevant project if documented in the sent copy. Distinguish predictions from facts. Include local dates and times only when confirmed. Keep materials out of Git. Do not reply, book or confirm attendance without the relevant authorization. Never take a test for the person.

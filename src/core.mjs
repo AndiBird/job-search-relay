@@ -103,6 +103,11 @@ export function evaluate(c, j, previous = []) {
   try { match = collision(j, previous); } catch { return result('review', ['identity']); }
   if (match) return result(match, [match === 'review' ? 'possible' : 'ledger']);
   const reject = [], review = [];
+  // A documented mandatory gap blocks even a packet with otherwise positive rule evidence.
+  if (j.near_match != null) reject.push('skills');
+  for (const f of j.filters ?? []) {
+    (f.outcome === 'excluded' ? reject : review).push(f.criterion);
+  }
   for (const id of Object.keys(c.required)) {
     const value = verdict(j, id);
     if (value === 'no') reject.push(id);
@@ -125,8 +130,8 @@ export function evaluate(c, j, previous = []) {
       else if (!meets(salary.min)) review.push('salary');
     }
   }
-  if (reject.length) return result('skip', reject);
-  if (review.length) return result('review', review);
+  if (reject.length) return result('skip', [...new Set(reject)]);
+  if (review.length) return result('review', [...new Set(review)]);
   const matches = Object.keys(c.prefer).filter(k => verdict(j, k) === 'yes');
   return result('shortlist', ['fit'], matches);
 }

@@ -1,4 +1,4 @@
-# Private dashboard · Job Search Relay 1.2
+# Private dashboard · Job Search Relay 1.3
 
 English · **[Leer en español](panel.md)**
 
@@ -11,7 +11,7 @@ The optional dashboard runs on the computer where you open the browser. It uses 
 Run these commands in a local projects folder with Git and Node.js installed.
 
 ```sh
-git clone --branch v1.2.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.3.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
@@ -21,7 +21,13 @@ The sample activity changes for 24 seconds. Stop the server with Ctrl+C. In the 
 
 **Language.** Both the dashboard and the offline page use your first supported browser language, with English as the fallback. Select **English** or **Español** in the header. The dashboard remembers the choice for that tab and session. Filters stay in place. Agent notes and private records keep their original wording. The offline page stores no preference. Pico uses a still image when your browser requests reduced motion.
 
-**Upgrading from 1.1.** Install the public code in a new folder, try the demo and point it at the same private source. The data format stays at 1.1. No migration, new permissions, agent changes or reset required. Roll back by closing the new dashboard and running the previous copy.
+**Upgrading from 1.1 or 1.2.** Try the demo in a new folder first. At a private revision with no critical operation in progress, merge the approved guides and version while retaining local instructions. The base format stays at 1.1. The optional `assessments/` folder can appear on first authorized write. Never initialize over, reclassify or rewrite records. Compare file IDs for criteria, coordination, schedules, résumé records, reconciliation, applications and journals before and after. Run `node relay.mjs check ../my-ledger` and verify counts and coverage with `node relay.mjs insights ../my-ledger` privately. Investigate branch changes if anything differs. To roll back retain assessments and all history, restore only previous instructions and version and reopen the previous code.
+
+## On-demand insights
+
+In **Insights**, pick inclusive decision dates in the ledger time zone. A custom range affects this tab only. Clearing dates resets to Today or All time. Expand each row for reasons, evidence, agent and reference. Several criteria may exclude the same job. Omitted facts and open checks are separate from definitive exclusions. Unclassified decisions appear separately.
+
+**Skills in demand** counts distinct near matches per undocumented mandatory skill. Expand **Near matches** to compare documented, undocumented mandatory and preferred skills. In **Applications**, a confirmed next step lets you ask your agent to prepare. The dashboard never reads résumé files or messages. See [the calculation](actividad.en.md) and [preparation rules](registro.en.md).
 
 ## Connect a ledger
 

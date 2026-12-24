@@ -1,4 +1,4 @@
-# Agent activity · Data format v1.1
+# Agent activity · Data format v1.1 and 1.3 extension
 
 English · **[Leer en español](actividad.md)**
 
@@ -41,3 +41,43 @@ A GitHub connector can write these three fictional files together without Node.j
 - Verify the GitHub destination and revision. Write against the expected current tree without forcing. On a conflict reread, check what was saved and preserve others' changes. Never overwrite another agent's file. Reconcile any unconfirmed report before retrying.
 
 With the optional `githubStore` adapter call `await store.report({run, events, items}, revision)` with new rows only. The adapter merges and validates all three files in one conditional commit. Read back the returned revision. Direct writers must preserve complete lists. If you reach the size limit, report the gap and keep existing records.
+
+## Version 1.3 · Linked assessments
+
+During an already authorized portal shift, document exclusions and outstanding checks with their evidence. Keep the v1.1 files in their original format. Add `assessments/<run_id>.json` to the same private batch for identifiable `skip` or `review` rows. The pair `run_id` and `id` links each assessment to one observation in `vacancies/`. Keep the same `agent_id`. Older readers can still read the original journal. If evidence is insufficient, keep the actual reason and leave the decision unclassified.
+
+For this fictional example, append a second row to `items` in the earlier `vacancies/r-01.json`.
+
+```json
+{"id":"v2","at":"2026-06-01T14:03:00Z","company":"Ámbar Sur","role":"Analyst","source":"Company careers page","url":"https://jobs.example/J5","decision":"skip","reason":"SQL and the other conditions match. Mandatory Python is undocumented."}
+```
+
+Here is the companion file `assessments/r-01.json` for both rows.
+
+```json
+{
+  "schema_version":1,"run_id":"r-01","agent_id":"agent-1",
+  "items":[
+    {"id":"v1","filters":[{"criterion":"modality","outcome":"excluded","proof":"Three office days required. Remote work only."}]},
+    {"id":"v2","filters":[{"criterion":"skills","outcome":"excluded","proof":"The listing requires report automation in Python."}],
+      "near_match":{
+        "met":[{"name":"SQL","proof":"Inventory project in the approved profile."}],
+        "missing_required":[{"name":"Python","proof":"Required in the technical section. No evidence in the approved profile."}],
+        "optional":["Tableau"]
+      }
+    }
+  ]
+}
+```
+
+- **Identity.** Use the clean official URL or company, ATS and job ID. Near matches always require a link. Record confirmed equivalents as clean URLs in `aliases` and `additional_job_ids` for the same ATS and company, up to 20 of each. Investigate ambiguous identities. A shared job title alone is insufficient.
+- **Filters.** List 1–30 distinct criteria. Use stable IDs such as `salary`, `location`, `modality`, `contract`, `skills`, `experience`, `schedule`, `role`, `education` or a specific lower-case hyphenated ID. Each `proof` gives the fact and comparison in up to 300 characters. Omit preferences and allowed omissions. Use `excluded` for a proven failure, `unreported` for an omitted fact and `pending` for a fact to verify, such as a pay range crossing the minimum. A `skip` has at least one proven exclusion and may include outstanding checks for other criteria. A `review` contains only open checks. Never infer reasons from keywords.
+- **Near matches.** Use `near_match` only for a verified, strong fit meeting all other conditions with `skills` as the sole exclusion. Check the listing's mandatory requirements against the approved profile. Include 1–25 documented skills and 1–25 undocumented mandatory skills with individual evidence. List up to 25 preferred skills in `optional`. Use consistent names up to 100 characters. Missing evidence does not establish inability. When a requirement is ambiguous use `review` and omit `near_match`. Never invent skills, edit the résumé to fill gaps, reserve, apply or notify for these openings.
+- **Writing.** With the adapter pass new rows to `store.report({run, events, items, assessments}, revision)`. Direct connectors preserve full lists, append only and check the revision. Never repeat an ID, reopen runs, automatically classify history or interrupt submission. Email shifts never write jobs or assessments. All agents must also check recorded near matches and aliases before reservation. Resolve broken links between files before proceeding.
+- **Private queries.** Only in the dashboard or on request. Read the current revision across authorized participants. With the local code use `node relay.mjs insights ../my-ledger 2026-06-01 2026-06-30`. Omit dates for all history. Without a terminal use the private connector and the rules below.
+
+### Calculation for every agent
+
+1. Use inclusive calendar days in the criteria time zone. Group by company, ATS and ID or canonical URL, including chained aliases. Take the last decision in the period, ignoring `found` and `duplicate`. Exclude jobs with an application record by period end. Then apply any requested agent filter. Analyze only identifiable `skip` and `review` decisions. Report unclassified decisions, unidentified observations and invalid files separately. Never guess reasons or reconstruct history.
+2. For “Which jobs did I almost qualify for?” give company, role, link, reason and evidence from both lists for each `near_match`. For the radar group only `missing_required` by name, ignoring case and redundant spaces. Retain meaningful punctuation such as C++ and C#. Count distinct openings, rank by frequency and give verifiable examples.
+3. For “Which criterion is limiting my search the most?” rank only `excluded`. Count each job once per criterion. Include dates, coverage, ties, figures, examples and ledger references. Report `unreported` and `pending` separately. Categories can overlap. Say when no exclusions are classified. Only in response to this query may you suggest an adjustment. Wait for approval and stay within existing limits. Stay silent by default, including when no jobs qualify.

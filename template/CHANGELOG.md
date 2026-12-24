@@ -1,5 +1,17 @@
 # Private changelog · Historial privado
 
+## 1.3.0 · 2026-12-24
+
+- Find near matches, recurring mandatory skills and the most limiting filters in **Insights** or with a private agent query. Counts use distinct jobs and separate missing information from exclusions.
+- Agents offer preparation after verified progress, using the original listing and the exact résumé sent.
+- Optional linked assessments preserve the v1.1 journal. Upgrade guides and code together. No history rewrite, new permissions, unsolicited reports or schedule changes.
+
+### Español
+
+- Consulta vacantes afines, competencias obligatorias recurrentes y filtros por período en **Análisis** o mediante un agente. El recuento distingue vacantes únicas, descartes y datos pendientes o ausentes.
+- Los agentes ofrecen preparación tras un avance verificado, con el anuncio y el CV exacto enviado.
+- Las evaluaciones vinculadas conservan la bitácora v1.1. Actualiza las guías y el código juntos. Se mantienen historial, permisos, silencio y horarios.
+
 ## 1.2.0 · 2026-12-23
 
 - English is the default on GitHub, with a visible Spanish link, bilingual agent and setup guides and a public beta feedback form.

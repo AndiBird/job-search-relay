@@ -1,4 +1,6 @@
-import { cleanURL, keyOf, statuses, utc } from '../src/core.mjs';
+import { cleanURL, statuses, utc } from '../src/core.mjs';
+import { observationsFor, openingKeys } from '../src/openings.mjs';
+import { confirmedAdvance } from '../src/preparation.mjs';
 
 const validDate = x => utc(x) || (typeof x==='string' && /^\d{4}-\d\d-\d\d$/.test(x) && utc(x+'T00:00:00Z'));
 const stamp = s=>Date.parse(s)||0;
@@ -53,9 +55,6 @@ function fields(d={},provider) {
   return result;
 }
 
-function identity(j) {
-  try{return keyOf(j);}catch{return safeUrl(j.url)||null;}
-}
 function posting(j,provider) {
   return {company:str(j.company),role:str(j.role),location:str(j.location),url:safeUrl(j.url),
     job_id:str(j.job_id),ats:str(j.ats),details:fields(j.vacancy_details,provider)};
@@ -95,56 +94,52 @@ export function project(s,now=Date.now()) {
   const runs=known.map(r=>({...r,agent:byAgent.get(r.agent_id)||r.agent_id,at:r.updated_at,
     elapsed:Math.max(0,Math.round((stamp(r.updated_at)-stamp(r.started_at))/1000))})).sort(recent);
   const byRun=new Map(runs.map(x=>[x.run_id,x]));
-  const stream=[], findings=[], aliases=new Map(), records=new Map();
+  const stream=[], records=new Map();
   let invalid=journal.invalid+journal.runs.length-known.length;
   const matches=d=>byRun.get(d.run_id)?.agent_id===d.agent_id;
   for(const d of journal.activity) {
     if(!matches(d)){invalid++;continue;}
     for(const e of d.events)stream.push({at:e.at,agent:byRun.get(d.run_id).agent,kind:'event',status:e.stage,text:e.text,run:d.run_id});
   }
-  for(const d of journal.vacancies) {
-    if(!matches(d)){invalid++;continue;}
-    for(const j of d.items)findings.push({...j,run:d.run_id,agent:byRun.get(d.run_id).agent});
-  }
-  function sameKey(j, fallback) {
-    const id=identity(j), url=safeUrl(j.url);
-    const key=(id&&aliases.get(id)) || (url&&aliases.get(url)) || id || fallback;
-    if(id)aliases.set(id,key);
-    if(url)aliases.set(url,key);
-    for(const link of j.aliases??[])if(safeUrl(link))aliases.set(safeUrl(link),key);
-    for(const job_id of j.additional_job_ids??[]) {
-      const alt=identity({...j,job_id});
-      if(alt)aliases.set(alt,key);
-    }
-    return key;
-  }
-  // Prefer the current ledger if an old file also exists in reconciliation.
+  const vacanciesByRun=journal.vacancies.filter(d=>{
+    const ok=matches(d) && byRun.get(d.run_id).kind==='portal';
+    if(!ok)invalid++;
+    return ok;
+  });
+  const findings=observationsFor({...journal,vacancies:vacanciesByRun}).filter(j=>{
+    const run=byRun.get(j.run);
+    const ok=stamp(j.at)>=stamp(run.started_at) && stamp(j.at)<=stamp(run.updated_at);
+    if(!ok)invalid++;
+    return ok;
+  });
+  const sameKey=openingKeys([...findings,...(s.legacy??[]),...s.entries]);
+  // Prefer current application content over historical copies, even through chained aliases.
   const appMap=new Map();
-  // Index old aliases before giving canonical content priority to the current applications.
-  for(const old of s.legacy??[])sameKey(old);
   for(const [list,legacy] of [[s.entries,false],[s.legacy??[],true]])for(const a of list) {
     if(!statuses.includes(a.status)){invalid++;continue;}
     const key=sameKey(a);
     if(!key || appMap.has(key))continue;
     const app={key,...posting(a,s.archiveProvider),legacy,agent:str(a.owner_agent),status:a.status,at:a.updated_at,
       submitted_on:validDate(a.submitted_on)?a.submitted_on:null,follow_up_at:utc(a.follow_up_at)?a.follow_up_at:null,
-      timeline:track(a),confirmed:advanced.includes(a.status)&&validDate(a.submitted_on)};
+      advance:confirmedAdvance(a)?.kind,timeline:track(a),confirmed:advanced.includes(a.status)&&validDate(a.submitted_on)};
     appMap.set(key,app);
     for(const e of app.timeline)stream.push({at:e.at,status:e.status,key,kind:'application',agent:app.agent,
       company:app.company,role:app.role});
   }
   for(const j of findings.sort((a,b)=>stamp(a.at)-stamp(b.at))) {
-    const key=sameKey(j,j.run+'/'+j.id);
+    const identity=sameKey(j), key=identity||j.run+'/'+j.id;
     const seen=records.get(key);
-    const row={key,...posting(j),at:j.at,first:seen?.first??j.at,agent:j.agent,status:j.decision,
-      source:str(j.source),run:j.run,reason:j.reason};
-    if(!seen || row.status!=='duplicate')records.set(key,seen?{...seen,...row,source:row.source||seen.source,
+    const agent=byAgent.get(j.agent_id);
+    const row={key,...posting(j),at:j.at,first:seen?.first??j.at,agent,status:j.decision,
+      source:str(j.source),run:j.run,reason:j.reason,near_match:j.near_match};
+    if(!seen || !['duplicate','found'].includes(row.status))records.set(key,seen?{...seen,...row,source:row.source||seen.source,
       url:row.url||seen.url,details:{...seen.details,...row.details}}:row);
-    stream.push({kind:'decision',at:j.at,key,run:j.run,agent:j.agent,company:j.company,role:j.role,status:j.decision,text:j.reason});
+    stream.push({kind:'decision',at:j.at,key,id:j.id,run:j.run,agent,company:j.company,role:j.role,
+      status:j.decision,text:j.reason,url:row.url,identified:!!identity,filters:j.filters,near_match:j.near_match});
   }
   for (const [key,app] of appMap) {
     const v=records.get(key);
-    records.set(key,{...v,...app,source:v?.source??app.ats,first:v?.first??app.submitted_on??app.at,
+    records.set(key,{...v,...app,near_match:undefined,source:v?.source??app.ats,first:v?.first??app.submitted_on??app.at,
       details:{...v?.details,...app.details}});
   }
   const vacancies=[...records.values()].sort(recent), applications=[...appMap.values()].sort(recent);
@@ -165,6 +160,6 @@ export function project(s,now=Date.now()) {
       next:a.status==='active'?nextRoutine(s.schedules[a.id],now):null,
       metrics:metrics(vacancies.filter(x=>x.agent===a.owner_agent),applications.filter(x=>x.agent===a.owner_agent),day,today)};
   });
-  return {timezone:tz,paused:s.criteria.status!=='active',agents,runs,applications,vacancies,stream,invalid,
+  return {timezone:tz,today,paused:s.criteria.status!=='active',agents,runs,applications,vacancies,stream,invalid,
     totals:metrics(vacancies,applications,day,today),busy:s.lock.status==='active'||agents.some(a=>a.task||a.state==='following')};
 }

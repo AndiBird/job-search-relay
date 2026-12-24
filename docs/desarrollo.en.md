@@ -11,6 +11,7 @@ Run commands at the project root with Node.js 22+. The CLI needs no dependencies
 | `node relay.mjs check ../my-ledger` | Basic file and structure checks, including draft profiles |
 | `node relay.mjs review ../my-ledger ../job.json` | Compare a structured job with criteria and known applications |
 | `node relay.mjs digest ../my-ledger` | Count statuses and list reservations, uncertain results and overdue follow-ups |
+| `node relay.mjs insights ../my-ledger [YYYY-MM-DD [YYYY-MM-DD]]` | Private radar, near matches, filters and coverage by period |
 | `node --test` | Local tests including simulated write conflicts |
 | `node src/build.mjs` | Rebuild the HTML from the page template, shared rules, language detection, fixtures and controls |
 
@@ -49,3 +50,9 @@ Write [activity](actividad.en.md) between safe phases. Keep it outside the submi
 Transport and low-level writes assume trusted code. Never expose unrestricted `store.update` or general repository access as agent tools. The responsible agent checks actual identity, meaning of rules, consent, listing legitimacy and evidence. JSON booleans alone prove none of these.
 
 [Coordination tests](../test/coordination.test.mjs) demonstrate a simulated transport and a full run without credentials. Test new providers in a disposable private repository with fictional data before any real search.
+
+## Integration in 1.3
+
+- Follow the [assessment example](actividad.en.md). The adapter preserves the original batch and writes assessments in the same commit. Evaluation accepts `filters` and `near_match` on the input. Custom adapters should supply `journal` for reservation using `readJournal(snapshot)` in `src/journal.mjs` and check the revision. The GitHub adapter checks recorded mandatory gaps before creating a reservation.
+- Use `insights(project(snapshot), {from,to,agent})` on a dashboard source with the exports from `src/insights.mjs` and `dashboard/model.mjs`. Dates and agent are optional. CLI and dashboard share this function. Keep output away from external services.
+- Pass `advance` only on a transition with [actual evidence](registro.en.md). For requested preparation use `await preparationContext(entry, readArchive)` from `src/preparation.mjs`. Without confirmed advancement it returns `null` before touching the archive. The agent supplies an authorized reader of the exact restricted object by reference returning `{ref, private_verified:true, bytes}` with `Uint8Array` bytes. Stop if verification fails. Keep this context private and in memory only. The dashboard never invokes the reader.

@@ -28,9 +28,17 @@ Use the prompt that fits the current step. Keep the authorized scope in the priv
 
 > Check only the authorized history for this job and look for evidence of receipt. Keep the status uncertain if evidence is missing. Do not reapply or contact the employer.
 
+## Understand skipped jobs
+
+> Which jobs did I almost qualify for? Show my documented skills, what was missing and the sources.
+
+> Which undocumented mandatory skills recur in near matches? Count distinct jobs and link examples.
+
+> Which criterion is limiting my search the most this month? Separate exclusions from omitted facts and open checks. Give figures and examples. Keep my criteria unchanged.
+
 ## Prepare for an interview
 
-> Use the saved listing and the exact résumé the employer received. Find two real examples from my experience that meet their needs, a gap to explain honestly and three questions about the team and working conditions.
+> Verify the invitation or move to the next stage first. Only then use the saved listing and the exact résumé the employer received. Find two real examples from my experience that meet their needs, a gap to explain honestly and three questions about the team and working conditions.
 
 ## Review the week
 

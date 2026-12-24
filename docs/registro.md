@@ -127,3 +127,18 @@ La reserva añade `status`, `owner_agent`, `run_id`, `reserved_at`, `updated_at`
 ## Recuperación
 
 Si un agente se interrumpe, pausa nuevas búsquedas. Identifica propietario y ejecución. Pide al propietario o al titular confirmar cierre de pestañas y estado de cada reserva. Contrasta portal y acuses con permiso. Un plazo vencido no demuestra cierre. Registra la conciliación y solo libera la misma ejecución con la revisión actual. Si un servicio deja de estar disponible, informa de lo pendiente sin crear un segundo registro ni duplicar la solicitud.
+
+## Avances confirmados · Protocolo 1.3
+
+Durante el seguimiento ya autorizado comprueba la procedencia, la empresa, la plaza, el expediente y el contenido de la invitación o avance. Un acuse, una vista del perfil, el estado genérico «en revisión», un anuncio comercial o una suposición nunca activan preparación. Sin avance verificado no generes preguntas, avisos ni materiales de preparación. No abras buzones, portales ni archivos fuera de los permisos vigentes.
+
+Si hay avance real, añade al historial del mismo expediente la transición con una referencia mínima y estable en `evidence` y un objeto opcional `advance`. Conserva el acuse, el registro de envío, los adjuntos y el resto del historial. Ejemplo ficticio de un evento.
+
+```json
+{"from":"under_review","to":"interview","at":"2026-06-04T15:00:00Z","evidence":"ronda-tecnica-1","advance":{"kind":"virtual_interview","source":"portal","verified":true,"summary":"Entrevista técnica de SQL sobre rotación de inventario."}}
+```
+
+- `source` admite `portal`, `email` o `candidate`. La verificación es responsabilidad del agente. Registra únicamente hechos comprobados, sin copiar mensajes, enlaces de reunión, contactos ni CV. Usa hasta 160 caracteres para la referencia y 300 para `summary`. No reutilices el acuse ni dupliques la ronda entre agentes.
+- Desde `submitted` o `under_review`, un pase explícito a otro filtro usa `kind: "next_stage"` y estado `under_review`. Para una entrevista usa `virtual_interview`, `onsite_interview` o `interview` si falta conocer la modalidad, con estado `interview`. Tras una entrevista mantén `interview` para otra ronda o filtro. Una actualización al mismo estado requiere otra prueba de avance. No reabras expedientes cerrados ni alteres los históricos para activar esta función.
+- Solo al confirmar una novedad ofrece preparar esa etapa una vez por el canal autorizado. Si se acepta, contrasta la descripción guardada, funciones y requisitos con el **archivo exacto enviado** indicado por `cv_sent_archive`, de acceso privado verificado, y los datos comprobados del proceso. Comprueba SHA-256 si existe. Si no hay copia exacta, descripción o acceso, explica la limitación y solicita el original por vía privada. Nunca sustituyas el archivo por el CV actual ni reconstruyas material.
+- Propón tres preguntas probables vinculadas a funciones y etapa, fortalezas con ejemplos ubicables en ese CV y temas concretos de repaso para las brechas. Por ejemplo, ante una prueba de inventario, pregunta cómo detectaría faltantes con SQL y señala el proyecto que permite responder si consta en la copia enviada. Distingue hipótesis de hechos, incluye fecha y hora local solo si constan. Mantén el material fuera de Git. No contestes, agendes ni confirmes asistencia sin el permiso correspondiente. Nunca hagas una prueba por la persona.

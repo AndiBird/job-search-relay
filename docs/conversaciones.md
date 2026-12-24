@@ -28,9 +28,17 @@ Usa solo el que corresponda al momento de tu búsqueda. El agente debe recordar 
 
 > Revisa únicamente el historial autorizado de esta vacante y busca evidencia de recepción. Si falta, conserva el estado incierto. No vuelvas a postularte y no escribas a la empresa.
 
+## Para entender los descartes
+
+> ¿Hubo alguna vacante para la cual estuve cerca de cumplir los requisitos? Muéstrame qué podía acreditar, qué faltaba y dónde lo pedían.
+
+> ¿Qué competencias obligatorias sin acreditar se repiten en las vacantes afines? Cuenta vacantes distintas y dame enlaces de ejemplo.
+
+> ¿Qué criterio está limitando más mi búsqueda laboral este mes? Separa los descartes de la información ausente o pendiente. Dame cifras y ejemplos. No cambies mis filtros.
+
 ## Antes de una entrevista
 
-> Usa el anuncio guardado y la copia exacta del CV que recibió la empresa. Dame dos ejemplos reales de mi trayectoria que respondan a sus necesidades, una brecha para explicar con honestidad y tres preguntas sobre el equipo y las condiciones.
+> Verifica primero la invitación o el pase al siguiente filtro. Solo entonces usa el anuncio guardado y la copia exacta del CV que recibió la empresa. Dame dos ejemplos reales de mi trayectoria que respondan a sus necesidades, una brecha para explicar con honestidad y tres preguntas sobre el equipo y las condiciones.
 
 ## Para cerrar la semana
 

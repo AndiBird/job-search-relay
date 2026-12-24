@@ -4,6 +4,7 @@ import {createRoot} from 'react-dom/client';
 import {detectLanguage} from '../src/language.mjs';
 import {locales} from './i18n.mjs';
 import {displayData} from './demo-language.mjs';
+import {Insights,Skills} from './insights.jsx';
 import {version} from '../package.json';
 
 const Language=createContext(locales.en);
@@ -124,7 +125,8 @@ function Records({rows,select,tz,apps}){
   const {t,label,time}=useContext(Language);
   const [term,search]=useState(''),[status,filter]=useState('');
   const normalized=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  const filtered=rows.filter(v=>(!status||v.status===status)&&normalized([v.role,v.company,v.agent,v.reason,v.location,v.source,v.job_id].join(' ')).includes(normalized(term.trim())));
+  const filtered=rows.filter(v=>(!status||v.status===status)&&normalized([v.role,v.company,v.agent,v.reason,v.location,v.source,v.job_id,
+    v.near_match?.missing_required.map(s=>s.name).join(' '),v.near_match?.met.map(s=>s.name).join(' ')].join(' ')).includes(normalized(term.trim())));
   return <section className="box">
     <div className="filters"><h2>{apps?t.tabs[2]:t.tabs[1]} <span>{filtered.length}</span></h2>
     <input type="search" aria-label={t.search} placeholder={t.placeholder} value={term} onChange={e=>search(e.target.value)}/>
@@ -134,6 +136,8 @@ function Records({rows,select,tz,apps}){
     {filtered.map(v=><button key={v.key} className="row" onClick={()=>select(v.key)}>
        <div><b>{v.role}</b><small>{[v.company,v.location].filter(Boolean).join(' · ')}</small></div>
        <div><Badge status={v.status}/>{v.reason&&!apps&&<p>{v.reason}</p>}
+       {v.near_match&&<small>{t.near} · {v.near_match.missing_required.map(s=>s.name).join(', ')}</small>}
+       {v.advance&&<small>{t.confirmed} · {label(v.advance)}</small>}
        {v.follow_up_at&&<small>{t.followUp} · {time(v.follow_up_at,tz,'year')}</small>}</div>
        <div><strong>{v.agent}</strong><small>{time(v.at,tz,'year')}{v.legacy?' · '+t.legacy:''}</small></div><span>›</span>
     </button>)}
@@ -154,6 +158,8 @@ function Detail({v,close,tz,history}){
     <button className="close" aria-label={t.close} onClick={()=>ref.current.close()}>×</button>
     <Badge status={v.status}/><h2>{v.role}</h2><p>{[v.company,v.location,v.agent].filter(Boolean).join(' · ')}</p>
     {v.reason&&<div className={'reason '+palette(v.status)}><b>{v.status==='skip'?t.why:t.assessment}</b>{v.reason}</div>}
+    {v.near_match&&<><h3>{t.near}</h3><Skills near={v.near_match} t={t}/></>}
+    {v.advance&&<><h3>{t.confirmed} · {label(v.advance)}</h3><p>{t.prep}</p></>}
     {v.timeline?.length>0&&<><h3>{t.history}</h3>{v.timeline.map((e,i)=><div key={i} className="step">
       <Badge status={e.status}/><small>{time(e.at,tz,'year')}</small></div>)}</>}
     {v.legacy&&<small>{t.legacyHint}</small>}
@@ -183,7 +189,8 @@ function Metrics({agents,rows,period}){
     {!sources.size&&<Empty/>}</section></div>;
 }
 function Main({choose}){
-  const {t,lang,time}=useContext(Language);
+  const locale=useContext(Language);
+  const {t,lang,time}=locale;
   const {tabs,names}=t;
   const {data:raw,source,error,synced}=useStream();
   const data=useMemo(()=>displayData(raw,source,lang),[raw,source,lang]);
@@ -214,7 +221,8 @@ function Main({choose}){
     {data.invalid>0&&<p className="warning">{t.invalid} · {data.invalid}</p>}
     {alerts?.length>0&&<button className="warning" onClick={()=>change(2)}>{t.check} {t.view} ({alerts.length}) →</button>}
     {m&&<section className="stats" aria-label={t.stats}>{counts.map((id,i)=><div key={id}><span>{names[i]}</span><b>{m[id][period]}</b></div>)}</section>}
-    <nav>{tabs.map((n,i)=><button key={i} aria-pressed={tab===i} onClick={()=>change(i)}>{n}</button>)}</nav>
+    <nav>{[0,1,2,5,3,4].map(i=><button key={i} aria-pressed={tab===i} onClick={()=>change(i)}>{tabs[i]}</button>)}</nav>
+    {tab===5&&<Insights key={period} data={data} agent={who} period={period} locale={locale}/>}
     {tab===0&&<div className="overview"><section className="agents"><h2>{t.agents}</h2>
       {agents.map((a,i)=><Agent key={a.name} a={a} i={i} tz={tz}/>)}{!agents.length&&<Empty/>}
     </section><Feed data={data.stream.filter(byAgent)} select={select} tz={tz}/></div>}

@@ -8,7 +8,7 @@ Keep this folder in the owner's restricted space. Check visibility and collabora
 2. Read `criteria/job-search.json`, `coordination/agents.json`, schedules and lock from the latest private branch. Without active criteria and authorization for your identity, only simulate.
 3. Acquire the portal lock before browsing. Before submission verify permission, application record, reservation, criteria, attachment and validity. Confirm the result and close sessions before release.
 4. Record approved changes, dates and impact in `CHANGELOG.md`. Review public updates before adoption. Keep the two Git histories separate.
-5. Read `docs/actividad.en.md` before each shift. Record decisions and progress privately without changing permissions or schedules. For the dashboard see `docs/panel.en.md`.
+5. Read `docs/actividad.en.md` before each shift. Record decisions and progress privately without changing permissions or schedules. Link verified assessments per that guide. Keep analyses on demand and offer preparation only after verified progress. For the dashboard see `docs/panel.en.md`.
 
 ## Registro privado de búsqueda
 
@@ -18,4 +18,4 @@ Conserva esta carpeta en un espacio restringido de la persona. Comprueba su visi
 2. Lee `criteria/job-search.json`, `coordination/agents.json`, los horarios y el bloqueo desde la rama privada actual. Sin criterios activos y permiso para tu identidad, solo hay simulación.
 3. Antes de abrir portales, adquiere el bloqueo. Para enviar, verifica permiso, expediente, reserva, criterios, adjunto y vigencia. Confirma el resultado y cierra las sesiones antes de liberar.
 4. Registra cambios de protocolo aceptados, fecha y efecto en `CHANGELOG.md`. Acepta versiones nuevas del proyecto público solo después de una revisión. No mezcles las dos historias de Git.
-5. Lee `docs/actividad.md` antes de cada turno. Registra las decisiones y el progreso en privado sin cambiar los permisos ni los horarios. Para conectar el panel consulta `docs/panel.md`.
+5. Lee `docs/actividad.md` antes de cada turno. Registra las decisiones y el progreso en privado sin cambiar los permisos ni los horarios. Vincula las evaluaciones verificadas según esa guía. Mantén los análisis bajo consulta y ofrece preparación solo tras avances verificados. Para conectar el panel consulta `docs/panel.md`.

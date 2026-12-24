@@ -1,4 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
+import { recordedGap } from './openings.mjs';
+import { validateAdvance } from './preparation.mjs';
 import { ensure, filled, record, validID, utc, keyOf, cleanURL, statuses, validateCriteria, evaluate } from './core.mjs';
 
 const minutes = n => Number.isInteger(n) && n >= 0 && n <= 720;
@@ -134,12 +136,19 @@ const transitions = {
   interview: ['offer','rejected','withdrawn'],
   offer: ['withdrawn','rejected']
 };
-export function transition(entry, { status, at, evidence, submitted_on, follow_up_at = null, salary_expectation_submitted }) {
+export function transition(entry, { status, at, evidence, submitted_on, advance,
+  follow_up_at = advance ? entry.follow_up_at ?? null : null, salary_expectation_submitted }) {
   validateApplication(entry);
-  ensure((transitions[entry.status] ?? []).includes(status), 'Forbidden transition');
+  const event={from:entry.status,to:status,at,evidence};
+  if(advance!==undefined) {
+    event.advance=advance;
+    validateAdvance(event,entry.history);
+    ensure(evidence!==entry.receipt,'Receipt is not an advancement');
+  }
+  ensure((transitions[entry.status] ?? []).includes(status) || (advance && entry.status===status), 'Forbidden transition');
   ensure(filled(evidence) && utc(at) && Date.parse(at) >= Date.parse(entry.updated_at), 'Missing evidence or old update');
   const next = { ...entry, status, updated_at: at, note: evidence, follow_up_at,
-    history: [...(entry.history ?? []), { from: entry.status, to: status, at, evidence }] };
+    history: [...(entry.history ?? []), event] };
   if (status === 'submitted') {
     ensure(utc(submitted_on) && Date.parse(submitted_on) <= Date.parse(at) &&
       Date.parse(submitted_on) >= Date.parse(entry.reserved_at), 'Receipt time required');
@@ -155,6 +164,7 @@ export function transition(entry, { status, at, evidence, submitted_on, follow_u
 // The low-level adapter accepts a single audited transition, never a replacement history.
 export function checkUpdate(before, after) {
   const expected = transition(before, { status: after.status, at: after.updated_at, evidence: after.note,
+    advance: after.history?.at(-1)?.advance,
     submitted_on: after.submitted_on, follow_up_at: after.follow_up_at,
     salary_expectation_submitted: after.vacancy_details.salary_expectation_submitted });
   ensure(isDeepStrictEqual(expected, after), 'The previous record must be preserved');
@@ -203,6 +213,7 @@ export async function reserve(store, id, run, job, permission, at) {
     const count = s.entries.filter(e => date(e.reserved_at) === date(at) && e.owner_agent === me.owner_agent).length;
     ensure(count < m.max_per_day, 'Daily cap');
   }
+  ensure(!s.journal?.incompleteAssessments && !recordedGap(job,s.journal),'Verify outstanding skill gaps before reserving');
   ensure(evaluate(s.criteria, job, [...s.entries,...(s.legacy ?? [])]).decision === 'shortlist', 'Blocked by criteria or ledger');
   ensure(s.criteria.official_cv.includes(job.vacancy_details?.cv_used), 'Unapproved CV');
   ensure(job.vacancy_details.salary_expectation_submitted == null, 'Do not pre-record an unsent salary expectation');

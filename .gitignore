@@ -25,5 +25,6 @@ node_modules/
 /runs/
 /activity/
 /vacancies/
+/assessments/
 /reconciliation/
 *.local.json

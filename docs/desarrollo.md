@@ -11,6 +11,7 @@ Usa Node.js 22 o posterior desde la raíz. La consola no requiere dependencias. 
 | `node relay.mjs check ../mi-registro` | Valida presencia y estructura básica, incluso si la ficha todavía es un borrador |
 | `node relay.mjs review ../mi-registro ../oferta.json` | Compara una oferta estructurada con la ficha y las candidaturas conocidas |
 | `node relay.mjs digest ../mi-registro` | Cuenta estados y lista reservas o envíos por verificar y seguimientos vencidos |
+| `node relay.mjs insights ../mi-registro [AAAA-MM-DD [AAAA-MM-DD]]` | Consulta privada del radar, vacantes afines, causas y cobertura por período |
 | `node --test` | Pruebas locales sin acceso externo, incluidos conflictos de escritura simulados |
 | `node src/build.mjs` | Regenera el HTML combinando la plantilla de página, reglas, casos ficticios y controles |
 
@@ -49,3 +50,9 @@ Usa [el registro de actividad](actividad.md) entre fases seguras, siempre fuera 
 El transporte y las funciones de escritura de bajo nivel presuponen código de confianza. No expongas `store.update` ni el acceso general al repositorio como herramientas sin restricciones. El agente responsable comprueba la identidad real, reglas semánticas, consentimiento, legitimidad del aviso y evidencia. Los campos booleanos del JSON no son prueba de esos hechos.
 
 [Las pruebas de coordinación](../test/coordination.test.mjs) muestran un transporte simulado y una ejecución completa sin credenciales. Prueba cualquier proveedor nuevo en un repositorio privado desechable con datos ficticios antes de usarlo en una búsqueda real.
+
+## Integración 1.3
+
+- Usa el [ejemplo de evaluación](actividad.md). El adaptador conserva el lote original y escribe evaluaciones en el mismo commit. El evaluador admite `filters` y `near_match` en la entrada. En adaptadores propios proporciona `journal` al reservar mediante `readJournal(snapshot)` de `src/journal.mjs` y contrasta la revisión. El adaptador GitHub verifica las brechas registradas antes de crear una reserva.
+- Consulta `insights(project(snapshot), {from,to,agent})` con una fuente del panel. Usa las exportaciones de `src/insights.mjs` y `dashboard/model.mjs`. Fechas y agente son opcionales. La consola y el panel usan la misma función. No envíes el resultado a servicios externos.
+- Añade `advance` únicamente a una transición con [evidencia real](registro.md). Para la preparación solicitada usa `await preparationContext(entry, readArchive)` de `src/preparation.mjs`. Sin avance confirmado devuelve `null` sin tocar el archivo. El agente proporciona una lectura ya autorizada del objeto privado exacto por referencia que devuelva `{ref, private_verified:true, bytes}`, con `bytes` de tipo `Uint8Array`. Si la copia falla, detén la preparación. Usa el contexto solo en memoria y en privado. El panel nunca invoca esa lectura.

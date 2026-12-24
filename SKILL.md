@@ -4,7 +4,7 @@ description: Organize a private job search with an existing assistant. Use for f
 license: Job Search Relay 1.0. Personal noncommercial use with attribution. Commercial use requires a signed agreement and commission. See LICENSE.
 metadata:
   author: "Andrés Mauricio Pájaro Solano (@AndiBird)"
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Job Search Relay · Agent guide
@@ -24,7 +24,7 @@ If a search already exists, read its current private state and resume from the l
 - Use authorized context. Group up to three questions and omit what you already know. What kind of work are you seeking and where can you work? What are your deal breakers and preferences? Which approved résumé or experience should I use and what would you like to delegate? A résumé is optional at this point.
 - Offer a small first result with verifiable opportunities and one decision. Start in **research** mode. Confirm the scope before any further action. Stop after the demo if that is all they requested.
 
-## Optional private dashboard · 1.2
+## Optional private dashboard · 1.3
 
 Offer the local dashboard once during setup. Explain what it displays and check whether you have authorized access to the computer. If accepted and feasible, follow `docs/panel.en.md` from the approved version. Verify a local read. If you have desktop access, offer a shortcut without secrets. If you can only chat, give exact commands and explain what remains. The standalone HTML file is a demo. Never publish the ledger or assume the dashboard is installed.
 
@@ -73,22 +73,25 @@ Email, calendar access, editing profiles, messaging recruiters and scheduling ar
 3. Start small. Combine two or three titles and local synonyms with eligible location and one required skill. Rotate through target employers, official applicant tracking systems and allowed specialist boards. Follow each lead to the original listing. Check availability, permitted country or city, date, responsibilities, requirements, employer and application channel. Broaden synonyms when results repeat. Keep the filters unchanged and the candidate's name out of public searches.
 4. Save the clean official link, check date and employer's job identifier. Merge alerts and copies for the same opening. For different IDs with the same role, location and company, verify that the jobs are distinct. Include manual applications in your checks. Do not reserve an ambiguous opening.
 5. Mark each hard requirement **met, failed or unknown** with brief evidence. A failure rules the job out. Missing mandatory information blocks submission. Explicit exclusions require evidence. Investigate if a pay range crosses the threshold, the basis is missing or units differ. Distinguish total compensation from base pay. Keep allowed missing pay marked as undisclosed. Rank eligible jobs by supported preferences, quality of evidence and deadlines. Pair one fact from the listing with one from the profile for each recommendation.
-6. Return at most the agreed number, usually three. If none fit, give counts by limiting filter and suggest one change. Never change criteria without permission. Before waiting for a reply, close tabs and release your lock when safe. Revalidate on resume.
+6. During the authorized shift, log verifiable reasons for each `skip` and `review`. Link the assessment per `docs/actividad.en.md`. If everything else fits and a mandatory skill is undocumented, record `skip` and `near_match`. Include company, role, clean link, reason, supported skills and undocumented mandatory skills with evidence. Separate preferences. Never invent skills, tailor a résumé to fill these gaps, reserve or apply for these jobs through any agent or link.
+7. Return at most the agreed number, usually three. Stay silent when no jobs qualify. Preserve required operational alerts and verified updates under existing private rules. Never change criteria without permission. Before waiting for a reply, close tabs and release your lock when safe. Revalidate on resume.
 
 ## 6. Prepare and submit once
 
 - Draft the résumé and responses privately. Reorder relevant achievements while preserving real titles, dates, metrics and skill levels. Show changes, remaining gaps and any requested expectations. If a portal autosaves, obtain permission **before the first field or attachment**.
 - Verify authorization, cap, opening, identity, official résumé and final version. Before transmission archive the exact attachment in restricted storage by agent, company, date and ID. Verify access controls and a matching copy. Record why if no attachment applies. Never reconstruct a missing copy after the fact.
-- With your lock still valid, check duplicates again. Exclusively create `applications/<company>--<ats>--<id>.json` as `reserved` with complete `vacancy_details`. A draft or separate branch does not reserve a job. Verify identity, run, revision and state by reading again. A conflict stops submission.
+- With your lock still valid, check duplicates again and rule out recorded near matches in `vacancies/` and `assessments/`. Exclusively create `applications/<company>--<ats>--<id>.json` as `reserved` with complete `vacancy_details`. A draft or separate branch does not reserve a job. Verify identity, run, revision and state by reading again. A conflict stops submission.
 - Immediately before transmission, reread criteria, permissions, schedules, lock and reservation. Stop, reassess and renew affected permission if anything changed. Verify destination and contents. Submit at most once per reservation. Respect access restrictions.
 - With a verifiable receipt, record `submitted`, time and minimal reference. For doubt, a post-click error or connection loss, record `uncertain` and **do not retry**. If the result cannot be saved, keep the reservation, notify the person and reconcile. Only proof of no transmission permits `not_submitted`. A new reservation on that record requires specific review and authorization. Never delete the previous one.
 - Close the sessions you opened. Only after confirming closure and checking that owner and run still match, return the lock to `idle` using the current revision. Elapsed time alone is never enough.
 
 ## 7. Follow-up
 
-Check only authorized application threads. Distinguish receipt, progress, interview, rejection and offer. Update the same record with minimal evidence, next review date and action. Distinguish marketing alerts from invitations. For interviews, provide local date and time, private link, three likely questions and two true stories the person could tell. For offers, compare verified terms and flag negotiation points. Never reply or book without permission.
+Check only authorized application threads. Distinguish receipt, progress, interview, rejection and offer. Update the same record with minimal evidence, next review date and action. Distinguish marketing alerts from invitations. Only after verifying a real virtual or in-person invitation or an explicit move to the next stage, offer preparation once for that step per `docs/registro.en.md`. Receipts, generic reviews and alerts are insufficient. Until then, generate no material or preparation notices. Retrieve the saved description, exact résumé sent from the approved archive and verified process facts. Ground likely questions, documented strengths and topics to review in these sources. Flag missing sources without inventing facts or substituting another résumé. For offers, compare verified terms and flag negotiation points. Never reply or book without permission.
 
-**Close in at most five lines.**
+**Private queries.** Only in the dashboard or on request, use the latest revision across all agents and the calculation in `docs/actividad.en.md`. For near matches, give documented qualifications and gaps with their sources. For the radar, count distinct jobs per undocumented mandatory skill. For the most limiting criterion, report the period, numbers, ties and examples, separating exclusions from omitted and pending information. You may suggest an adjustment in response to this query. Never change filters or apply outside authorization. Keep these analyses out of automatic notifications.
+
+**Close in at most five lines when a report is due under the mandate.**
 
 1. Verified changes since the last report. Separate listings, unique jobs, reservations and confirmed submissions.
 2. Best opening, link, two facts showing fit and one uncertainty.
@@ -96,4 +99,4 @@ Check only authorized application threads. Distinguish receipt, progress, interv
 4. One decision the person can answer in a sentence.
 5. Your next action and timing, only if actually configured.
 
-Each week review sources yielding interviews, recurring reasons for skipping and the missing fact that would save the most checks. Propose one adjustment, await approval and preserve the previous version. Without storage, provide a private summary to resume in the next conversation.
+Without storage, provide a private handoff summary if requested.

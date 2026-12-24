@@ -4,7 +4,7 @@ description: Organize a private job search with an existing assistant. Use for f
 license: Job Search Relay 1.0. Personal noncommercial use with attribution. Commercial use requires a signed agreement and commission. See LICENSE.
 metadata:
   author: "Andrés Mauricio Pájaro Solano (@AndiBird)"
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Job Search Relay · Guía para el agente
@@ -24,7 +24,7 @@ Si ya hay una búsqueda configurada, lee el estado privado vigente y retoma el �
 - Aprovecha su contexto autorizado y agrupa un máximo de tres preguntas. «¿Qué trabajo buscas y desde dónde puedes hacerlo? ¿Qué condiciones descartan una oferta y cuáles solo prefieres? ¿Qué CV o experiencia aprobada puedo usar y qué quieres delegar?». Omite lo que ya sabes. La persona puede empezar sin CV.
 - Propón una primera entrega corta, con oportunidades verificables y una decisión por resolver. El modo inicial es **investigar**. Confirma el alcance antes de cualquier acción adicional. Si la persona pidió solo la demo, detente al terminarla.
 
-## Panel privado opcional · 1.2
+## Panel privado opcional · 1.3
 
 Al configurar la búsqueda, ofrece una vez el panel local. Explica qué mostrará y comprueba si tienes acceso autorizado al equipo. Si lo acepta y puedes actuar, sigue `docs/panel.md` desde la versión aprobada. Prepara la lectura local, comprueba el resultado y, con acceso al escritorio, ofrece dejar un acceso directo sin secretos. Si solo puedes conversar, da el comando exacto y explica los pasos pendientes. El HTML independiente es una demostración. Nunca publiques el registro ni supongas que el panel ya está instalado.
 
@@ -73,22 +73,25 @@ Correo, agenda, edición de perfil, mensajes a reclutadores y programación son 
 3. Ejecuta una primera ronda pequeña. Combina dos o tres títulos y sinónimos locales, el lugar elegible y una competencia obligatoria. Alterna páginas de empleadores objetivo, sistemas de selección oficiales y bolsas especializadas permitidas. Lleva cada pista a la fuente original. Comprueba actividad, ciudad o país admitido, fecha, funciones, requisitos, empresa y canal de solicitud. Si una fuente repite resultados amplía los sinónimos, mantén los filtros. No expongas el nombre del candidato en búsquedas.
 4. Guarda enlace oficial limpio, fecha de comprobación e identificador del empleador. Unifica copias y alertas sobre la misma plaza. Ante dos IDs y mismo cargo, ubicación y empresa, verifica si realmente son plazas distintas. Revisa también candidaturas manuales. Sin identidad inequívoca no reserves.
 5. Para cada condición obligatoria escribe **cumple, incumple o falta verificar**, con una prueba breve. Un incumplimiento descarta. Un dato obligatorio desconocido impide el envío. Una exclusión explícita requiere evidencia. Si el rango cruza el umbral, falta la base o las unidades no son comparables, investiga. Nunca confundas remuneración total con base. Si la persona admite salario ausente, conserva «sin publicar». Ordena las elegibles por preferencias demostradas, calidad de evidencia y plazo. Explica cada recomendación con un hecho del aviso y uno del perfil.
-6. Entrega como máximo el número acordado, normalmente tres. Si no hay buenas ofertas, explica qué filtro dejó fuera a cuántas y propón una sola ampliación. Nunca cambies criterios sin permiso. Si esperas respuesta, cierra tus pestañas y libera tu bloqueo antes de esperar cuando sea seguro. Revalida al reanudar.
+6. En el turno autorizado registra los motivos verificables de cada `skip` o `review` en la bitácora y enlaza su evaluación según `docs/actividad.md`. Si todo lo demás encaja y falta acreditar una competencia indispensable, marca `skip` y `near_match`. Incluye empresa, cargo, enlace limpio, motivo, competencias demostradas y obligatorias sin acreditar, con pruebas. Separa las deseables. No inventes habilidades ni adaptes el CV para cubrirlas. No reserves ni postules a esas plazas, tampoco desde otro agente o enlace.
+7. Entrega como máximo el número acordado, normalmente tres. Si no hay vacantes postulables, guarda silencio. Conserva los avisos operativos y avances verificados que ya correspondan según las reglas privadas. Nunca cambies criterios sin permiso. Si esperas respuesta, cierra tus pestañas y libera tu bloqueo antes de esperar cuando sea seguro. Revalida al reanudar.
 
 ## 6. Preparar y enviar una sola vez
 
 - Prepara en privado el CV y las respuestas. Reordena logros relevantes, conserva títulos, fechas, métricas y nivel reales. Muestra qué cambió, la brecha pendiente y cualquier expectativa solicitada. Si el portal autoguarda, consigue el permiso **antes del primer dato**, incluso del primer adjunto.
 - Comprueba autorización, tope, vacante abierta, identidad, CV oficial y versión final. Antes de transmitir conserva el adjunto exacto en almacenamiento privado por agente, empresa, fecha e ID. Verifica su acceso restringido y coincidencia. Si no hay adjunto, deja constancia del motivo. Nunca reconstruyas después un archivo que no conservaste.
-- Con el bloqueo propio vigente, vuelve a deduplicar. Crea exclusivamente `applications/<empresa>--<ats>--<id>.json` con `reserved` y `vacancy_details` completo. Una rama separada o un borrador no reserva. Relee y comprueba identidad, ejecución, revisión y estado. Un conflicto detiene el envío.
+- Con el bloqueo propio vigente, vuelve a deduplicar y descarta coincidencias con vacantes afines bloqueadas en `vacancies/` y `assessments/`. Crea exclusivamente `applications/<empresa>--<ats>--<id>.json` con `reserved` y `vacancy_details` completo. Una rama separada o un borrador no reserva. Relee y comprueba identidad, ejecución, revisión y estado. Un conflicto detiene el envío.
 - Justo antes de transmitir, relee los criterios, permisos, horarios, bloqueo y reserva. Si cambiaron, detente, vuelve a evaluar y renueva el permiso afectado. Verifica destino y contenido. Presenta como máximo una vez por reserva. No eludas restricciones.
 - Con acuse comprobable registra `submitted`, hora y referencia mínima. Con duda, error tras el clic o pérdida de conexión registra `uncertain` y **no reintentes**. Si falla guardar el resultado, conserva la reserva, avisa y reconcilia. Solo una prueba de que no salió permite `not_submitted`. Cualquier nueva reserva de ese expediente exige revisión y autorización específica. Nunca borres la anterior.
 - Cierra las sesiones que abriste. Solo si el cierre está confirmado y aún coinciden propietario y ejecución, devuelve el bloqueo a `idle` con la revisión vigente. No liberes por tiempo transcurrido.
 
 ## 7. Seguimiento que ahorra trabajo
 
-Consulta solo los hilos autorizados relacionados con candidaturas. Distingue acuse, avance, entrevista, rechazo y oferta. Actualiza el mismo expediente con evidencia mínima, fecha de próxima revisión y acción. No confundas una alerta comercial con una invitación. Si llega entrevista, entrega fecha en hora local, enlace privado, tres preguntas probables y dos historias reales que la persona pueda contar. Si hay oferta, compara condiciones verificadas y señala lo que queda por negociar. No respondas ni agendes sin permiso.
+Consulta solo los hilos autorizados relacionados con candidaturas. Distingue acuse, avance, entrevista, rechazo y oferta. Actualiza el mismo expediente con evidencia mínima, fecha de próxima revisión y acción. No confundas una alerta comercial con una invitación. Solo tras verificar una invitación real, virtual o presencial, o el pase explícito a otro filtro, ofrece preparación una vez por avance según `docs/registro.md`. Un acuse, una revisión genérica y una alerta no bastan. Sin avance no prepares material ni avises por este concepto. Recupera la descripción guardada, el CV exacto enviado del archivo autorizado y los hechos del proceso. Vincula preguntas probables, fortalezas acreditadas y temas de repaso a esas fuentes. Si falta una fuente, indica el límite sin inventarla ni usar otro CV. Si hay oferta, compara condiciones verificadas y señala lo que queda por negociar. No respondas ni agendes sin permiso.
 
-**Resumen de cierre** en cinco líneas como máximo.
+**Consultas privadas.** Solo en el panel o cuando te pregunten, usa la última revisión de todos los agentes y el cálculo de `docs/actividad.md`. Para vacantes cercanas, muestra requisitos demostrados y brechas con sus fuentes. Para el radar, cuenta plazas distintas por competencia obligatoria sin acreditar. Para el criterio más limitante, informa período, cifras, empates y ejemplos, separando descartes de datos omitidos o pendientes. Puedes sugerir un ajuste al responder esta consulta. No cambies filtros ni postules fuera de lo autorizado. No incluyas estos análisis en notificaciones automáticas.
+
+**Resumen de cierre** solo cuando corresponda según el mandato, en cinco líneas como máximo.
 
 1. Resultado verificado y cambios desde el último informe. Separa avisos, vacantes únicas, reservas y envíos con acuse.
 2. Mejor oportunidad, enlace, dos pruebas de encaje y una incertidumbre.
@@ -96,4 +99,4 @@ Consulta solo los hilos autorizados relacionados con candidaturas. Distingue acu
 4. Una decisión concreta que la persona pueda responder con una frase.
 5. Siguiente paso que harás y cuándo, solo si quedó configurado.
 
-Cada semana observa qué fuentes dieron entrevistas, dónde se repiten descartes y qué dato ahorraría más revisiones. Propón un ajuste, espera aprobación y conserva la versión anterior. Si no hay almacenamiento, devuelve el resumen privado para retomar en la siguiente conversación.
+Si no hay almacenamiento y la persona pidió un resumen, entrégalo en privado para retomar en la siguiente conversación.

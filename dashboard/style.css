@@ -152,3 +152,42 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:44px 0;line-h
  .tools .switch button{padding:0 7px;white-space:nowrap}
  .stats span{font-size:11px}
 }
+
+/* Read-only, period-specific decisions and their evidence. */
+.insights .filters{margin-bottom:12px}
+.insights label{display:flex;align-items:center;gap:9px}
+.insights input{width:auto;min-width:0}
+.coverage{flex-wrap:wrap;gap:6px 22px}
+.insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.insight-grid .box{padding-bottom:20px;overflow-wrap:anywhere}
+.insight-grid h3{margin:20px 0 10px}
+.insight-grid details{border-top:1px solid var(--line)}
+.insight-grid summary{cursor:pointer;font-weight:600;padding:14px 0}
+.insight-grid summary::marker{color:var(--accent)}
+.insight-grid summary:hover{color:var(--accent)}
+.ranking summary{display:grid;grid-template-columns:auto minmax(80px,1fr) 40% auto;gap:12px;align-items:center}
+.ranking summary::before{content:'›';color:var(--accent);font-size:20px;line-height:1}
+.ranking details[open] summary::before{transform:rotate(90deg)}
+.ranking summary b{text-align:right;min-width:1.6em;font-variant-numeric:tabular-nums}
+.ranking meter{width:100%;height:16px;border:none;background:transparent}
+.ranking meter::-webkit-meter-bar{background:#edf2ed;border:0}
+.ranking meter::-webkit-meter-optimum-value{background:#24956f;border-radius:8px}
+.radar meter::-webkit-meter-optimum-value{background:#8275c4}
+.near summary small{margin:5px 0 0 16px;font-weight:400}
+.example{padding:14px 16px;margin:0 0 12px;background:#f5f8f5;border-radius:10px;font-size:14px;line-height:1.5}
+.example small{margin:3px 0}
+.example a{display:inline-block;margin-top:10px;font-weight:600}
+.skills{margin:12px 0 0}
+.skills div{padding:10px 0}
+.skills dd p:first-child{margin-top:0}
+.skills b{color:var(--ink)}
+.unclassified{margin-top:22px}
+@media(max-width:900px){.insight-grid{grid-template-columns:1fr}}
+@media(max-width:710px){
+ nav{flex-wrap:wrap;column-gap:18px;row-gap:0}
+ nav button{padding:12px 0 9px}
+ .insights label{justify-content:space-between}
+ .insights .link{padding:6px}
+ .skills div{grid-template-columns:1fr;gap:5px}
+ .ranking summary{grid-template-columns:auto minmax(70px,1fr) 32% auto;gap:7px}
+}

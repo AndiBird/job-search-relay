@@ -6,26 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { ensure } from '../src/core.mjs';
 import { githubStore,loadState } from '../src/store.mjs';
-import { validateJournal } from '../src/journal.mjs';
+import { readJournal } from '../src/journal.mjs';
 
 const base = fileURLToPath(new URL('../',import.meta.url));
 const docs = ['PROTOCOL_VERSION.json','AGENTS.md','CHANGELOG.md','README.md','SKILL.md','docs/registro.md'];
-const groups = ['applications','coordination','criteria','schedules','runs','activity','vacancies','reconciliation'];
+const groups = ['applications','coordination','criteria','schedules','runs','activity','vacancies','assessments','reconciliation'];
 export async function observations(s) {
-  const journal={runs:[],vacancies:[],activity:[],invalid:0};
-  for (const path of s.files.keys()) {
-    const match=/^(runs|activity|vacancies)\/([a-zA-Z0-9_-]+)\.json$/.exec(path);
-    if (!match) continue;
-    const [,kind,id]=match;
-    try {
-      const doc=validateJournal(kind,await s.readFile(path));
-      ensure(doc.run_id===id,'Run identity');
-      journal[kind].push(doc);
-    } catch(e) {
-      if (e.network) throw e;
-      journal.invalid++;
-    }
-  }
+  const journal=await readJournal(s);
   let archiveProvider;
   if(s.files.has('PROTOCOL_VERSION.json')) {
     const pin=await s.readFile('PROTOCOL_VERSION.json');

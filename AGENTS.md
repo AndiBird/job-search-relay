@@ -10,6 +10,8 @@ Read this file, [CHANGELOG.md](CHANGELOG.md), [README.md](README.md), the approv
 
 For v1.1 data read the [activity guide](docs/actividad.en.md) at the start of each shift. Privately record the start, milestones, jobs with reasons and closure, even with the panel closed. Batch writes when possible. Read back the revision after each change. Never interrupt reservation, verification, submission and result recording. The dashboard is optional and grants no permissions.
 
+With protocol 1.3 read the linked assessment and confirmed advancement sections each authorized shift. Check prior near matches before reserving. Keep analyses on demand and stay silent if no openings qualify. Offer preparation only for a verified next step. Keep all permissions and safety alerts in force.
+
 ## Development
 
 Limit changes to the requested work. Use fictional `.example` data away from any active search. Local tests must not use accounts. Use `npm ci --ignore-scripts` in the code copy for the full suite. Run `node src/build.mjs` after offline demo changes and `node --test` before delivery. Keep real search data out of fixtures and history.
@@ -23,6 +25,8 @@ Si te pasaron este repositorio para buscar empleo, abre **[SKILL.es.md](SKILL.es
 Lee en la rama privada vigente este archivo, [CHANGELOG.md](CHANGELOG.md), [README.md](README.md), la guía aprobada y [el contrato del registro](docs/registro.md). Después comprueba criterios, participantes, horarios activos, bloqueo y registros. El permiso para leer, buscar, enviar, usar correo y programar se comprueba por separado. Ante un resultado incierto, nunca repitas el envío.
 
 En registros con formato v1.1 lee también [la guía de actividad](docs/actividad.md) al inicio de cada turno. Registra inicio, hitos, vacantes con motivos y cierre en el destino privado, incluso si el panel está cerrado. Agrupa las escrituras cuando sea posible. Relee la revisión tras cada cambio. Nunca interrumpas la secuencia de reserva, comprobación, envío y registro de resultado. El panel es opcional y no concede permisos.
+
+Con el protocolo 1.3 lee en cada turno autorizado las secciones de evaluaciones vinculadas y avances confirmados. Comprueba las vacantes afines antes de reservar. Mantén los análisis bajo consulta y el silencio si no hay vacantes postulables. Ofrece preparación solo tras un avance comprobado. Conserva permisos y alertas de seguridad.
 
 ### Si la persona pidió desarrollar el proyecto
 

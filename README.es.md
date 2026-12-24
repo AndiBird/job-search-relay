@@ -43,13 +43,15 @@ Son ejemplos ficticios del panel. Para una búsqueda real, pide hasta tres vacan
 **Prueba el panel** con [Node.js](https://nodejs.org/) 22 o posterior y Git. Estos comandos inician una simulación de 24 segundos con datos ficticios.
 
 ```sh
-git clone --branch v1.2.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.3.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
 ```
 
 Elige **English** o **Español** en la parte superior. El panel y la demo usan el primer idioma compatible del navegador. Si ninguno coincide, inician en inglés. El panel lee los cambios que tus agentes registran en una carpeta local independiente o un repositorio privado de GitHub. Puedes cerrarlo mientras trabajan. [Conecta tu registro](docs/panel.md) · [Cómo registran la actividad los agentes](docs/actividad.md).
+
+En **Análisis**, elige fechas y despliega cada fila para ver qué filtros descartaron más vacantes y qué competencias se repiten. En la demo, dos vacantes exigen Python tras la segunda evaluación. También puedes consultarlo en privado a cualquiera de tus agentes. Solo tras un avance confirmado te ofrecerán preparación con el CV exacto enviado.
 
 **Para probar los filtros en segundos**, guarda [Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html) y ábrelo en tu navegador. Sube el mínimo mensual de USD 2.000 a 2.600. Ahora hace falta verificar el salario de Lumen Sur. Pulsa **Empezar** para copiar un mensaje. Esta demo independiente usa solo datos ficticios y funciona sin conexión.
 
