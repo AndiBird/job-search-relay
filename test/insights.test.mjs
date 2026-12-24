@@ -4,7 +4,7 @@ import {mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
-import {progressFiles,validateAssessments,validateJournal} from '../src/journal.mjs';
+import {progressFiles,readJournal,validateAssessments,validateJournal} from '../src/journal.mjs';
 import {insights} from '../src/insights.mjs';
 import {evaluate} from '../src/core.mjs';
 import {project} from '../dashboard/model.mjs';
@@ -143,4 +143,35 @@ test('CLI reads the same period without exposing criteria or mutating files, a b
   assert.equal(invalid.vacancies.length,1);
   assert.equal(insights(invalid).unclassified.length,1);
   assert.equal(insights(invalid).radar.length,0);
+});
+
+test('read-only compatibility handles trailing slashes without editing, relaxing writes or accepting unsafe links',async()=>{
+  const row={...job,url:'https://jobs.example/listing/'};
+  const original={...header,items:[row]};
+  const docs={'vacancies/shift.json':original};
+  const read=()=>readJournal({files:new Set(Object.keys(docs)),readFile:async path=>docs[path]});
+  const journal=await read();
+  assert.equal(journal.vacancies[0].items[0].url,'https://jobs.example/listing');
+  assert.equal(row.url,'https://jobs.example/listing/');
+  assert.throws(()=>progressFiles({run,items:[row]}),/clean public URLs/);
+  for (const url of ['http://jobs.example/x/','https://jobs.example/x?token=bad/','https://jobs.example/x?utm_medium=test/']) {
+    row.url=url;
+    assert.equal((await read()).invalid,1);
+  }
+});
+
+test('reviewed historical labels reference existing reasons only and cannot manufacture near matches',()=>{
+  const item={id:job.id,filters:[{criterion:'skills',outcome:'excluded'}]};
+  const doc={...header,origin:'recorded_reason',items:[item]};
+  const state=fixture([job],[near]);
+  const validate=changes=>validateAssessments({...doc,...changes},state.journal.vacancies[0]);
+  state.journal.assessments=[validate({})];
+  const report=insights(project(state));
+  assert.equal(report.excluded[0].examples[0].proof,job.reason);
+  assert.equal(report.radar.length,0);
+  assert.equal(item.filters[0].proof,undefined);
+  assert.throws(()=>validate({items:[near]}));
+  assert.throws(()=>validate({items:[{...item,filters:[criterion('skills')]}]}));
+  assert.throws(()=>validate({items:[{...item,id:'unknown'}]}));
+  assert.throws(()=>validate({origin:'generated'}));
 });

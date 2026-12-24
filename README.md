@@ -42,7 +42,7 @@ These are fictional dashboard examples. For a real search, ask for up to three v
 **Try the dashboard** with [Node.js](https://nodejs.org/) 22 or later and Git. This starts a 24-second simulation with fictional data.
 
 ```sh
-git clone --branch v1.3.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.3.1 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open

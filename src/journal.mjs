@@ -13,8 +13,8 @@ export function text(s,n=300) {
 // A separate, optional file keeps the original strict v1.1 readers working.
 // Its IDs reference the immutable vacancy observations in the same run.
 export const skillKey=name=>name.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
-function assessment(row,job) {
-  only(row,['id','filters','near_match','aliases','additional_job_ids']);
+function assessment(row,job,historical) {
+  only(row,historical?['id','filters']:['id','filters','near_match','aliases','additional_job_ids']);
   ensure(job && ['skip','review'].includes(job.decision),'Missing skip or review');
   if(!job.url) keyOf(job);
   if(row.aliases!==undefined) ensure(Array.isArray(row.aliases) && row.aliases.length<=20 &&
@@ -30,10 +30,11 @@ function assessment(row,job) {
   const seen=new Set();
   let excluded=false;
   for(const filter of row.filters) {
-    only(filter,['criterion','outcome','proof']);
+    only(filter,historical?['criterion','outcome']:['criterion','outcome','proof']);
     const {criterion,outcome,proof}=filter;
     ensure(validID(criterion) && criterion.length<=60 && !seen.has(criterion) &&
-      ['excluded','unreported','pending'].includes(outcome) && text(proof),'Invalid filter evidence');
+      ['excluded','unreported','pending'].includes(outcome) &&
+      (historical?text(job.reason,500):text(proof)),'Invalid filter evidence');
     seen.add(criterion);
     if(outcome==='excluded')excluded=true;
   }
@@ -62,12 +63,13 @@ function assessment(row,job) {
 }
 export function validateAssessments(doc,vacancies) {
   header(doc);
-  only(doc,[...fields,'items']);
+  only(doc,[...fields,'items','origin']);
+  ensure(doc.origin===undefined || doc.origin==='recorded_reason','Invalid assessment origin');
   ensure(vacancies?.run_id===doc.run_id && vacancies.agent_id===doc.agent_id &&
     Array.isArray(doc.items),'Foreign assessment');
   const jobs=new Map(vacancies.items.map(j=>[j.id,j]));
   for(const row of doc.items) {
-    assessment(row,jobs.get(row?.id));
+    assessment(row,jobs.get(row?.id),doc.origin==='recorded_reason');
     jobs.delete(row.id);
   }
   return doc;
@@ -158,6 +160,7 @@ export function progressFiles({run, events=[], items=[], assessments=[]},previou
   }
   if(assessments.length) {
     const prior=previous.assessments;
+    ensure(!prior?.origin,'Historical annotations are read-only');
     if(prior)validateAssessments(prior,previous.vacancies);
     const doc={...header,items:[...(prior?.items??[]),...assessments]};
     const vacancies=files['vacancies/'+run.run_id+'.json']??previous.vacancies;
@@ -165,6 +168,16 @@ export function progressFiles({run, events=[], items=[], assessments=[]},previou
   }
   for(const doc of Object.values(files))ensure(Buffer.byteLength(JSON.stringify(doc,null,2))<256*1024,'Journal batch too large');
   return files;
+}
+
+// Older direct writers sometimes included a trailing slash on a listing path.
+// Accept only that variation in memory. Keep strict canonical URLs on writes.
+function readVacancies(doc) {
+  return {...doc,items:doc.items.map(job=>{
+    if(!job.url || !job.url.endsWith('/'))return job;
+    const url=cleanURL(job.url);
+    return url===job.url.replace(/\/+$/,'')?{...job,url}:job;
+  })};
 }
 
 // Isolate malformed optional files without losing the base vacancy history.
@@ -176,7 +189,8 @@ export async function readJournal(s,{decisionsOnly=false}={}) {
     const [,kind,id]=match;
     if(decisionsOnly && kind!=='vacancies')continue;
     try {
-      const doc=validateJournal(kind,await s.readFile(path));
+      const data=await s.readFile(path);
+      const doc=validateJournal(kind,kind==='vacancies'?readVacancies(data):data);
       ensure(doc.run_id===id,'Run identity');
       journal[kind].push(doc);
     } catch(e) {

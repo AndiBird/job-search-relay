@@ -29,10 +29,17 @@ export function openingKeys(jobs) {
 }
 
 export function observationsFor(journal) {
-  const extra=new Map((journal.assessments??[]).map(doc=>[doc.run_id,new Map(doc.items.map(row=>[row.id,row]))]));
-  return journal.vacancies.flatMap(doc=>doc.items.map(job=>({
-    ...job,...extra.get(doc.run_id)?.get(job.id),run:doc.run_id,agent_id:doc.agent_id
-  })));
+  const extra=new Map((journal.assessments??[]).map(doc=>[doc.run_id,doc]));
+  return journal.vacancies.flatMap(doc=>{
+    const linked=extra.get(doc.run_id);
+    const byId=new Map(linked?.items.map(row=>[row.id,row]));
+    return doc.items.map(job=>{
+      const row={...job,...byId.get(job.id),run:doc.run_id,agent_id:doc.agent_id};
+      if(linked?.origin==='recorded_reason' && row.filters)
+        row.filters=row.filters.map(f=>({...f,proof:job.reason}));
+      return row;
+    });
+  });
 }
 
 // An already documented mandatory gap cannot disappear by omitting it from a new packet.

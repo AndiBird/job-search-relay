@@ -43,7 +43,7 @@ Son ejemplos ficticios del panel. Para una búsqueda real, pide hasta tres vacan
 **Prueba el panel** con [Node.js](https://nodejs.org/) 22 o posterior y Git. Estos comandos inician una simulación de 24 segundos con datos ficticios.
 
 ```sh
-git clone --branch v1.3.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.3.1 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open

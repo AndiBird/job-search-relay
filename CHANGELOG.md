@@ -1,5 +1,10 @@
 # Changelog · Cambios por versión
 
+## 1.3.1 · 2026-12-24
+
+- Read older listing paths with trailing slashes in memory. Reviewed filter labels can reference an existing reason without altering the original record.
+- El lector admite rutas antiguas con barra final sin cambiar los archivos. Las etiquetas revisadas de filtros pueden referirse al motivo original sin duplicarlo ni reconstruir el historial.
+
 ## 1.3.0 · 2026-12-24
 
 - Find near matches, recurring mandatory skills and the most limiting filters in **Insights** or with a private agent query. Counts use distinct jobs and separate missing information from exclusions.

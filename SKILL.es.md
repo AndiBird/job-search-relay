@@ -4,7 +4,7 @@ description: Organize a private job search with an existing assistant. Use for f
 license: Job Search Relay 1.0. Personal noncommercial use with attribution. Commercial use requires a signed agreement and commission. See LICENSE.
 metadata:
   author: "Andrés Mauricio Pájaro Solano (@AndiBird)"
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Job Search Relay · Guía para el agente

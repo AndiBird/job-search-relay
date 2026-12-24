@@ -11,7 +11,7 @@ The optional dashboard runs on the computer where you open the browser. It uses 
 Run these commands in a local projects folder with Git and Node.js installed.
 
 ```sh
-git clone --branch v1.3.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.3.1 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open

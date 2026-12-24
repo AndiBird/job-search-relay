@@ -11,7 +11,7 @@ La demostración HTML sigue siendo independiente y funciona sin conexión. El pa
 En una terminal del equipo local, desde una carpeta de proyectos, ejecuta lo siguiente.
 
 ```sh
-git clone --branch v1.3.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.3.1 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
