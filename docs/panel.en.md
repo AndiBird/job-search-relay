@@ -1,4 +1,4 @@
-# Private dashboard · Job Search Relay 1.3
+# Private dashboard · Job Search Relay 1.4
 
 English · **[Leer en español](panel.md)**
 
@@ -11,7 +11,7 @@ The optional dashboard runs on the computer where you open the browser. It uses 
 Run these commands in a local projects folder with Git and Node.js installed.
 
 ```sh
-git clone --branch v1.3.1 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.4.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
@@ -20,6 +20,8 @@ npm run dashboard -- --demo --open
 The sample activity changes for 24 seconds. Stop the server with Ctrl+C. In the absence of repository settings or options, `npm run dashboard` also starts the demo and prints a link. The `--open` option tries to open your browser.
 
 **Language.** Both the dashboard and the offline page use your first supported browser language, with English as the fallback. Select **English** or **Español** in the header. The dashboard remembers the choice for that tab and session. Filters stay in place. Agent notes and private records keep their original wording. The offline page stores no preference. Pico uses a still image when your browser requests reduced motion.
+
+**Upgrading from 1.3.** Review the guides before adopting them in your ledger. Version 1.4 changes how a search starts in chat. Keep existing data, schedules and permissions. Updating grants no account access.
 
 **Upgrading from 1.1 or 1.2.** Try the demo in a new folder first. At a private revision with no critical operation in progress, merge the approved guides and version while retaining local instructions. The base format stays at 1.1. The optional `assessments/` folder can appear on first authorized write. Never initialize over, reclassify or rewrite records. Compare file IDs for criteria, coordination, schedules, résumé records, reconciliation, applications and journals before and after. Run `node relay.mjs check ../my-ledger` and verify counts and coverage with `node relay.mjs insights ../my-ledger` privately. Investigate branch changes if anything differs. To roll back retain assessments and all history, restore only previous instructions and version and reopen the previous code.
 

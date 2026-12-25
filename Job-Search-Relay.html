@@ -58,7 +58,7 @@ dialog{margin:auto;border:1px solid var(--line);width:min(92vw,540px);border-rad
 </div>
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="flex"><h2 id="dialog-title" data-t="title"></h2><button id="close">×</button></div>
 <p data-t="intro"></p>
-<label><span data-t="mode"></span><select id="mode"><option value="0" data-t="demo"></option><option value="1" data-t="find"></option><option value="2" data-t="draft"></option></select></label>
+<label><span data-t="mode"></span><select id="mode"><option value="research" data-t="find"></option><option value="demos" data-t="demo"></option><option value="prepare" data-t="draft"></option></select></label>
 <label><span data-t="prompt"></span><textarea id="prompt" readonly></textarea></label>
 <button class="action" id="copy" data-t="copy"></button><span id="copied" role="status"></span></dialog>
 <script type="module">
@@ -291,17 +291,17 @@ const words = {
   footer:['Uso personal gratuito · Cero envíos','Free for personal use · No applications sent'],
   shortlist:['Priorizar','Shortlist'], review:['Verificar','Check'], skip:['Descartar','Skip'], risk:['Riesgo','Risk'],
   hold:['No reenviar','Do not retry'], duplicate:['Duplicada','Duplicate'],
-  title:['Prueba con tu asistente','Try your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.es.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],
+  title:['Empieza con tu asistente','Start with your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.es.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],
   mode:['Objetivo inicial','First goal'], demo:['Probar seis avisos ficticios','Try six fictional listings'],
   find:['Encontrar oportunidades','Find opportunities'],draft:['Preparar mi candidatura','Prepare my application'],prompt:['Mensaje para tu agente','Message for your assistant'],
   copy:['Copiar mensaje','Copy message'],copied:['Mensaje copiado','Copied'],manual:['Texto seleccionado. Usa Copiar en tu dispositivo.','Text selected. Use Copy on your device.'],close:['Cerrar','Close'],
   board:['Otra bolsa','Other board'], unsaid:['Salario sin publicar','Pay not listed'],
   more:['Próximo paso','Next step'], month:['al mes','per month'],
   demos:['Haz la demostración con los seis avisos ficticios. Explica tus decisiones sin usar mis datos ni abrir portales.','Run the six fictional listings. Explain your decisions without using my data or visiting job sites.'],
-  research:['Quiero buscar empleo en privado. Pregúntame solo lo que falte para definir mi perfil y mis filtros. Antes de buscar, resume el alcance. Quiero hasta tres vacantes verificadas con fuente, pruebas de encaje y dudas.','Help me search privately. Ask only for missing constraints and summarize scope before starting. Return up to three verified openings with sources, evidence and gaps.'],
+  research:['Encuéntrame trabajo. Pregunta solo lo necesario y empieza a buscar de inmediato. Pídeme permiso una vez para iniciar sesión con mis cuentas existentes y consúltame antes de crear cada cuenta. Tráeme hasta tres vacantes verificadas.', "Find me a job. Ask only what's needed and start searching right away. Ask once for permission to sign in with my existing accounts and ask me before creating each account. Send me up to three verified openings."],
   prepare:['Ayúdame a comparar una oferta con mi CV en privado. Dime qué requisitos puedo demostrar y prepara los cambios para mi revisión. No inventes experiencia.','Compare an opening with my résumé privately. Show evidence and prepare edits for review. Never invent experience.'],
-  prefix:['Lee SKILL.es.md en el archivo adjunto o en','Read SKILL.md in the attachment or at'],
-  suffix:['No envíes candidaturas, no contactes a nadie ni publiques datos.','Do not submit, contact anyone or publish data.']
+  prefix:['Lee https://github.com/AndiBird/job-search-relay/blob/main/SKILL.es.md','Read https://github.com/AndiBird/job-search-relay/blob/main/SKILL.md'],
+  suffix:['No envíes candidaturas, no contactes a nadie ni publiques datos.','Do not submit applications, contact anyone or publish data.']
 };
 let lang = 0, opened = 0;
 const t = id => words[id][lang];
@@ -384,7 +384,7 @@ function render() {
   });
 }
 function promptText() {
-  el('prompt').value = [t('prefix'),'https://github.com/AndiBird/job-search-relay\n',t(['demos','research','prepare'][el('mode').value]),t('suffix')].join(' ');
+  el('prompt').value = [t('prefix'),t(el('mode').value),t('suffix')].join('\n');
   el('copied').textContent = '';
 }
 function language(n) {

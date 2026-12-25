@@ -2,11 +2,19 @@
 
 English · **[Leer en español](conversaciones.md)**
 
-Use the prompt that fits the current step. Keep the authorized scope in the private space you chose.
+You can start by sending the repository link alone. Use these prompts to be more specific.
+
+## Start with your existing accounts
+
+> Find jobs using what you already know about my background. For this search, you may sign in with my existing accounts on relevant job sites you choose. If I need a new account, tell me which jobs it unlocks, what data the site requires and who can see it. Wait for my approval for that site and keep searching elsewhere. Don't apply yet.
+
+## Try the demo
+
+> Explain the six fictional decisions in section 2 without using my data, visiting job sites or sending anything.
 
 ## Find the right job title
 
-> Based on my experience, suggest two job families and three titles employers use for each. Show which fact in my résumé supports each suggestion. Ask me which to prioritize before searching.
+> Based on my experience, identify two job families and three titles employers use for each. Search using those titles and show which fact in my résumé supports each suggestion.
 
 ## Find opportunities quickly
 

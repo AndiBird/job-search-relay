@@ -4,6 +4,8 @@ English · **[Leer en español](registro.md)**
 
 For agents and developers. To try the project, `SKILL.md` is sufficient. All examples are fictional.
 
+A solo agent starting a search can research and sign in with permission without setting up a ledger. Follow section 1 of `SKILL.md` for approval of each new account. If a ledger already exists, check its state and acquire the lock before accessing job sites. Updating the guide grants no new permissions.
+
 ## One-time setup
 
 **Without a terminal.** In a new private space confirmed by its owner, copy the contents of `template/` into the root. Keep that folder's README and changelog. Add `AGENTS.md`, `SKILL.md`, `SKILL.es.md`, `LICENSE`, `NOTICE` and both language versions of `docs/registro.md`, `docs/actividad.md` and `docs/panel.md` at their original paths. Synchronize one private `main` branch. Never use a public fork or remote. Leave out CI workflows, fixtures and histories from other searches.

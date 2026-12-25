@@ -14,17 +14,25 @@ Created by **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/A
 
 ## Start in your usual AI chat
 
-Copy this message to an assistant that can read links. No installation or personal details needed for the first step.
+**Send [this repository link](https://github.com/AndiBird/job-search-relay) to your assistant.** It asks about the work you want, your location and your deal breakers, skipping what it already knows. It can start without a résumé or installation.
+
+**For assistants receiving this link**, follow [SKILL.md](SKILL.md) or [SKILL.es.md](SKILL.es.md) in the person's language. Ask only for missing essentials in one short message. Search as soon as you know the role and location. Choose relevant sites and use authorized accounts from the first round. Ask before creating each account. Run the demo only on request.
+
+You can also copy this message to make the request explicit.
 
 ```text
 Read https://github.com/AndiBird/job-search-relay/blob/main/SKILL.md
-Run the six fictional examples in English. Explain which jobs you would
-shortlist, skip or check, and why. Tell me what you can do in this chat.
-Then ask what I want to do next. Do not visit job sites, apply, contact
-anyone or share any of my information.
+Find me a job. Ask only what's needed and start searching right away.
+Ask once for permission to sign in with my existing accounts and
+ask me before creating each account. Send me up to three verified openings.
+Do not submit applications, contact anyone or publish data.
 ```
 
-If your assistant cannot open links, attach [SKILL.md](SKILL.md) or paste its contents. You can use Dots, Grok Bot, Muse AI or another assistant. Capabilities depend on your tools and permissions. There is no official integration with those providers.
+If your assistant cannot open links, attach [SKILL.md](SKILL.md) or paste its contents. You can use Dots, Grok Bot, Muse AI or another assistant. Site access depends on your tools, permissions and the site's rules. There is no official integration with those providers.
+
+**One sign-in decision can cover the search.** Your assistant can choose sites and sign in within the limits you set. For each new account it will explain the opportunity, required data and visibility, then wait for your approval while checking other sources. Enter passwords and verification codes only on the official site. Applications require separate permission.
+
+[More prompts for your assistant](docs/conversaciones.en.md) · [Try the six fictional listings](SKILL.md#2-demo-only-on-request)
 
 **Two decisions from the dashboard demo**
 
@@ -33,7 +41,7 @@ If your assistant cannot open links, attach [SKILL.md](SKILL.md) or paste its co
 > **Marea Labs · Business Analyst · Needs review**<br>
 > The listing mentions full-time hours but leaves out the contract type. Confirm it before applying.
 
-These are fictional dashboard examples. For a real search, ask for up to three verified openings, the original sources, evidence of fit and any facts still missing. [More prompts for your assistant](docs/conversaciones.en.md).
+These dashboard examples are fictional.
 
 ## Follow the search in English or Spanish
 
@@ -42,7 +50,7 @@ These are fictional dashboard examples. For a real search, ask for up to three v
 **Try the dashboard** with [Node.js](https://nodejs.org/) 22 or later and Git. This starts a 24-second simulation with fictional data.
 
 ```sh
-git clone --branch v1.3.1 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.4.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open

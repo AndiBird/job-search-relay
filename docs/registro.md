@@ -4,6 +4,8 @@
 
 Este documento es para el agente o la persona que integra herramientas. Para probar el proyecto basta la guía `SKILL.es.md`. Todos los nombres de ejemplo son ficticios.
 
+Un agente que empieza en solitario puede buscar e iniciar sesión con permiso sin configurar un registro. Para cada cuenta nueva sigue la autorización de la sección 1 de `SKILL.es.md`. Si ya hay un registro, comprueba su estado y adquiere el bloqueo antes de acceder a los portales. La actualización de la guía no amplía los permisos.
+
 ## Preparar una sola vez
 
 **Sin terminal.** En un espacio privado nuevo y confirmado por su titular, copia el contenido de `template/` en la raíz. Conserva el README y el historial de esa carpeta. Añade desde el proyecto `AGENTS.md`, `SKILL.md`, `SKILL.es.md`, `docs/registro.md`, `docs/registro.en.md`, `docs/actividad.md`, `docs/actividad.en.md`, `docs/panel.md`, `docs/panel.en.md`, `LICENSE` y `NOTICE` en las mismas rutas. Sincroniza una única rama privada `main`. No hagas un fork público ni añadas un remoto público. No copies flujos de CI, datos de prueba ni historiales de otras búsquedas.

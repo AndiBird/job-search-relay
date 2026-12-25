@@ -1,5 +1,17 @@
 # Private changelog · Historial privado
 
+## 1.4.0 · 2026-12-25
+
+- Share the repository link to start a real job search. The assistant asks only for missing essentials and starts once it knows the role and location. The fictional demo is available on request.
+- One permission can cover sign-in with existing accounts on relevant job sites. The assistant asks before creating each account and keeps checking other sources while waiting.
+- The English and Spanish guides, project page and offline prompts follow the same flow. Review the guides before adopting them in an existing ledger. No data migration, new permissions, schedule changes or automatic applications.
+
+### Español
+
+- Comparte el enlace del repositorio para buscar trabajo. El agente pregunta solo lo que falta y empieza en cuanto conoce el cargo y la ubicación. La demo ficticia queda disponible a petición.
+- Una autorización puede cubrir el inicio de sesión con cuentas existentes en los portales pertinentes. El agente pide permiso antes de crear cada cuenta y sigue buscando en otras fuentes mientras espera.
+- Las guías, la portada y los mensajes de la demo sin conexión comparten el mismo flujo en inglés y español. Revisa las guías antes de adoptarlas en un registro existente. Se conservan datos, permisos y horarios. No se activan envíos automáticos.
+
 ## 1.3.1 · 2026-12-24
 
 - Read older listing paths with trailing slashes in memory. Reviewed filter labels can reference an existing reason without altering the original record.

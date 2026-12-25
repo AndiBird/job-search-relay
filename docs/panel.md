@@ -1,4 +1,4 @@
-# Panel privado · Job Search Relay 1.3
+# Panel privado · Job Search Relay 1.4
 
 **[Read in English](panel.en.md)** · Español
 
@@ -11,7 +11,7 @@ La demostración HTML sigue siendo independiente y funciona sin conexión. El pa
 En una terminal del equipo local, desde una carpeta de proyectos, ejecuta lo siguiente.
 
 ```sh
-git clone --branch v1.3.1 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.4.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
@@ -20,6 +20,8 @@ npm run dashboard -- --demo --open
 Verás cambios ficticios durante 24 segundos. Ciérralo con Ctrl+C. Sin opciones ni variables de repositorio, `npm run dashboard` también abre el modo de datos ficticios e imprime el enlace. Con `--open` intenta abrir el navegador automáticamente.
 
 **Idioma.** El panel y la demo usan el primer idioma compatible del navegador. Si ninguno coincide, inician en inglés. Elige **English** o **Español** en el encabezado. El panel conserva la elección en la sesión de esa pestaña y mantiene los filtros al cambiar de idioma. Las notas de los agentes y los registros privados conservan su texto original. La demo HTML no guarda preferencias. Pico se muestra sin animación si tu dispositivo solicita reducir el movimiento.
+
+**Actualizar desde 1.3.** Revisa las guías antes de incorporarlas a tu registro. La versión 1.4 cambia cómo empieza una búsqueda en el chat. Conserva los datos, horarios y permisos. La actualización no concede acceso a cuentas.
 
 **Actualizar desde 1.1 o 1.2.** Prueba primero la demo en una carpeta nueva. En una revisión privada sin operación crítica en curso, conserva las instrucciones propias e incorpora las guías aprobadas y su versión. La base sigue en 1.1. La carpeta opcional `assessments/` se crea en la primera escritura autorizada. No inicialices, reclasifiques ni reescribas registros. Compara antes y después los identificadores de archivo de criterios, coordinación, horarios, CV, conciliación, postulaciones y bitácoras. Ejecuta `node relay.mjs check ../mi-registro` y comprueba los recuentos y lecturas con `node relay.mjs insights ../mi-registro` en privado. Ante diferencias, revisa los cambios de rama. Para volver atrás conserva las evaluaciones y todo el historial, restaura solo las instrucciones y versión anteriores y abre el código previo.
 

@@ -47,6 +47,25 @@ test('demo has no hidden network calls or stale generated code', async () => {
   assert.equal(result('demo').length,6);
 });
 
+test('both guides model a short first chat and distinct approval for a new account', async () => {
+  const {version} = JSON.parse(await file('package.json'));
+  for (const [path,signIn,signup] of [
+    ['SKILL.md',/sign in/i,/before creating each account/i],
+    ['SKILL.es.md',/iniciar sesión/i,/antes de crear cada cuenta/i]
+  ]) {
+    const guide = await file(path);
+    assert.ok(guide.includes(`version: "${version}"`),path);
+    const start = guide.split('## 1. ')[1].split('## 2. ')[0];
+    const [first, registration] = start.match(/^> .+/gm);
+    assert.ok(first.split(/\s+/).length <= 60,path);
+    assert.ok(first.split('?').length-1 <= 3,path);
+    assert.match(first,signIn);
+    assert.match(first,signup);
+    assert.match(registration,/https:\/\/[a-z]+\.example\)/);
+    assert.match(registration,/\?$/);
+  }
+});
+
 // Minimal DOM fixture for offline interaction tests. Visual layout requires a separate browser check.
 test('all slider combinations, languages, details, prompts and clipboard fallback', async () => {
   const html = await file('Job-Search-Relay.html');
@@ -73,7 +92,10 @@ test('all slider combinations, languages, details, prompts and clipboard fallbac
       labels.push(n);
     }
   }
-  get('mode').value='0';
+  const modes = Array.from(html.matchAll(/<option value="([^"]+)"/g), match=>match[1]);
+  const [defaultMode] = modes;
+  assert.equal(defaultMode,'research');
+  get('mode').value=defaultMode;
   get('floor').value='2000';
   get('guard').checked=true;
   const doc = {createElement:()=>new Tag(),getElementById:get,documentElement:{},querySelectorAll:()=>labels};
@@ -81,6 +103,7 @@ test('all slider combinations, languages, details, prompts and clipboard fallbac
   runInNewContext(script,{document:doc,structuredClone,TextEncoder,URL,navigator:{}},{timeout:2000});
   assert.equal(get('headline').textContent,'One priority.');
   for(const lang of ['es','en']) {
+    get('mode').value=defaultMode;
     get(lang).onclick();
     assert(labels.every(n=>n.textContent));
     for(const guard of [true,false]) for(const unknown of [true,false]) for(let floor=1500;floor<=3500;floor+=100) {
@@ -101,11 +124,20 @@ test('all slider combinations, languages, details, prompts and clipboard fallbac
     assert.equal(get('more4').hidden,false);
     get('start').onclick();
     assert(get('dialog').open);
-    for (const v of ['0','1','2']) {
+    const readme = await file(lang==='es'?'README.es.md':'README.md');
+    const firstPrompt = readme.match(/```text\n([^]*?)\n```/)[1];
+    const compact = s => s.trim().replace(/\s+/g,' ');
+    assert.equal(compact(get('prompt').value),compact(firstPrompt));
+    assert.match(firstPrompt,lang==='es'?/iniciar sesión/i:/sign in/i);
+    assert.match(firstPrompt,lang==='es'?/antes de crear cada cuenta/i:/before creating each account/i);
+    for (const v of modes) {
       get('mode').value=v;
       get('mode').onchange();
       const p = get('prompt').value;
       assert(p.includes(lang==='es'?'SKILL.es.md':'SKILL.md') && !p.includes('Perú') && !p.includes('undefined'));
+      assert.match(p,lang==='es'?/No envíes candidaturas/i:/Do not submit/i);
+      if (v==='demos') assert.match(p,lang==='es'?/sin usar mis datos ni abrir portales/i:/without using my data or visiting job sites/i);
+      if (v!=='research') assert.doesNotMatch(p,/iniciar sesión|sign in/i);
     }
     await get('copy').onclick();
     assert(get('prompt').selected);

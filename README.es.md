@@ -14,18 +14,25 @@ Creado por **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/A
 
 ## Empieza en el chat que ya usas
 
-Copia este mensaje y envíaselo a un asistente que pueda leer enlaces. Para esta primera prueba no necesitas instalar nada ni compartir datos personales.
+**Pásale [el enlace del repositorio](https://github.com/AndiBird/job-search-relay) a tu asistente.** Te preguntará qué trabajo buscas, desde dónde puedes trabajar y qué condiciones son imprescindibles. Omitirá lo que ya sepa. Puedes empezar sin CV ni instalaciones.
+
+**Si eres el agente que recibió este enlace**, sigue [SKILL.es.md](SKILL.es.md) o [SKILL.md](SKILL.md) en el idioma de la persona. Pregunta solo lo imprescindible en un mensaje breve. Busca en cuanto conozcas el cargo y la ubicación. Elige los portales y usa las cuentas autorizadas desde la primera ronda. Pide permiso antes de crear cada cuenta. Haz la demo solo si te la piden.
+
+También puedes enviar este mensaje para pedirlo de forma explícita.
 
 ```text
 Lee https://github.com/AndiBird/job-search-relay/blob/main/SKILL.es.md
-Haz la demostración de los seis avisos ficticios en español. Explica
-cuáles priorizarías, descartarías o verificarías y por qué. Dime qué
-puedes hacer en este chat y pregúntame cómo quiero continuar.
-No abras portales, no me postules, no contactes a nadie ni compartas
-mi información.
+Encuéntrame trabajo. Pregunta solo lo necesario y empieza a buscar de inmediato.
+Pídeme permiso una vez para iniciar sesión con mis cuentas existentes y
+consúltame antes de crear cada cuenta. Tráeme hasta tres vacantes verificadas.
+No envíes candidaturas, no contactes a nadie ni publiques datos.
 ```
 
-Si tu agente no abre enlaces, adjunta [SKILL.es.md](SKILL.es.md) o pega su contenido. Puedes usar Dots, Grok Bot, Muse AI u otro asistente. Las capacidades dependen de tus herramientas y permisos. El proyecto no tiene integración oficial con esos proveedores.
+Si tu agente no abre enlaces, adjunta [SKILL.es.md](SKILL.es.md) o pega su contenido. Puedes usar Dots, Grok Bot, Muse AI u otro asistente. El acceso depende de tus herramientas, permisos y las reglas del portal. El proyecto no tiene integración oficial con esos proveedores.
+
+**Una autorización para iniciar sesión puede cubrir toda la búsqueda.** El agente puede elegir portales y entrar con tus cuentas dentro de los límites que fijes. Para cada cuenta nueva te explicará la oportunidad, los datos requeridos y la visibilidad. Mientras espera tu aprobación seguirá buscando en otras fuentes. Introduce contraseñas y códigos de verificación solo en el sitio oficial. Postularte requiere permiso aparte.
+
+[Más mensajes para tu asistente](docs/conversaciones.md) · [Prueba los seis avisos ficticios](SKILL.es.md#2-demostración-solo-a-petición)
 
 **Dos decisiones que verás en la demo del panel**
 
@@ -34,7 +41,7 @@ Si tu agente no abre enlaces, adjunta [SKILL.es.md](SKILL.es.md) o pega su conte
 > **Marea Labs · Analista de negocio · Por revisar**<br>
 > El anuncio indica jornada completa, pero falta confirmar el tipo de contrato antes de postularte.
 
-Son ejemplos ficticios del panel. Para una búsqueda real, pide hasta tres vacantes verificadas, sus fuentes originales, qué requisitos cumples y qué falta confirmar. [Más mensajes para tu asistente](docs/conversaciones.md).
+Son ejemplos ficticios del panel.
 
 ## Sigue tu búsqueda en español o inglés
 
@@ -43,7 +50,7 @@ Son ejemplos ficticios del panel. Para una búsqueda real, pide hasta tres vacan
 **Prueba el panel** con [Node.js](https://nodejs.org/) 22 o posterior y Git. Estos comandos inician una simulación de 24 segundos con datos ficticios.
 
 ```sh
-git clone --branch v1.3.1 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.4.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open

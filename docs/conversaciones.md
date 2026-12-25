@@ -2,11 +2,19 @@
 
 **[Read in English](conversaciones.en.md)** · Español
 
-Usa solo el que corresponda al momento de tu búsqueda. El agente debe recordar el alcance autorizado en el espacio privado que hayas elegido.
+Puedes empezar con solo enviar el enlace del repositorio. Estos mensajes sirven para precisar lo que quieres.
+
+## Para empezar con tus cuentas
+
+> Busca trabajo con lo que ya sabes de mi perfil. Para esta búsqueda te autorizo a iniciar sesión con mis cuentas existentes en los portales de empleo que elijas. Si hace falta crear una cuenta, dime qué vacantes podré ver, qué datos pide y quién los verá. Espera mi autorización para ese portal y sigue buscando en los demás. No me postules todavía.
+
+## Para probar la demo
+
+> Explícame las seis decisiones ficticias de la sección 2 sin usar mis datos, abrir portales ni enviar nada.
 
 ## Si todavía no sabes cómo se llama el cargo
 
-> A partir de mi experiencia, propón dos familias de cargos y tres títulos que usen los empleadores para cada una. Muéstrame el hecho del CV que sustenta cada opción. Pregúntame cuál priorizar antes de buscar.
+> A partir de mi experiencia, identifica dos familias de cargos y tres títulos que usen los empleadores para cada una. Busca con esos títulos y muéstrame qué hecho del CV respalda cada opción.
 
 ## Si tienes poco tiempo
 
