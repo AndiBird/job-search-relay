@@ -8,15 +8,15 @@
 
 Descubre qué encontró cada agente, por qué descartó una oferta y cómo va cada postulación. Todo en un panel privado que funciona en tu equipo.
 
-**[Prueba el panel privado](docs/panel.md)** · [Descarga la demo sin conexión](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html) · [Cuéntame cómo te fue](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml)
+**[Empieza en el chat, sin instalar nada](#1-empieza-en-el-chat-sin-instalar-nada)** · [Mira la demo](#2-mira-la-demo) · [Panel local opcional](#3-panel-local-opcional) · [Cuéntame cómo te fue](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml)
 
 Creado por **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Uso personal gratuito con atribución. Tu sueldo es tuyo.
 
-## Empieza en el chat que ya usas
+## Empieza aquí
+
+### 1. Empieza en el chat, sin instalar nada
 
 **Pásale [el enlace del repositorio](https://github.com/AndiBird/job-search-relay) a tu asistente.** Te preguntará qué trabajo buscas, desde dónde puedes trabajar y qué condiciones son imprescindibles. Omitirá lo que ya sepa. Puedes empezar sin CV ni instalaciones.
-
-**Si eres el agente que recibió este enlace**, sigue [SKILL.es.md](SKILL.es.md) o [SKILL.md](SKILL.md) en el idioma de la persona. Pregunta solo lo imprescindible en un mensaje breve. Busca en cuanto conozcas el cargo y la ubicación. Elige los portales y usa las cuentas autorizadas desde la primera ronda. Pide permiso antes de crear cada cuenta. Haz la demo solo si te la piden.
 
 También puedes enviar este mensaje para pedirlo de forma explícita.
 
@@ -28,7 +28,7 @@ consúltame antes de crear cada cuenta. Tráeme hasta tres vacantes verificadas.
 No envíes candidaturas, no contactes a nadie ni publiques datos.
 ```
 
-Si tu agente no abre enlaces, adjunta [SKILL.es.md](SKILL.es.md) o pega su contenido. Puedes usar Dots, Grok Bot, Muse AI u otro asistente. El acceso depende de tus herramientas, permisos y las reglas del portal. El proyecto no tiene integración oficial con esos proveedores.
+Tu asistente te preguntará qué trabajo buscas y desde dónde puedes trabajar, y te traerá hasta tres vacantes verificadas. Si no puede abrir enlaces, adjunta [SKILL.es.md](SKILL.es.md) o pega su contenido. Puedes usar Dots, Grok Bot, Muse AI u otro asistente. El acceso depende de tus herramientas, permisos y las reglas del portal. El proyecto no tiene integración oficial con esos proveedores.
 
 **Una autorización para iniciar sesión puede cubrir toda la búsqueda.** El agente puede elegir portales y entrar con tus cuentas dentro de los límites que fijes. Para cada cuenta nueva te explicará la oportunidad, los datos requeridos y la visibilidad. Mientras espera tu aprobación seguirá buscando en otras fuentes. Introduce contraseñas y códigos de verificación solo en el sitio oficial. Postularte requiere permiso aparte.
 
@@ -42,6 +42,18 @@ Si tu agente no abre enlaces, adjunta [SKILL.es.md](SKILL.es.md) o pega su conte
 > El anuncio indica jornada completa, pero falta confirmar el tipo de contrato antes de postularte.
 
 Son ejemplos ficticios del panel.
+
+### 2. Mira la demo
+
+Abre la [demo interactiva](https://andibird.github.io/job-search-relay/). Funciona en el navegador y usa solo datos ficticios. Sube el mínimo mensual de USD 2.000 a USD 2.600. Ahora hace falta verificar el salario de Lumen Sur. Pulsa **Empezar** para copiar un mensaje para tu asistente.
+
+Para usar la demo sin conexión, [descarga Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html) y abre el archivo guardado desde tu carpeta de descargas, por ejemplo con doble clic. Si el navegador muestra el código de la página en vez de la demo, guarda el archivo y abre esa copia guardada. El archivo sin conexión funciona sin red.
+
+### 3. Panel local opcional
+
+El panel es opcional. Tu asistente te lo ofrece después de los primeros resultados si resulta útil. Muestra qué encontró cada agente, por qué descartó una vacante y cómo va cada postulación. Necesita [Node.js](https://nodejs.org/) 22 o posterior y Git.
+
+Para que tu asistente lo prepare, dile: «Quiero el panel privado». La [guía del panel](docs/panel.md) explica qué vas a ver y cómo conectar tu registro.
 
 ## Sigue tu búsqueda en español o inglés
 
@@ -59,8 +71,6 @@ npm run dashboard -- --demo --open
 Elige **English** o **Español** en la parte superior. El panel y la demo usan el primer idioma compatible del navegador. Si ninguno coincide, inician en inglés. El panel lee los cambios que tus agentes registran en una carpeta local independiente o un repositorio privado de GitHub. Puedes cerrarlo mientras trabajan. [Conecta tu registro](docs/panel.md) · [Cómo registran la actividad los agentes](docs/actividad.md).
 
 En **Análisis**, elige fechas y despliega cada fila para ver qué filtros descartaron más vacantes y qué competencias se repiten. En la demo, dos vacantes exigen Python tras la segunda evaluación. También puedes consultarlo en privado a cualquiera de tus agentes. Solo tras un avance confirmado te ofrecerán preparación con el CV exacto enviado.
-
-**Para probar los filtros en segundos**, guarda [Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html) y ábrelo en tu navegador. Sube el mínimo mensual de USD 2.000 a 2.600. Ahora hace falta verificar el salario de Lumen Sur. Pulsa **Empezar** para copiar un mensaje. Esta demo independiente usa solo datos ficticios y funciona sin conexión.
 
 ## Elige cuánto delegar
 
@@ -81,9 +91,31 @@ Prueba una tarea y [cuéntame en qué paso te atascaste](https://github.com/Andi
 
 ## Para agentes y desarrolladores
 
+**Si eres el agente que recibió este enlace**, sigue [SKILL.es.md](SKILL.es.md) o [SKILL.md](SKILL.md) en el idioma de la persona, y [AGENTS.md](AGENTS.md). Pregunta solo lo imprescindible en un mensaje breve. Busca en cuanto conozcas el cargo y la ubicación. Elige los portales y usa las cuentas autorizadas desde la primera ronda. Pide permiso antes de crear cada cuenta. Haz la demo solo si te la piden.
+
 - Consulta la [guía para agentes](SKILL.es.md), el [contrato del registro](docs/registro.md) y las [herramientas de desarrollo](docs/desarrollo.md).
 - Ejecuta `node relay.mjs demo` sin instalar paquetes. `node relay.mjs init ../mi-registro` crea una plantilla inactiva fuera del proyecto. Comprueba el acceso antes de añadir datos.
 - Revisa [cómo contribuir](CONTRIBUTING.md) y los [cambios por versión](CHANGELOG.md).
+
+### Instalación en un agente compatible
+
+Pegar el enlace del repositorio en el chat no instala nada. Estos comandos son solo para quien quiera instalar la guía en un agente compatible. Job Search Relay es gratis para uso personal y source-available, con [licencia no comercial propia](LICENSE). Conserva [LICENSE](LICENSE) y [NOTICE](NOTICE) en cualquier copia instalada.
+
+**CLI de skills.**
+
+```sh
+npx skills add AndiBird/job-search-relay
+```
+
+**OpenClaw, desde Git.** Las instalaciones desde Git esperan `SKILL.md` en la raíz del origen, que es donde está en este repositorio.
+
+```sh
+openclaw skills install git:AndiBird/job-search-relay@main
+```
+
+**Hermes Agent.** Pásale la URL de `SKILL.md` a Hermes: [https://github.com/AndiBird/job-search-relay/blob/main/SKILL.es.md](https://github.com/AndiBird/job-search-relay/blob/main/SKILL.es.md).
+
+Después de instalar, comprueba que la copia siga incluyendo [LICENSE](LICENSE) y [NOTICE](NOTICE). Si no los incluye, conserva ambos archivos de este repositorio junto a la guía instalada.
 
 ## Autoría y uso comercial
 

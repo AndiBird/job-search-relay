@@ -8,15 +8,15 @@
 
 See what each agent found, why it skipped a job and where every application stands. One private dashboard runs on your computer.
 
-**[Try the private dashboard](docs/panel.en.md)** · [Download the offline demo](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html) · [Give beta feedback](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml)
+**[Start in chat, nothing to install](#1-start-in-chat-nothing-to-install)** · [See the demo](#2-see-the-demo) · [Optional local dashboard](#3-optional-local-dashboard) · [Give beta feedback](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml)
 
 Created by **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Free for personal use with attribution. You keep your entire salary.
 
-## Start in your usual AI chat
+## Start here
+
+### 1. Start in chat, nothing to install
 
 **Send [this repository link](https://github.com/AndiBird/job-search-relay) to your assistant.** It asks about the work you want, your location and your deal breakers, skipping what it already knows. It can start without a résumé or installation.
-
-**For assistants receiving this link**, follow [SKILL.md](SKILL.md) or [SKILL.es.md](SKILL.es.md) in the person's language. Ask only for missing essentials in one short message. Search as soon as you know the role and location. Choose relevant sites and use authorized accounts from the first round. Ask before creating each account. Run the demo only on request.
 
 You can also copy this message to make the request explicit.
 
@@ -28,7 +28,7 @@ ask me before creating each account. Send me up to three verified openings.
 Do not submit applications, contact anyone or publish data.
 ```
 
-If your assistant cannot open links, attach [SKILL.md](SKILL.md) or paste its contents. You can use Dots, Grok Bot, Muse AI or another assistant. Site access depends on your tools, permissions and the site's rules. There is no official integration with those providers.
+Your assistant will ask what work you are looking for and where you can work, then send you up to three verified openings. If it cannot open links, attach [SKILL.md](SKILL.md) or paste its contents. You can use Dots, Grok Bot, Muse AI or another assistant. Site access depends on your tools, permissions and the site's rules. There is no official integration with those providers.
 
 **One sign-in decision can cover the search.** Your assistant can choose sites and sign in within the limits you set. For each new account it will explain the opportunity, required data and visibility, then wait for your approval while checking other sources. Enter passwords and verification codes only on the official site. Applications require separate permission.
 
@@ -37,11 +37,23 @@ If your assistant cannot open links, attach [SKILL.md](SKILL.md) or paste its co
 **Two decisions from the dashboard demo**
 
 > **Nube Norte · Product Analyst · Skipped**<br>
-> The job pays up to $1,800 a month. Your minimum is $2,400.<br>
+> The job pays up to USD 1,800 a month. Your minimum is USD 2,400.<br>
 > **Marea Labs · Business Analyst · Needs review**<br>
 > The listing mentions full-time hours but leaves out the contract type. Confirm it before applying.
 
 These dashboard examples are fictional.
+
+### 2. See the demo
+
+Open the [interactive demo](https://andibird.github.io/job-search-relay/). It runs in the browser and uses only sample data. Raise the monthly minimum from USD 2,000 to USD 2,600. Lumen Sur now needs a salary check. Select **Start** to copy a prompt for your assistant.
+
+To use the demo offline, [download Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html), then open the saved file from your downloads folder, for example with a double click. If the browser shows the page source instead of the demo, save the file and open that saved copy. The offline file works without a network connection.
+
+### 3. Optional local dashboard
+
+The dashboard is optional. Your assistant offers it after the first results if it is useful. It shows what each agent found, why it skipped a job and where every application stands. It needs [Node.js](https://nodejs.org/) 22 or later and Git.
+
+To have your assistant prepare it, ask: “I want the private dashboard.” The [dashboard guide](docs/panel.en.md) explains what you will see and how to connect your ledger.
 
 ## Follow the search in English or Spanish
 
@@ -59,8 +71,6 @@ npm run dashboard -- --demo --open
 Choose **English** or **Español** in the header. The dashboard and offline demo start in the first supported browser language and fall back to English. The dashboard reads updates agents save to a separate local folder or private GitHub repository. You can close it while agents work. [Connect a private ledger](docs/panel.en.md) · [How agents report activity](docs/actividad.en.md).
 
 Open **Insights** to see which filters ruled out the most jobs and which mandatory skills came up repeatedly. Select a date range and expand any row for evidence. In the demo, two jobs require Python after the second assessment. You can also ask any participating agent privately. Agents offer interview preparation only after verified progress, using the exact résumé sent.
-
-**Prefer a quick experiment?** Save [Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html) and open it in a browser. Raise the monthly minimum from USD 2,000 to 2,600. Lumen Sur now needs a salary check. Select **Start** to copy a prompt. This standalone page works offline and uses only sample data.
 
 ## Decide what to delegate
 
@@ -81,9 +91,31 @@ Try one task and [tell Andrés where you got stuck](https://github.com/AndiBird/
 
 ## For agents and developers
 
+**For assistants receiving this link**, follow [SKILL.md](SKILL.md) or [SKILL.es.md](SKILL.es.md) in the person's language, and [AGENTS.md](AGENTS.md). Ask only for missing essentials in one short message. Search as soon as you know the role and location. Choose relevant sites and use authorized accounts from the first round. Ask before creating each account. Run the demo only on request.
+
 - Read the [agent guide](SKILL.md), [ledger contract](docs/registro.en.md) and [developer guide](docs/desarrollo.en.md).
 - Run `node relay.mjs demo` without installing packages. `node relay.mjs init ../my-ledger` creates an inactive private starter outside the project. Check access before adding data.
 - See [contributing](CONTRIBUTING.en.md) and the [changelog](CHANGELOG.md).
+
+### Install in a compatible agent
+
+Pasting the repository link in chat does not install anything. These commands are only for people who want the guide installed in a compatible agent. Job Search Relay is free for personal use and source-available under a [custom noncommercial license](LICENSE). Keep [LICENSE](LICENSE) and [NOTICE](NOTICE) with any installed copy.
+
+**skills CLI.**
+
+```sh
+npx skills add AndiBird/job-search-relay
+```
+
+**OpenClaw, from Git.** Installations from Git expect `SKILL.md` at the root of the source, which is where this repository keeps it.
+
+```sh
+openclaw skills install git:AndiBird/job-search-relay@main
+```
+
+**Hermes Agent.** Pass the `SKILL.md` URL to Hermes: [https://github.com/AndiBird/job-search-relay/blob/main/SKILL.md](https://github.com/AndiBird/job-search-relay/blob/main/SKILL.md).
+
+After installing, check that the copy still includes [LICENSE](LICENSE) and [NOTICE](NOTICE). If it does not, keep both files from this repository next to the installed guide.
 
 ## License
 
