@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile, readdir } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile, readdir, lstat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +49,31 @@ test('demo has no hidden network calls or stale generated code', async () => {
   assert.equal(subtitle[1],'Prueba los filtros con datos ficticios. Cuando quieras buscar de verdad, pulsa Empezar y copia el mensaje en tu asistente.');
   assert.equal(subtitle[2],'Try the filters with fictional data. When you want a real search, select Start and copy the message into your assistant.');
   assert.doesNotMatch(subtitle[1]+subtitle[2],/\bnpm\b|docs\/panel|npm run dashboard/);
+});
+
+test('Claude Code plugin manifest matches package and skill versions', async () => {
+  const raw = await file('.claude-plugin/plugin.json');
+  const plugin = JSON.parse(raw);
+  const pkg = JSON.parse(await file('package.json'));
+  assert.equal(plugin.name, 'job-search-relay');
+  assert.equal(plugin.version, pkg.version);
+  assert.equal(typeof plugin.description, 'string');
+  assert.ok(plugin.description);
+  assert.equal(plugin.author.name, pkg.author);
+  assert.equal(plugin.homepage, 'https://andibird.github.io/job-search-relay/');
+  assert.equal(plugin.repository, 'https://github.com/AndiBird/job-search-relay');
+  assert.equal('skills' in plugin, false);
+  assert.equal('license' in plugin, false);
+  assert.doesNotMatch(raw, /open[ -]source/i);
+  for (const path of ['SKILL.md','SKILL.es.md']) {
+    const version = (await file(path)).match(/^  version: "([^"]+)"/m)?.[1];
+    assert.equal(plugin.version, version, path);
+  }
+  for (const name of ['SKILL.md','SKILL.es.md','LICENSE','NOTICE']) {
+    const info = await lstat(join(base,name));
+    assert.equal(info.isSymbolicLink(), false, name);
+    assert.equal(info.isFile(), true, name);
+  }
 });
 
 test('both guides model a short first chat and distinct approval for a new account', async () => {
