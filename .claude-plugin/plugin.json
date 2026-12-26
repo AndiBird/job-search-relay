@@ -1,0 +1,17 @@
+{
+  "name": "job-search-relay",
+  "version": "1.4.0",
+  "description": "A private, evidence-led job search workflow for AI assistants.",
+  "author": {
+    "name": "Andrés Mauricio Pájaro Solano (AndiBird)"
+  },
+  "homepage": "https://andibird.github.io/job-search-relay/",
+  "repository": "https://github.com/AndiBird/job-search-relay",
+  "keywords": [
+    "job-search",
+    "agent-skills",
+    "privacy",
+    "resume",
+    "source-available"
+  ]
+}
