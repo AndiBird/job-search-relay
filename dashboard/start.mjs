@@ -27,8 +27,8 @@ async function main(){
   const demo=o.demo||(!o.dir && !repo && !repoId);
   const source=demo?demoSource():o.dir?await localSource(o.dir):remoteSource({repo,repoId,token:await githubToken()});
   const app=await serve(source);
-  const example=spanish?'DEMO · Solo datos ficticios. Para conectar un registro, ejecuta npm run dashboard -- --help.':
-    'DEMO · Sample data only. To connect a ledger, run npm run dashboard -- --help.';
+  const example=spanish?'DEMO · Solo datos ficticios. Para ver tu búsqueda, consulta “Conectar tu registro” en docs/panel.md.':
+    'DEMO · Sample data only. To see your own search, see “Connect your ledger” in docs/panel.en.md.';
   console.log(demo?example:spanish?'Panel privado · Solo lectura':'Private dashboard · Read only');
   console.log(spanish?'Abre este enlace en este equipo. Mantenlo privado y pulsa Ctrl+C para cerrar el panel.':
     'Open this link on this computer. Keep it private. Press Ctrl+C to close the dashboard.');

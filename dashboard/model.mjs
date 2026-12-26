@@ -160,6 +160,6 @@ export function project(s,now=Date.now()) {
       next:a.status==='active'?nextRoutine(s.schedules[a.id],now):null,
       metrics:metrics(vacancies.filter(x=>x.agent===a.owner_agent),applications.filter(x=>x.agent===a.owner_agent),day,today)};
   });
-  return {timezone:tz,today,paused:s.criteria.status!=='active',agents,runs,applications,vacancies,stream,invalid,
+  return {timezone:tz,today,criteriaStatus:s.criteria.status,paused:s.criteria.status==='paused',agents,runs,applications,vacancies,stream,invalid,
     totals:metrics(vacancies,applications,day,today),busy:s.lock.status==='active'||agents.some(a=>a.task||a.state==='following')};
 }

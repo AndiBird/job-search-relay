@@ -76,6 +76,7 @@ td:last-child{color:var(--accent);font-weight:700}
 thead th{color:var(--muted);font-size:13px}
 .box>p{padding:10px 0;font-size:14px}
 .warning{display:block;color:#81540b;background:#fff1d7;border-radius:10px;padding:16px;margin:18px 0}
+.notice{display:block;color:#1d4b3e;background:#e8f0e9;border-radius:10px;padding:16px;margin:18px 0}
 dialog{color:var(--ink);width:min(510px,94%);max-height:90dvh;padding:30px;border:0;border-radius:22px;overflow-wrap:anywhere}
 dialog::backdrop{background:#052c27a6;backdrop-filter:blur(3px)}
 dialog h2{font-size:26px;margin:19px 0 6px}

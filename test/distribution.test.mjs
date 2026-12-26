@@ -45,6 +45,10 @@ test('demo has no hidden network calls or stale generated code', async () => {
   assert(!/\b(fetch|XMLHttpRequest|WebSocket|localStorage|sendBeacon)\b/.test(code));
   assert(html.includes("connect-src 'none'"));
   assert.equal(result('demo').length,6);
+  const subtitle=html.match(/sub:\['([^']+)','([^']+)'\]/);
+  assert.equal(subtitle[1],'Prueba los filtros con datos ficticios. Cuando quieras buscar de verdad, pulsa Empezar y copia el mensaje en tu asistente.');
+  assert.equal(subtitle[2],'Try the filters with fictional data. When you want a real search, select Start and copy the message into your assistant.');
+  assert.doesNotMatch(subtitle[1]+subtitle[2],/\bnpm\b|docs\/panel|npm run dashboard/);
 });
 
 test('both guides model a short first chat and distinct approval for a new account', async () => {
