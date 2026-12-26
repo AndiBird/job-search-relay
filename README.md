@@ -101,19 +101,19 @@ Try one task and [tell Andrés where you got stuck](https://github.com/AndiBird/
 
 Pasting the repository link in chat does not install anything. These commands are only for people who want the guide installed in a compatible agent. Job Search Relay is free for personal use and source-available under a [custom noncommercial license](LICENSE). Keep [LICENSE](LICENSE) and [NOTICE](NOTICE) with any installed copy.
 
-**skills CLI.**
+**skills CLI.** This copies the repository, including `SKILL.md`, `SKILL.es.md`, `LICENSE`, and `NOTICE`.
 
 ```sh
 npx skills add AndiBird/job-search-relay
 ```
 
-**OpenClaw, from Git.** Installations from Git expect `SKILL.md` at the root of the source, which is where this repository keeps it.
+**OpenClaw, from Git.** Installations from Git expect `SKILL.md` at the root of the source, which is where this repository keeps it. This copies the repository, including `SKILL.md`, `SKILL.es.md`, `LICENSE`, and `NOTICE`.
 
 ```sh
 openclaw skills install git:AndiBird/job-search-relay@main
 ```
 
-**Hermes Agent.** Pass the `SKILL.md` URL to Hermes: [https://github.com/AndiBird/job-search-relay/blob/main/SKILL.md](https://github.com/AndiBird/job-search-relay/blob/main/SKILL.md).
+**Hermes Agent.** Pass the raw Markdown URL of `SKILL.md` to Hermes: [https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.md](https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.md). Hermes installs only `SKILL.md` as a single file. It does not copy `LICENSE`, `NOTICE`, or `SKILL.es.md`. Keep the attribution header, and keep [LICENSE](LICENSE) and [NOTICE](NOTICE) from this repository if you distribute copies.
 
 After installing, check that the copy still includes [LICENSE](LICENSE) and [NOTICE](NOTICE). If it does not, keep both files from this repository next to the installed guide.
 
