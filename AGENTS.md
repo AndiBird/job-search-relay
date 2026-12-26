@@ -26,7 +26,7 @@ Elige tú los portales relevantes. Si falta permiso para usar cuentas existentes
 
 ### Dentro de un registro privado ya configurado
 
-Lee en la rama privada vigente este archivo, [CHANGELOG.md](CHANGELOG.md), [README.md](README.md), la guía aprobada y [el contrato del registro](docs/registro.md). Después comprueba criterios, participantes, horarios activos, bloqueo y registros. El permiso para leer, buscar, enviar, usar correo y programar se comprueba por separado. Ante un resultado incierto, nunca repitas el envío.
+Lee en la rama privada vigente este archivo, [CHANGELOG.md](CHANGELOG.md), [README.es.md](README.es.md), la guía aprobada y [el contrato del registro](docs/registro.md). Después comprueba criterios, participantes, horarios activos, bloqueo y registros. El permiso para leer, buscar, enviar, usar correo y programar se comprueba por separado. Ante un resultado incierto, nunca repitas el envío.
 
 En registros con formato v1.1 lee también [la guía de actividad](docs/actividad.md) al inicio de cada turno. Registra inicio, hitos, vacantes con motivos y cierre en el destino privado, incluso si el panel está cerrado. Agrupa las escrituras cuando sea posible. Relee la revisión tras cada cambio. Nunca interrumpas la secuencia de reserva, comprobación, envío y registro de resultado. El panel es opcional y no concede permisos.
 

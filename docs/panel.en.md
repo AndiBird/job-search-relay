@@ -6,6 +6,23 @@ English · **[Leer en español](panel.md)**
 
 The optional dashboard runs on the computer where you open the browser. It uses Node.js 22+ and React. Keep the public code and private data separate. No extra cloud service is needed. The standalone HTML demo works offline.
 
+## What you'll see
+
+The dashboard is read-only. It has six tabs: **Overview**, **Jobs**, **Applications**, **Performance**, **Runs** and **Insights**. **Overview** shows the Found, Skipped, Needs review, Submitted, Interviews and Offers counts, the **My agents** list and **Recent activity**. Open a job to see the listing, the reason if it was skipped, and its history.
+
+Depending on how you open it, you will see one of these:
+
+1. **Demo.** Fictional data, labeled “Sample data”, to get to know the dashboard. The sample activity changes for 24 seconds.
+2. **New ledger.** A ledger created with `node relay.mjs init ../my-ledger` has no activity yet. The dashboard shows the informational notice “Your ledger is ready, but the search hasn't started yet. When your assistant records the first search, you'll see activity here.” Lists show “No activity yet. Ask your assistant to search for jobs with Job Search Relay; what it records will appear here.” until your assistant records the search.
+3. **Paused search.** If the owner pauses the search with `criteria.status = "paused"`, the dashboard shows “Search paused. Review your criteria before resuming.”
+4. **Your search.** The real activity your agents saved in the local folder or the private repository.
+
+If you open the address without the session key, you will see “Open the full private link from your terminal.” Use the full link printed in the terminal when the dashboard starts.
+
+To ask your assistant to prepare the dashboard, use the message at the start of this guide.
+
+> **[Fictional example]** Laura is looking for remote customer-support work from Colombia. She pastes the repository link into her assistant, receives three openings and later asks: “I want to see the private dashboard for my search.”
+
 ## Try it
 
 Run these commands in a local projects folder with Git and Node.js installed.
@@ -33,19 +50,21 @@ In **Insights**, pick inclusive decision dates in the ledger time zone. A custom
 
 ## Connect a ledger
 
-**Private GitHub.** Replace both placeholders. Get the numeric ID once from your authorized account with `gh api repos/owner/ledger --jq .id`. Confirm the owner, privacy, default branch `main` and ID. Use an independent, active private repository.
-
-```sh
-npm run dashboard -- --repo owner/ledger --id 123456 --open
-```
-
-Prefer a token scoped to read metadata and contents of this ledger only. Have a secret manager inject it into `JOB_RELAY_TOKEN`. Otherwise the dashboard checks your local GitHub CLI (`gh`) session, which may have broader access. The dashboard makes GET requests to GitHub and keeps that credential out of the browser. Never paste tokens in chat, URLs, files, shortcuts or command arguments. To avoid retyping the repository name and ID, set `JOB_RELAY_REPO` and `JOB_RELAY_REPO_ID` in your environment.
+Start with the local private folder if your agents write on the same computer. It does not need the GitHub CLI or a token. The private GitHub connection is the advanced option.
 
 **Local folder.** Use a path outside the public project when agents write to the same file system. A Git checkout only reflects changes already synced to it. Local mode never runs `git pull` or contacts GitHub.
 
 ```sh
 npm run dashboard -- --dir ../my-ledger --open
 ```
+
+**Private GitHub (advanced option).** Replace both placeholders. Get the numeric ID once from your authorized account with `gh api repos/owner/ledger --jq .id`. Confirm the owner, privacy, default branch `main` and ID. Use an independent, active private repository.
+
+```sh
+npm run dashboard -- --repo owner/ledger --id 123456 --open
+```
+
+Prefer a token scoped to read metadata and contents of this ledger only. Have a secret manager inject it into `JOB_RELAY_TOKEN`. Otherwise the dashboard checks your local GitHub CLI (`gh`) session, which may have broader access. The dashboard makes GET requests to GitHub and keeps that credential out of the browser. Never paste tokens in chat, URLs, files, shortcuts or command arguments. To avoid retyping the repository name and ID, set `JOB_RELAY_REPO` and `JOB_RELAY_REPO_ID` in your environment.
 
 **Shortcut.** If requested, an assistant with desktop access can create a private launcher using the tested command, code folder and `--open`. On Windows target `npm.cmd` with arguments `run dashboard -- --repo owner/ledger --id 123456 --open` and set “Start in” to the project directory. Verify the destination and test it. Store only name and ID locally. The session URL changes at every start. Use a private user profile on a shared computer.
 

@@ -1,5 +1,6 @@
 import React,{useMemo} from 'react';
 import {insights,validRange} from '../src/insights.mjs';
+import {emptyKey} from './view.mjs';
 
 export function Skills({near,t}) {
   return <dl className="skills">
@@ -20,10 +21,11 @@ function Examples({rows,locale:{t,time},tz,near=false}) {
   </article>);
 }
 
-function Ranking({title,rows,locale,tz,skills=false}) {
+function Ranking({title,rows,locale,tz,skills=false,data}) {
+  const empty=emptyKey(data,rows.length);
   return <div className="ranking">
     {title&&<h3>{title}</h3>}
-    {!rows.length&&<p>{locale.t.empty}</p>}
+    {empty&&<p>{locale.t[empty]}</p>}
     {rows.map(row=>{
       const name=skills?row.name:locale.label(row.name);
       return <details key={row.name}>
@@ -41,7 +43,7 @@ export function Insights({data,agent,period,locale}) {
   const custom=dates.from||dates.to;
   const {from,to}=!custom&&period==='today'?{from:data.today,to:data.today}:dates;
   const result=useMemo(()=>validRange(from,to)?insights(data,{agent,from,to}):null,[data,agent,from,to]);
-  const shared={locale,tz};
+  const shared={locale,tz,data};
   return <div className="stack insights">
     <section className="box">
       <div className="filters">

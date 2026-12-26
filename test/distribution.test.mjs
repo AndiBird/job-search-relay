@@ -45,6 +45,10 @@ test('demo has no hidden network calls or stale generated code', async () => {
   assert(!/\b(fetch|XMLHttpRequest|WebSocket|localStorage|sendBeacon)\b/.test(code));
   assert(html.includes("connect-src 'none'"));
   assert.equal(result('demo').length,6);
+  const subtitle=html.match(/sub:\['([^']+)','([^']+)'\]/);
+  assert.equal(subtitle[1],'Prueba los filtros con datos ficticios. Cuando quieras buscar de verdad, pulsa Empezar y copia el mensaje en tu asistente.');
+  assert.equal(subtitle[2],'Try the filters with fictional data. When you want a real search, select Start and copy the message into your assistant.');
+  assert.doesNotMatch(subtitle[1]+subtitle[2],/\bnpm\b|docs\/panel|npm run dashboard/);
 });
 
 test('both guides model a short first chat and distinct approval for a new account', async () => {
@@ -144,6 +148,38 @@ test('all slider combinations, languages, details, prompts and clipboard fallbac
     get('close').onclick();
     assert(!get('dialog').open);
   }
+});
+test('Sprint 1 docs keep chat first, the live demo, and draft versus paused copy', async () => {
+  const readme = await file('README.md'), spanish = await file('README.es.md');
+  assert.match(readme, /\[Start in chat, nothing to install\]/);
+  assert.ok(readme.indexOf('Start in chat, nothing to install') < readme.indexOf('See the demo'));
+  assert.ok(readme.indexOf('See the demo') < readme.indexOf('Optional local dashboard'));
+  assert.match(spanish, /\[Empieza en el chat, sin instalar nada\]/);
+  assert.ok(spanish.indexOf('Empieza en el chat, sin instalar nada') < spanish.indexOf('Mira la demo'));
+  assert.ok(spanish.indexOf('Mira la demo') < spanish.indexOf('Panel local opcional'));
+  for (const body of [readme, spanish, await file('README.en.md')])
+    assert.match(body, /https:\/\/andibird\.github\.io\/job-search-relay\//);
+  for (const body of [readme, spanish]) assert.match(body, /Job-Search-Relay\.html/);
+  assert.match(readme, /npx skills add AndiBird\/job-search-relay/);
+  assert.match(readme, /openclaw skills install git:AndiBird\/job-search-relay@main/);
+  assert.match(readme, /pass the `SKILL\.md` URL to Hermes/i);
+  assert.doesNotMatch(readme, /hermes skills install/);
+  assert.match(spanish, /npx skills add AndiBird\/job-search-relay/);
+  assert.match(spanish, /openclaw skills install git:AndiBird\/job-search-relay@main/);
+  assert.match(spanish, /pásale la URL de `SKILL\.md` a Hermes/i);
+  assert.doesNotMatch(spanish, /hermes skills install/);
+  const panel = await file('docs/panel.en.md'), panelEs = await file('docs/panel.md');
+  assert.match(panel, /Your ledger is ready, but the search hasn't started yet/);
+  assert.match(panel, /No activity yet\. Ask your assistant to search for jobs with Job Search Relay/);
+  assert.match(panel, /Search paused\. Review your criteria before resuming/);
+  assert.doesNotMatch(panel, /treats any status other than active as paused/);
+  assert.match(panelEs, /Tu registro está listo, pero la búsqueda aún no empieza/);
+  assert.match(panelEs, /Todavía no hay actividad\. Pídele a tu asistente que busque empleo con Job Search Relay/);
+  assert.match(panelEs, /Búsqueda en pausa\. Revisa los criterios antes de retomar/);
+  assert.doesNotMatch(panelEs, /trata como pausa cualquier estado distinto de activo/);
+  assert.ok(panel.indexOf('Local folder') < panel.indexOf('Private GitHub (advanced option)'));
+  assert.ok(panelEs.indexOf('Carpeta privada local') < panelEs.indexOf('GitHub privado (opción avanzada)'));
+  assert.match(await file('AGENTS.md'), /\[README\.es\.md\]\(README\.es\.md\)/);
 });
 test('no broken relative Markdown links', async () => {
   for (const path of (await readdir(base,{recursive:true})).filter(p => p.endsWith('.md') && !p.startsWith('.git/') && !p.startsWith('node_modules/'))) {

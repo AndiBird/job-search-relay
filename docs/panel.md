@@ -6,6 +6,23 @@ Para que tu agente lo prepare, dile «Quiero el panel privado. Verifica si puede
 
 La demostración HTML sigue siendo independiente y funciona sin conexión. El panel usa Node.js 22 o posterior y React. Se ejecuta en el equipo donde se abre el navegador. El código público y los datos privados se guardan por separado. No necesitas un servicio en la nube adicional.
 
+## ¿Qué vas a ver?
+
+El panel es de solo lectura. Tiene seis pestañas: **Resumen**, **Vacantes**, **Postulaciones**, **Rendimiento**, **Ejecuciones** y **Análisis**. En **Resumen** están los indicadores Encontradas, Descartadas, Por revisar, Enviadas, Entrevistas y Ofertas, la lista **Mis agentes** y **Actividad reciente**. Al abrir una vacante ves el anuncio, el motivo si fue descartada y el historial.
+
+Según con qué lo abras, verás una de estas situaciones:
+
+1. **Demo.** Datos ficticios, marcados como «Datos ficticios», para conocer el panel. La actividad de ejemplo cambia durante 24 segundos.
+2. **Registro nuevo.** Un registro creado con `node relay.mjs init ../mi-registro` todavía no tiene actividad. El panel muestra el aviso informativo «Tu registro está listo, pero la búsqueda aún no empieza. Cuando tu asistente registre la primera búsqueda, verás aquí la actividad.» Las listas muestran «Todavía no hay actividad. Pídele a tu asistente que busque empleo con Job Search Relay; lo que registre aparecerá aquí.» hasta que tu asistente registre la búsqueda.
+3. **Búsqueda en pausa.** Si el titular pausa la búsqueda con `criteria.status = "paused"`, el panel muestra «Búsqueda en pausa. Revisa los criterios antes de retomar.»
+4. **Tu búsqueda.** La actividad real que tus agentes guardaron en la carpeta local o en el repositorio privado.
+
+Si abres la dirección sin la clave de sesión, verás «Abre el enlace privado completo desde la terminal.». Usa el enlace completo que imprime la terminal al iniciar el panel.
+
+Para pedirle a tu asistente que prepare el panel, usa el mensaje del inicio de esta guía.
+
+> **[Ejemplo ficticio]** Laura busca trabajo remoto de atención al cliente desde Colombia. Pega el enlace del repositorio en su asistente, recibe tres vacantes y después le pide: «Quiero ver el panel privado de mi búsqueda».
+
 ## Probar el panel
 
 En una terminal del equipo local, desde una carpeta de proyectos, ejecuta lo siguiente.
@@ -33,19 +50,21 @@ El **Radar de competencias** cuenta vacantes afines distintas por requisito obli
 
 ## Conectar tu registro
 
-**GitHub privado.** Sustituye ambos valores en el siguiente ejemplo. Obtén el identificador numérico una vez con `gh api repos/cuenta/registro --jq .id` desde tu cuenta autorizada. Confirma el propietario, la privacidad, la rama principal `main` y el ID antes de conectar. Debe ser un repositorio privado independiente y activo.
-
-```sh
-npm run dashboard -- --repo cuenta/registro --id 123456 --open
-```
-
-Usa de preferencia un token de alcance limitado al registro con lectura de metadatos y contenido, inyectado por un gestor seguro en `JOB_RELAY_TOKEN`. Si falta, se consulta la sesión local de GitHub CLI (`gh`), cuyos permisos pueden ser más amplios. El panel realiza únicamente peticiones GET a la API de GitHub y no transmite credenciales al navegador. Nunca pegues tokens en el chat, una URL, un archivo, un acceso directo o la línea de comandos. Para evitar escribir el nombre e ID en cada inicio puedes definir `JOB_RELAY_REPO` y `JOB_RELAY_REPO_ID` en tu entorno.
+Empieza por la carpeta privada local si tus agentes escriben en el mismo equipo. No necesita GitHub CLI ni token. La conexión por GitHub privado queda como opción avanzada.
 
 **Carpeta privada local.** Si tus agentes escriben en el mismo sistema de archivos, usa la ruta al registro. La carpeta debe estar fuera del proyecto público. Si es una copia de Git, solo refleja los cambios que ya llegaron a ella. Este modo no hace `pull` ni usa GitHub.
 
 ```sh
 npm run dashboard -- --dir ../mi-registro --open
 ```
+
+**GitHub privado (opción avanzada).** Sustituye ambos valores en el siguiente ejemplo. Obtén el identificador numérico una vez con `gh api repos/cuenta/registro --jq .id` desde tu cuenta autorizada. Confirma el propietario, la privacidad, la rama principal `main` y el ID antes de conectar. Debe ser un repositorio privado independiente y activo.
+
+```sh
+npm run dashboard -- --repo cuenta/registro --id 123456 --open
+```
+
+Usa de preferencia un token de alcance limitado al registro con lectura de metadatos y contenido, inyectado por un gestor seguro en `JOB_RELAY_TOKEN`. Si falta, se consulta la sesión local de GitHub CLI (`gh`), cuyos permisos pueden ser más amplios. El panel realiza únicamente peticiones GET a la API de GitHub y no transmite credenciales al navegador. Nunca pegues tokens en el chat, una URL, un archivo, un acceso directo o la línea de comandos. Para evitar escribir el nombre e ID en cada inicio puedes definir `JOB_RELAY_REPO` y `JOB_RELAY_REPO_ID` en tu entorno.
 
 **Acceso directo.** Si lo solicitas y tu agente controla el equipo, pídele crear un lanzador privado del sistema con el directorio de trabajo del código, el comando probado y `--open`. En Windows puede apuntar a `npm.cmd` con argumentos `run dashboard -- --repo cuenta/registro --id 123456 --open` e «Iniciar en» igual a la carpeta del proyecto. Comprueba el destino y prueba el acceso. Guarda únicamente nombre e ID en tu equipo. No guardes el enlace de sesión, que cambia cada vez. El panel no se debe ejecutar en un PC compartido sin un perfil de usuario privado.
 

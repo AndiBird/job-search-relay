@@ -34,6 +34,10 @@ test('both dashboards cover every status, calendar dates and structured pay',()=
   assert.equal(locales.en.pay(pay),'USD 2,400 – 3,300 per month gross base');
   assert.equal(locales.es.pay(pay),'USD 2.400 – 3.300 al mes base bruta');
   assert.equal(locales.es.rate({conversion:16.7}),'16,7 %');
+  assert.equal(locales.en.t.draft,"Your ledger is ready, but the search hasn't started yet. When your assistant records the first search, you'll see activity here.");
+  assert.equal(locales.es.t.draft,'Tu registro está listo, pero la búsqueda aún no empieza. Cuando tu asistente registre la primera búsqueda, verás aquí la actividad.');
+  assert.equal(locales.en.t.blank,'No activity yet. Ask your assistant to search for jobs with Job Search Relay; what it records will appear here.');
+  assert.equal(locales.es.t.blank,'Todavía no hay actividad. Pídele a tu asistente que busque empleo con Job Search Relay; lo que registre aparecerá aquí.');
 });
 
 test('sample language changes never touch private data, identities, decisions or totals',async()=>{

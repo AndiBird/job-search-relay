@@ -5,6 +5,7 @@ import {detectLanguage} from '../src/language.mjs';
 import {locales} from './i18n.mjs';
 import {displayData} from './demo-language.mjs';
 import {Insights,Skills} from './insights.jsx';
+import {emptyKey,searchNotice} from './view.mjs';
 import {version} from '../package.json';
 
 const Language=createContext(locales.en);
@@ -102,11 +103,11 @@ function Agent({a,i,tz}){
     <small>{a.next?t.next+' · '+time(a.next.at,tz)+' · '+(a.next.kind==='email'?t.email:t.portal):t.unscheduled}</small>
   </article>;
 }
-function Feed({data,tz,select}){
+function Feed({data,tz,select,ledger}){
   const {t,time}=useContext(Language);
   const [limit,more]=useState(12);
   return <section className="box"><h2>{t.recent}</h2>
-    {!data.length&&<Empty/>}
+    {!data.length&&<Empty data={ledger} count={data.length}/>}
     {data.slice(0,limit).map((e,i)=>{
       const Tag=e.key?'button':'div';
       return <Tag className="event" key={[e.at,e.agent,e.status,e.key,i].join('-')} onClick={e.key?()=>select(e.key):undefined}>
@@ -120,8 +121,11 @@ function Feed({data,tz,select}){
     {limit<data.length&&<button className="link" onClick={()=>more(limit+20)}>{t.more}</button>}
   </section>;
 }
-const Empty=()=> <p className="empty">{useContext(Language).t.empty}</p>;
-function Records({rows,select,tz,apps}){
+const Empty=({data,count=0})=>{
+  const key=emptyKey(data,count);
+  return key?<p className="empty">{useContext(Language).t[key]}</p>:null;
+};
+function Records({rows,select,tz,apps,ledger}){
   const {t,label,time}=useContext(Language);
   const [term,search]=useState(''),[status,filter]=useState('');
   const normalized=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -141,7 +145,7 @@ function Records({rows,select,tz,apps}){
        {v.follow_up_at&&<small>{t.followUp} · {time(v.follow_up_at,tz,'year')}</small>}</div>
        <div><strong>{v.agent}</strong><small>{time(v.at,tz,'year')}{v.legacy?' · '+t.legacy:''}</small></div><span>›</span>
     </button>)}
-    {!filtered.length&&<Empty/>}
+    {!filtered.length&&<Empty data={ledger} count={filtered.length}/>}
   </section>;
 }
 function Detail({v,close,tz,history}){
@@ -168,7 +172,7 @@ function Detail({v,close,tz,history}){
     {history.length>1&&<><h3>{t.decisions}</h3>{history.map((e,i)=><p key={i}>{time(e.at,tz)} · {e.agent} · {label(e.status)}<br/>{e.text}</p>)}</>}
   </dialog>;
 }
-function Metrics({agents,rows,period}){
+function Metrics({agents,rows,period,ledger}){
   const {t,rate}=useContext(Language);
   const {names}=t;
   const sources=new Map();
@@ -186,7 +190,7 @@ function Metrics({agents,rows,period}){
     </section><section className="box"><h2>{t.sources}</h2>
     <div className="scroll"><table><thead><tr><th>{t.source}</th><th>{t.tabs[1]}</th><th>{t.names[3]}</th><th>{t.names[4]}</th></tr></thead>
     <tbody>{[...sources].sort((a,b)=>b[1][0]-a[1][0]).map(([k,values])=><tr key={k}><th>{k}</th>{values.map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody></table></div>
-    {!sources.size&&<Empty/>}</section></div>;
+    {!sources.size&&<Empty data={ledger} count={sources.size}/>}</section></div>;
 }
 function Main({choose}){
   const locale=useContext(Language);
@@ -217,22 +221,23 @@ function Main({choose}){
     <div className="tools"><select aria-label={t.agent} value={who} onChange={e=>filter(e.target.value)}>
       <option value="">{t.allAgents}</option>{data.agents.map(a=><option key={a.name}>{a.name}</option>)}</select>
     <div className="switch">{[['today',t.today],['total',t.total]].map(([k,n])=><button aria-pressed={period===k} key={k} onClick={()=>setPeriod(k)}>{n}</button>)}</div></div></div>
-    {data.paused&&<p className="warning">{t.pause}</p>}
+    {searchNotice(data.criteriaStatus)==='draft'&&<p className="notice" role="status">{t.draft}</p>}
+    {searchNotice(data.criteriaStatus)==='pause'&&<p className="warning">{t.pause}</p>}
     {data.invalid>0&&<p className="warning">{t.invalid} · {data.invalid}</p>}
     {alerts?.length>0&&<button className="warning" onClick={()=>change(2)}>{t.check} {t.view} ({alerts.length}) →</button>}
     {m&&<section className="stats" aria-label={t.stats}>{counts.map((id,i)=><div key={id}><span>{names[i]}</span><b>{m[id][period]}</b></div>)}</section>}
     <nav>{[0,1,2,5,3,4].map(i=><button key={i} aria-pressed={tab===i} onClick={()=>change(i)}>{tabs[i]}</button>)}</nav>
     {tab===5&&<Insights key={period} data={data} agent={who} period={period} locale={locale}/>}
     {tab===0&&<div className="overview"><section className="agents"><h2>{t.agents}</h2>
-      {agents.map((a,i)=><Agent key={a.name} a={a} i={i} tz={tz}/>)}{!agents.length&&<Empty/>}
-    </section><Feed data={data.stream.filter(byAgent)} select={select} tz={tz}/></div>}
-    {(tab===1||tab===2)&&<Records key={tab} rows={tab===1?records:apps} apps={tab===2} select={select} tz={tz}/>}
-    {tab===3&&<Metrics agents={agents} rows={records} period={period}/>}
+      {agents.map((a,i)=><Agent key={a.name} a={a} i={i} tz={tz}/>)}{!agents.length&&<Empty data={data} count={agents.length}/>}
+    </section><Feed data={data.stream.filter(byAgent)} select={select} tz={tz} ledger={data}/></div>}
+    {(tab===1||tab===2)&&<Records key={tab} rows={tab===1?records:apps} apps={tab===2} select={select} tz={tz} ledger={data}/>}
+    {tab===3&&<Metrics agents={agents} rows={records} period={period} ledger={data}/>}
     {tab===4&&<section className="box"><h2>{t.tabs[4]}</h2>{runs.map(r=><div key={r.run_id} className="row">
       <div><b>{r.agent}</b><small>{r.kind==='email'?t.email:t.portal} · {r.run_id}</small></div>
       <div><Badge status={r.stage}/><small>{Math.floor(r.elapsed/60)} min {r.elapsed%60} s {t.recorded}</small></div>
       <div><small>{t.start} · {time(r.started_at,tz,'year')}</small><small>{t.signal} · {time(r.updated_at,tz,'year')}</small></div>
-    </div>)}{!runs.length&&<Empty/>}</section>}
+    </div>)}{!runs.length&&<Empty data={data} count={runs.length}/>}</section>}
     {selectedRow&&<Detail v={selectedRow} history={data.stream.filter(e=>e.kind==='decision'&&e.key===selected)} close={()=>select('')} tz={tz}/>}
     <footer>{t.footer}<br/>Job Search Relay · Andrés Mauricio Pájaro Solano · @AndiBird</footer>
     </>}</main></>;
