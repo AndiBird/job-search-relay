@@ -8,7 +8,7 @@
 
 See what each agent found, why it skipped a job and where every application stands. One private dashboard runs on your computer.
 
-**[Start in chat, nothing to install](#1-start-in-chat-nothing-to-install)** · [See the demo](#2-see-the-demo) · [Optional local dashboard](#3-optional-local-dashboard) · [Give beta feedback](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml)
+**[Start in chat, nothing to install](#1-start-in-chat-nothing-to-install)** · [See the demo](#2-see-the-demo) · [Optional local dashboard](#3-optional-local-dashboard) · [Give beta feedback](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml) · [Changelog](CHANGELOG.md)
 
 Created by **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Free for personal use with attribution. You keep your entire salary.
 
@@ -81,7 +81,7 @@ Open **Insights** to see which filters ruled out the most jobs and which mandato
 | Delegated applications | Check your explicit limits on sites, roles, files, daily volume and expiry before each submission. |
 | Follow-up | Check relevant messages if authorized. Sending replies and booking meetings each require separate permission. |
 
-One agent is enough. Multiple agents share a private ledger, take turns on job sites and reserve each opening before applying. If a submission is uncertain, they must look for a receipt before any retry. The project itself never sends an application.
+One agent is enough. Multiple agents share a private ledger, take turns on job sites and reserve each opening before applying. If a submission is uncertain, they must look for a receipt before any retry. The project itself never sends an application. When several agents, or you, record changes to the same application, each history event can carry an optional `actor` naming who recorded it, such as `"human"` or the agent name. See the [ledger contract](docs/registro.en.md).
 
 **Keep your search private.** Never put résumés, real criteria, applications, credentials or private links in this public project, forks, issues or pull requests.
 
@@ -114,6 +114,8 @@ openclaw skills install git:AndiBird/job-search-relay@main
 ```
 
 **Hermes Agent.** Pass the raw Markdown URL of `SKILL.md` to Hermes: [https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.md](https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.md). Hermes installs only `SKILL.md` as a single file. It does not copy `LICENSE`, `NOTICE`, or `SKILL.es.md`. Keep the attribution header, and keep [LICENSE](LICENSE) and [NOTICE](NOTICE) from this repository if you distribute copies.
+
+**Claude Code.** The repository includes a plugin manifest, [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), and keeps `SKILL.md` at the root as the single skill source, next to `SKILL.es.md`, `LICENSE` and `NOTICE`. There is no separate `skills/` folder.
 
 After installing, check that the copy still includes [LICENSE](LICENSE) and [NOTICE](NOTICE). If it does not, keep both files from this repository next to the installed guide.
 
