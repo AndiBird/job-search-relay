@@ -125,6 +125,7 @@ A reservation adds `status`, `owner_agent`, `run_id`, `reserved_at`, `updated_at
 - `reserved` may become `submitted`, `uncertain` or `not_submitted`. Only `submitted` confirms transmission.
 - Reconcile `uncertain` only with proof of submission or non-submission. Without proof it remains blocked. Even `not_submitted` blocks automatic retries. Version 1 never reopens records automatically. A new attempt requires human review, new permission and a conditional update preserving history.
 - `submitted` may progress to `under_review`, `interview`, `rejected`, `withdrawn` or `offer`. Record confirmed facts. A transition never contacts anyone.
+- Each history event is `{ from, to, at, evidence }` and may include optional `advance` and `actor`. `actor` is a non-empty string naming who recorded the transition, such as `"human"` or the agent name. Omit `actor` when unknown. Older events without `actor` remain valid. Previous history is append-only: do not add, change or remove `actor` on earlier events.
 
 ## Recovery
 
@@ -134,10 +135,10 @@ After an agent interruption pause new searches. Identify owner and run. Ask that
 
 During authorized follow-up verify the source, company, opening, application and actual wording of the invitation or advancement. A receipt, profile view, generic review status, ad or assumption never triggers preparation. Without confirmed progress, generate no questions, notices or preparation material. Stay within existing permissions for mail, portals and files.
 
-For a genuine advancement, append a transition to the same application's history with a minimal stable reference in `evidence` and an optional `advance` object. Preserve the receipt, submission, attachments and previous history. Here is a fictional event.
+For a genuine advancement, append a transition to the same application's history with a minimal stable reference in `evidence` and an optional `advance` object. An optional `actor` may name who recorded the event. Preserve the receipt, submission, attachments and previous history. Here is a fictional event.
 
 ```json
-{"from":"under_review","to":"interview","at":"2026-06-04T15:00:00Z","evidence":"technical-round-1","advance":{"kind":"virtual_interview","source":"portal","verified":true,"summary":"Technical SQL interview on inventory turnover."}}
+{"from":"under_review","to":"interview","at":"2026-06-04T15:00:00Z","evidence":"technical-round-1","actor":"Agent 1","advance":{"kind":"virtual_interview","source":"portal","verified":true,"summary":"Technical SQL interview on inventory turnover."}}
 ```
 
 - `source` accepts `portal`, `email` or `candidate`. The agent verifies the facts. Never copy messages, meeting links, contacts or résumés into the event. Limit the reference to 160 characters and `summary` to 300. Never reuse a receipt or duplicate the same round across agents.
