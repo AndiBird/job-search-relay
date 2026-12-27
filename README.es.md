@@ -8,7 +8,7 @@
 
 Descubre qué encontró cada agente, por qué descartó una oferta y cómo va cada postulación. Todo en un panel privado que funciona en tu equipo.
 
-**[Empieza en el chat, sin instalar nada](#1-empieza-en-el-chat-sin-instalar-nada)** · [Mira la demo](#2-mira-la-demo) · [Panel local opcional](#3-panel-local-opcional) · [Cuéntame cómo te fue](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml)
+**[Empieza en el chat, sin instalar nada](#1-empieza-en-el-chat-sin-instalar-nada)** · [Mira la demo](#2-mira-la-demo) · [Panel local opcional](#3-panel-local-opcional) · [Cuéntame cómo te fue](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml) · [Cambios por versión](CHANGELOG.md)
 
 Creado por **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Uso personal gratuito con atribución. Tu sueldo es tuyo.
 
@@ -81,7 +81,7 @@ En **Análisis**, elige fechas y despliega cada fila para ver qué filtros desca
 | Delegar postulaciones | Verificar los límites que autorizaste sobre portales, cargos, archivos, cupo diario y vigencia antes de cada envío. |
 | Hacer seguimiento | Revisar mensajes pertinentes si lo autorizas. Responder y agendar reuniones requieren permisos separados. |
 
-Un agente es suficiente. Si usas varios, comparten un registro privado, se turnan en los portales y reservan cada vacante antes de enviar. Si el resultado de un envío es incierto deben verificar el acuse antes de reintentar. El código del proyecto nunca envía postulaciones.
+Un agente es suficiente. Si usas varios, comparten un registro privado, se turnan en los portales y reservan cada vacante antes de enviar. Si el resultado de un envío es incierto deben verificar el acuse antes de reintentar. El código del proyecto nunca envía postulaciones. Cuando varios agentes, o tú, registran cambios en la misma postulación, cada evento del historial puede incluir un `actor` opcional que nombra a quien lo registró, por ejemplo `"human"` o el nombre del agente. Consulta el [contrato del registro](docs/registro.md).
 
 **Protege tu búsqueda.** Mantén tu CV, criterios reales, postulaciones, credenciales y enlaces privados fuera del proyecto público, sus copias públicas, incidencias y solicitudes de cambios.
 
@@ -114,6 +114,8 @@ openclaw skills install git:AndiBird/job-search-relay@main
 ```
 
 **Hermes Agent.** Pásale a Hermes la URL raw en Markdown de `SKILL.es.md`: [https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.es.md](https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.es.md). Hermes instala solo `SKILL.es.md` como un único archivo. No copia `LICENSE`, `NOTICE` ni `SKILL.md`. Conserva la cabecera de atribución, y conserva [LICENSE](LICENSE) y [NOTICE](NOTICE) de este repositorio si distribuyes copias.
+
+**Claude Code.** El repositorio incluye un manifiesto de plugin, [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), y mantiene `SKILL.md` en la raíz como única fuente de la guía, junto a `SKILL.es.md`, `LICENSE` y `NOTICE`. No hay una carpeta `skills/` aparte.
 
 Después de instalar, comprueba que la copia siga incluyendo [LICENSE](LICENSE) y [NOTICE](NOTICE). Si no los incluye, conserva ambos archivos de este repositorio junto a la guía instalada.
 
