@@ -158,6 +158,23 @@ test('changing the owner or erasing history is blocked on update', async () => {
   await f.store.update(t.path,sent,t.revision);
   assert.equal((await f.store.read()).entries[0].vacancy_details.salary_expectation_submitted,'USD 2600 per month');
 });
+test('store updates preserve an optional history actor and reject rewriting it', async () => {
+  const f = simulatedGitHub();
+  const s = await acquire(f.store,'a','r',now);
+  const t = await reserve(f.store,'a','r',job,approval(s.revision),at);
+  const sent = transition(t.entry,{status:'submitted',at,evidence:'receipt-4',submitted_on:at,actor:'A'});
+  const rev = await f.store.update(t.path,sent,t.revision);
+  assert.equal((await f.store.read()).entries[0].history[0].actor,'A');
+  const next = transition(sent,{status:'under_review',at,evidence:'review-4',actor:'human'});
+  const rewritten = structuredClone(next);
+  rewritten.history[0].actor = 'B';
+  await assert.rejects(f.store.update(t.path,rewritten,rev),/preserved/);
+  const stripped = structuredClone(next);
+  delete stripped.history[0].actor;
+  await assert.rejects(f.store.update(t.path,stripped,rev),/preserved/);
+  await f.store.update(t.path,next,rev);
+  assert.deepEqual((await f.store.read()).entries[0].history.map(e => e.actor),['A','human']);
+});
 test('an extra private field or raw archive link cannot enter a reservation', async () => {
   const f = simulatedGitHub();
   const s = await acquire(f.store,'a','r',now);

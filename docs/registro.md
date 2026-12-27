@@ -125,6 +125,7 @@ La reserva añade `status`, `owner_agent`, `run_id`, `reserved_at`, `updated_at`
 - `reserved` puede pasar a `submitted`, `uncertain` o `not_submitted`. Solo el primer caso tiene confirmación.
 - `uncertain` puede conciliarse con evidencia de envío o de no envío. Sin prueba, permanece bloqueado. Incluso `not_submitted` bloquea un nuevo intento automático. La v1 no reabre expedientes. Requiere revisión humana, autorización nueva y una actualización condicional que conserve la historia.
 - `submitted` puede pasar a `under_review`, `interview`, `rejected`, `withdrawn` u `offer`. Los estados registran hechos confirmados. Una transición nunca contacta a nadie.
+- Cada evento del historial es `{ from, to, at, evidence }` y puede incluir `advance` y `actor` opcionales. `actor` es un texto no vacío que nombra a quien registró la transición, por ejemplo `"human"` o el nombre del agente. Omite `actor` si no se conoce. Los eventos anteriores sin `actor` siguen siendo válidos. El historial previo es de solo anexado: no añadas, cambies ni quites `actor` en eventos anteriores.
 
 ## Recuperación
 
@@ -134,10 +135,10 @@ Si un agente se interrumpe, pausa nuevas búsquedas. Identifica propietario y ej
 
 Durante el seguimiento ya autorizado comprueba la procedencia, la empresa, la plaza, el expediente y el contenido de la invitación o avance. Un acuse, una vista del perfil, el estado genérico «en revisión», un anuncio comercial o una suposición nunca activan preparación. Sin avance verificado no generes preguntas, avisos ni materiales de preparación. No abras buzones, portales ni archivos fuera de los permisos vigentes.
 
-Si hay avance real, añade al historial del mismo expediente la transición con una referencia mínima y estable en `evidence` y un objeto opcional `advance`. Conserva el acuse, el registro de envío, los adjuntos y el resto del historial. Ejemplo ficticio de un evento.
+Si hay avance real, añade al historial del mismo expediente la transición con una referencia mínima y estable en `evidence` y un objeto opcional `advance`. Un `actor` opcional puede nombrar a quien registró el evento. Conserva el acuse, el registro de envío, los adjuntos y el resto del historial. Ejemplo ficticio de un evento.
 
 ```json
-{"from":"under_review","to":"interview","at":"2026-06-04T15:00:00Z","evidence":"ronda-tecnica-1","advance":{"kind":"virtual_interview","source":"portal","verified":true,"summary":"Entrevista técnica de SQL sobre rotación de inventario."}}
+{"from":"under_review","to":"interview","at":"2026-06-04T15:00:00Z","evidence":"ronda-tecnica-1","actor":"Agent 1","advance":{"kind":"virtual_interview","source":"portal","verified":true,"summary":"Entrevista técnica de SQL sobre rotación de inventario."}}
 ```
 
 - `source` admite `portal`, `email` o `candidate`. La verificación es responsabilidad del agente. Registra únicamente hechos comprobados, sin copiar mensajes, enlaces de reunión, contactos ni CV. Usa hasta 160 caracteres para la referencia y 300 para `summary`. No reutilices el acuse ni dupliques la ronda entre agentes.
