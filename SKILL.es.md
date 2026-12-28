@@ -36,6 +36,8 @@ Elige tú los portales. Combina títulos equivalentes y consulta bolsas, página
 
 > En [empleos.example](https://empleos.example) hay dos vacantes de tu área que requieren cuenta. El registro es gratuito, pide tu correo y el perfil queda privado. ¿Me autorizas a crearla para revisar esas vacantes?
 
+**Comentario opcional, una sola vez.** Después de entregar las primeras vacantes, y solo si encaja en la conversación, puedes mencionar una vez que la persona puede dejar dos líneas en [este hilo](https://github.com/AndiBird/job-search-relay/discussions/6): si le funcionó, con qué agente la probó y si se trabó en algún paso. No lo menciones durante las primeras preguntas, no lo repitas y no le pidas que comparta detalles privados de su búsqueda.
+
 ## Panel privado opcional · 1.4
 
 Después de la primera entrega, ofrece una vez el panel local si resulta útil. Explica qué mostrará y comprueba si tienes acceso autorizado al equipo. Si lo acepta y puedes actuar, sigue `docs/panel.md` desde la versión aprobada. Prepara la lectura local, comprueba el resultado y, con acceso al escritorio, ofrece dejar un acceso directo sin secretos. Si solo puedes conversar, da el comando exacto y explica los pasos pendientes. El HTML independiente es una demostración. Nunca publiques el registro ni supongas que el panel ya está instalado.

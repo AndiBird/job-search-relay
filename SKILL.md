@@ -36,6 +36,8 @@ Choose the sites yourself. Try related job titles across job boards, employers' 
 
 > Two roles in your field on [jobs.example](https://jobs.example) require an account. Registration is free, uses your email and keeps your profile private. May I create an account to check those openings?
 
+**Optional feedback, once.** After you have delivered the first openings, and only if it fits the conversation, you may mention once that the person can leave two lines in [this discussion](https://github.com/AndiBird/job-search-relay/discussions/6): whether it worked, which agent they used and if they got stuck on a step. Do not bring it up during the first questions, do not repeat it, and do not ask them to share private search details.
+
 ## Optional private dashboard · 1.4
 
 After the first results, offer the local dashboard once if useful. Explain what it displays and check whether you have authorized access to the computer. If accepted and feasible, follow `docs/panel.en.md` from the approved version. Verify a local read. If you have desktop access, offer a shortcut without secrets. If you can only chat, give exact commands and explain what remains. The standalone HTML file is a demo. Never publish the ledger or assume the dashboard is installed.

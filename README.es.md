@@ -87,7 +87,7 @@ Un agente es suficiente. Si usas varios, comparten un registro privado, se turna
 
 ## Ayúdame a probar la beta
 
-Prueba una tarea y [cuéntame en qué paso te atascaste](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml). Usa solo ejemplos ficticios. Para asuntos delicados, sigue las [instrucciones de reporte privado](SECURITY.md).
+Prueba una tarea y [cuéntame en qué paso te atascaste](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml). También puedes dejar dos líneas en [este hilo](https://github.com/AndiBird/job-search-relay/discussions/6): si te funcionó, con qué agente la probaste y si te trabaste en algún paso. Usa solo ejemplos ficticios. Para asuntos delicados, sigue las [instrucciones de reporte privado](SECURITY.md).
 
 ## Para agentes y desarrolladores
 

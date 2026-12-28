@@ -87,7 +87,7 @@ One agent is enough. Multiple agents share a private ledger, take turns on job s
 
 ## Help test the beta
 
-Try one task and [tell Andrés where you got stuck](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml). Use only fictional examples. For sensitive issues, use the [private reporting instructions](SECURITY.en.md).
+Try one task and [tell Andrés where you got stuck](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml). You can also leave two lines in [this discussion](https://github.com/AndiBird/job-search-relay/discussions/6): whether it worked, which agent you used and if you got stuck on a step. Use only fictional examples. For sensitive issues, use the [private reporting instructions](SECURITY.en.md).
 
 ## For agents and developers
 
