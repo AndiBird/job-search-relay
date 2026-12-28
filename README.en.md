@@ -4,4 +4,4 @@
 
 English is now the default. [Start in chat, nothing to install](README.md) · [See the demo](https://andibird.github.io/job-search-relay/) · [Optional local dashboard](docs/panel.en.md).
 
-Created by [Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird). [License](LICENSE) · [Commercial terms](COMMERCIAL.md#english)
+Created by [Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird). [Apache-2.0](LICENSE)

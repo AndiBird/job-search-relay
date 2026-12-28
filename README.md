@@ -10,7 +10,7 @@ See what each agent found, why it skipped a job and where every application stan
 
 **[Start in chat, nothing to install](#1-start-in-chat-nothing-to-install)** · [See the demo](#2-see-the-demo) · [Optional local dashboard](#3-optional-local-dashboard) · [Give beta feedback](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml) · [Changelog](CHANGELOG.md)
 
-Created by **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Free for personal use with attribution. You keep your entire salary.
+Created by **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Licensed under [Apache-2.0](LICENSE).
 
 ## Start here
 
@@ -99,7 +99,7 @@ Try one task and [tell Andrés where you got stuck](https://github.com/AndiBird/
 
 ### Install in a compatible agent
 
-Pasting the repository link in chat does not install anything. These commands are only for people who want the guide installed in a compatible agent. Job Search Relay is free for personal use and source-available under a [custom noncommercial license](LICENSE). Keep [LICENSE](LICENSE) and [NOTICE](NOTICE) with any installed copy.
+Pasting the repository link in chat does not install anything. These commands are only for people who want the guide installed in a compatible agent. Job Search Relay is open source under the [Apache License 2.0](LICENSE). Keep [LICENSE](LICENSE) and [NOTICE](NOTICE) with any installed copy.
 
 **skills CLI.** This copies the repository, including `SKILL.md`, `SKILL.es.md`, `LICENSE`, and `NOTICE`.
 
@@ -121,4 +121,4 @@ After installing, check that the copy still includes [LICENSE](LICENSE) and [NOT
 
 ## License
 
-Source available under a [custom noncommercial license](LICENSE). Keep the [credit and notices](NOTICE) and identify modifications. Commercial use requires prior signed permission from the creator and payment of an agreed commission. Income from work you find is exempt. [Request commercial rights](COMMERCIAL.md#english).
+This project is open source under the [Apache License 2.0](LICENSE). Keep [NOTICE](NOTICE) with copies and identify modifications.

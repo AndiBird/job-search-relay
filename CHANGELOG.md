@@ -8,6 +8,7 @@ Changes merged after 1.4.0 on 2026-12-26. No version tag yet.
 - The fictional demo is available at https://andibird.github.io/job-search-relay/. `.github/workflows/pages.yml` publishes it from `main`. The English and Spanish project page and dashboard guides follow the same first-run path.
 - Claude Code can load this repository as a plugin from `.claude-plugin/plugin.json`. Root `SKILL.md` remains the single skill source. Compatible-agent notes document `npx skills add AndiBird/job-search-relay` and `openclaw skills install git:AndiBird/job-search-relay@main`. Hermes Agent uses the raw Markdown URL of `SKILL.md` or `SKILL.es.md` and installs that single file. Keep `LICENSE` and `NOTICE` if you distribute copies.
 - Application `history` events may include optional `actor` (`{ from, to, at, evidence, actor? }`). Records without `actor` stay valid. A provided `actor` must be a non-empty string. History remains append-only: earlier events keep their original fields. Ledger and developer docs in both languages describe the field. Existing ledgers need no migration, new permissions or schedule changes.
+- The repository license is Apache-2.0. `LICENSE`, `NOTICE` and project notes now use that permissive open source license.
 
 ### Español
 
@@ -17,6 +18,7 @@ Cambios incorporados después de 1.4.0 el 26 de diciembre de 2026. Aún no hay e
 - La demo ficticia está en https://andibird.github.io/job-search-relay/. `.github/workflows/pages.yml` la publica desde `main`. La portada y las guías del panel en inglés y español siguen el mismo primer recorrido.
 - Claude Code puede cargar este repositorio como plugin desde `.claude-plugin/plugin.json`. `SKILL.md` en la raíz sigue siendo la única fuente de la guía. Las notas de instalación documentan `npx skills add AndiBird/job-search-relay` y `openclaw skills install git:AndiBird/job-search-relay@main`. Hermes Agent usa la URL raw en Markdown de `SKILL.md` o `SKILL.es.md` e instala ese único archivo. Conserva `LICENSE` y `NOTICE` si distribuyes copias.
 - Los eventos de `history` pueden incluir `actor` opcional (`{ from, to, at, evidence, actor? }`). Los registros sin `actor` siguen siendo válidos. Si se indica, `actor` debe ser un texto no vacío. El historial sigue siendo de solo anexado: los eventos anteriores conservan sus campos originales. Las guías del registro y de desarrollo en ambos idiomas describen el campo. Los registros existentes no requieren migración, permisos nuevos ni cambios de horario.
+- La licencia del repositorio es Apache-2.0. `LICENSE`, `NOTICE` y las notas del proyecto usan esa licencia permisiva de código abierto.
 
 ## 1.4.0 · 2026-12-25
 

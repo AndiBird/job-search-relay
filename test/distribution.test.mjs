@@ -63,8 +63,17 @@ test('Claude Code plugin manifest matches package and skill versions', async () 
   assert.equal(plugin.homepage, 'https://andibird.github.io/job-search-relay/');
   assert.equal(plugin.repository, 'https://github.com/AndiBird/job-search-relay');
   assert.equal('skills' in plugin, false);
-  assert.equal('license' in plugin, false);
-  assert.doesNotMatch(raw, /open[ -]source/i);
+  assert.equal(plugin.license, 'Apache-2.0');
+  assert.equal(pkg.license, 'Apache-2.0');
+  const license = await file('LICENSE');
+  const notice = await file('NOTICE');
+  assert.match(license, /Apache License/);
+  assert.match(license, /Version 2\.0, January 2004/);
+  assert.match(license, /Copyright 2026 Andrés Mauricio Pájaro Solano \(AndiBird\)/);
+  assert.doesNotMatch(license, /noncommercial|COMMERCIAL\.md|SEE LICENSE/i);
+  assert.match(notice, /Copyright 2026 Andrés Mauricio Pájaro Solano \(AndiBird\)/);
+  assert.doesNotMatch(notice, /noncommercial|no comercial|COMMERCIAL\.md|commission|comisión/i);
+  await assert.rejects(file('COMMERCIAL.md'), { code: 'ENOENT' });
   for (const path of ['SKILL.md','SKILL.es.md']) {
     const version = (await file(path)).match(/^  version: "([^"]+)"/m)?.[1];
     assert.equal(plugin.version, version, path);
