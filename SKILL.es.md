@@ -1,7 +1,7 @@
 ---
 name: job-search-relay
 description: Empieza a buscar trabajo al recibir el enlace. Pregunta lo mínimo, elige portales, inicia sesión con permiso y pide autorización antes de crear cada cuenta. Verifica vacantes, adapta el CV, evita duplicados y prepara entrevistas. Las postulaciones requieren autorización aparte.
-license: Job Search Relay 1.0. Personal noncommercial use with attribution. Commercial use requires a signed agreement and commission. See LICENSE.
+license: Apache-2.0
 metadata:
   author: "Andrés Mauricio Pájaro Solano (@AndiBird)"
   version: "1.4.0"

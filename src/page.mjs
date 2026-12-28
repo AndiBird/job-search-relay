@@ -7,7 +7,7 @@ const words = {
   unknown:['Aceptar salario sin publicar','Allow undisclosed pay'], guard:['Excluir guardias obligatorias','Exclude mandatory on-call work'],
   tip:['Prueba con USD 2.600','Try USD 2,600'], tipbody:['La banda de Lumen Sur cruza ese mínimo. Tu agente tendrá que confirmar el salario antes de avanzar.','The range at Lumen Sur crosses that threshold. Your assistant will need to confirm pay first.'],
   decisions:['Decisiones del agente','Assistant decisions'], total:['5 vacantes únicas','5 distinct jobs'], creator:['Creado por','Created by'],
-  footer:['Uso personal gratuito · Cero envíos','Free for personal use · No applications sent'],
+  footer:['Apache-2.0 · Cero envíos','Apache-2.0 · No applications sent'],
   shortlist:['Priorizar','Shortlist'], review:['Verificar','Check'], skip:['Descartar','Skip'], risk:['Riesgo','Risk'],
   hold:['No reenviar','Do not retry'], duplicate:['Duplicada','Duplicate'],
   title:['Empieza con tu asistente','Start with your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.es.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],

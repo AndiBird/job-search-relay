@@ -1,7 +1,7 @@
 ---
 name: job-search-relay
 description: Start a job search from a shared link. Ask only for missing essentials, choose job sites, sign in with permission and ask before creating each account. Verify openings, tailor résumés, prevent duplicates and prepare for interviews. Applications require separate approval.
-license: Job Search Relay 1.0. Personal noncommercial use with attribution. Commercial use requires a signed agreement and commission. See LICENSE.
+license: Apache-2.0
 metadata:
   author: "Andrés Mauricio Pájaro Solano (@AndiBird)"
   version: "1.4.0"

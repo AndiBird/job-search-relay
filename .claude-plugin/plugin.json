@@ -7,11 +7,12 @@
   },
   "homepage": "https://andibird.github.io/job-search-relay/",
   "repository": "https://github.com/AndiBird/job-search-relay",
+  "license": "Apache-2.0",
   "keywords": [
     "job-search",
     "agent-skills",
     "privacy",
     "resume",
-    "source-available"
+    "open-source"
   ]
 }

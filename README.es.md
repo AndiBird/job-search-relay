@@ -10,7 +10,7 @@ Descubre qué encontró cada agente, por qué descartó una oferta y cómo va ca
 
 **[Empieza en el chat, sin instalar nada](#1-empieza-en-el-chat-sin-instalar-nada)** · [Mira la demo](#2-mira-la-demo) · [Panel local opcional](#3-panel-local-opcional) · [Cuéntame cómo te fue](https://github.com/AndiBird/job-search-relay/issues/new?template=beta.yml) · [Cambios por versión](CHANGELOG.md)
 
-Creado por **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Uso personal gratuito con atribución. Tu sueldo es tuyo.
+Creado por **[Andrés Mauricio Pájaro Solano · @AndiBird](https://github.com/AndiBird)**. Licencia [Apache-2.0](LICENSE).
 
 ## Empieza aquí
 
@@ -99,7 +99,7 @@ Prueba una tarea y [cuéntame en qué paso te atascaste](https://github.com/Andi
 
 ### Instalación en un agente compatible
 
-Pegar el enlace del repositorio en el chat no instala nada. Estos comandos son solo para quien quiera instalar la guía en un agente compatible. Job Search Relay es gratis para uso personal y source-available, con [licencia no comercial propia](LICENSE). Conserva [LICENSE](LICENSE) y [NOTICE](NOTICE) en cualquier copia instalada.
+Pegar el enlace del repositorio en el chat no instala nada. Estos comandos son solo para quien quiera instalar la guía en un agente compatible. Job Search Relay es código abierto bajo la [licencia Apache 2.0](LICENSE). Conserva [LICENSE](LICENSE) y [NOTICE](NOTICE) en cualquier copia instalada.
 
 **CLI de skills.** Copia el repositorio, incluidos `SKILL.md`, `SKILL.es.md`, `LICENSE` y `NOTICE`.
 
@@ -119,6 +119,6 @@ openclaw skills install git:AndiBird/job-search-relay@main
 
 Después de instalar, comprueba que la copia siga incluyendo [LICENSE](LICENSE) y [NOTICE](NOTICE). Si no los incluye, conserva ambos archivos de este repositorio junto a la guía instalada.
 
-## Autoría y uso comercial
+## Licencia
 
-Código disponible con [licencia no comercial propia](LICENSE). Conserva el [crédito y los avisos](NOTICE) e identifica las modificaciones. La explotación comercial exige autorización previa firmada del creador y el pago de una comisión acordada. Los ingresos del empleo que encuentres están exentos. [Solicita permiso comercial](COMMERCIAL.md).
+Este proyecto es código abierto bajo la [licencia Apache 2.0](LICENSE). Conserva [NOTICE](NOTICE) en las copias e identifica las modificaciones.
