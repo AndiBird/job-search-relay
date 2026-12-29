@@ -10,7 +10,7 @@ You can start by sending the repository link alone. Use these prompts to be more
 
 ## Try the demo
 
-> Explain the six fictional decisions in section 2 without using my data, visiting job sites or sending anything.
+> Explain the fictional decisions in section 2 without using my data, visiting job sites or sending anything.
 
 ## Find the right job title
 

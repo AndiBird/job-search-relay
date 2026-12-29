@@ -32,7 +32,7 @@ Tu asistente te preguntará qué trabajo buscas y desde dónde puedes trabajar, 
 
 **Una autorización para iniciar sesión puede cubrir toda la búsqueda.** El agente puede elegir portales y entrar con tus cuentas dentro de los límites que fijes. Para cada cuenta nueva te explicará la oportunidad, los datos requeridos y la visibilidad. Mientras espera tu aprobación seguirá buscando en otras fuentes. Introduce contraseñas y códigos de verificación solo en el sitio oficial. Postularte requiere permiso aparte.
 
-[Más mensajes para tu asistente](docs/conversaciones.md) · [Prueba los seis avisos ficticios](SKILL.es.md#2-demostración-solo-a-petición)
+[Más mensajes para tu asistente](docs/conversaciones.md) · [Prueba los avisos ficticios](SKILL.es.md#2-demostración-solo-a-petición)
 
 **Dos decisiones que verás en la demo del panel**
 

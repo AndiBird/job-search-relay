@@ -16,7 +16,7 @@ const words = {
   copy:['Copiar mensaje','Copy message'],copied:['Mensaje copiado','Copied'],manual:['Texto seleccionado. Usa Copiar en tu dispositivo.','Text selected. Use Copy on your device.'],close:['Cerrar','Close'],
   board:['Otra bolsa','Other board'], unsaid:['Salario sin publicar','Pay not listed'],
   more:['Próximo paso','Next step'], month:['al mes','per month'],
-  demos:['Haz la demostración con los seis avisos ficticios. Explica tus decisiones sin usar mis datos ni abrir portales.','Run the six fictional listings. Explain your decisions without using my data or visiting job sites.'],
+  demos:['Haz la demostración con los avisos ficticios. Explica tus decisiones sin usar mis datos ni abrir portales.','Run the fictional listings. Explain your decisions without using my data or visiting job sites.'],
   research:['Encuéntrame trabajo. Pregunta solo lo necesario y empieza a buscar de inmediato. Pídeme permiso una vez para iniciar sesión con mis cuentas existentes y consúltame antes de crear cada cuenta. Tráeme hasta tres vacantes verificadas.', "Find me a job. Ask only what's needed and start searching right away. Ask once for permission to sign in with my existing accounts and ask me before creating each account. Send me up to three verified openings."],
   prepare:['Ayúdame a comparar una oferta con mi CV en privado. Dime qué requisitos puedo demostrar y prepara los cambios para mi revisión. No inventes experiencia.','Compare an opening with my résumé privately. Show evidence and prepare edits for review. Never invent experience.'],
   prefix:['Lee https://github.com/AndiBird/job-search-relay/blob/main/SKILL.es.md','Read https://github.com/AndiBird/job-search-relay/blob/main/SKILL.md'],
