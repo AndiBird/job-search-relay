@@ -95,6 +95,8 @@ Para `delegated` usa un mandato privado similar al siguiente, con alcance y refe
 }
 ```
 
+Los cambios de criterios se controlan aparte con `criteria_updated_at`: `reserve()` rechaza el mandato si los criterios cambiaron, aunque todavía no haya vencido. El vencimiento (`expires_at`) obliga a revisar el mandato cada cierto tiempo, y el límite diario por agente (`max_per_day`) acota cuánto puede salir mal en un día. Como punto de partida, una sugerencia es un vencimiento de una semana y un límite de entre 1 y 3 postulaciones al día, y ampliarlos solo después de revisar lo que el agente envió. Es solo una sugerencia: el código no la exige ni la usa como valor por defecto.
+
 En `schedules/<id>.json`, `agent` coincide con `owner_agent`. Usa una zona IANA y rutinas con días ISO 1 a 7 de lunes a domingo, extremos de fecha inclusivos y `through: null` si no hay fin. `routines: []` indica trabajo bajo demanda. Una rutina real se configura aparte en el agente.
 
 ```json

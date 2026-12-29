@@ -95,6 +95,8 @@ For `delegated` mode, use a private mandate specifying scope, a reference to act
 }
 ```
 
+Criteria changes are checked separately through `criteria_updated_at`: `reserve()` rejects the mandate if the criteria changed, even if it has not expired yet. The expiry (`expires_at`) forces a periodic review of the mandate, and the daily per-agent cap (`max_per_day`) limits how much can go wrong in one day. As a starting point, a suggestion is an expiry of one week and a cap of 1 to 3 applications per day, widening them only after reviewing what the agent sent. This is only a suggestion: the code does not enforce it or use it as a default.
+
 In `schedules/<id>.json` match `agent` to `owner_agent`. Use an IANA zone, ISO weekdays 1–7 from Monday to Sunday, inclusive dates and `through: null` for no end date. An empty `routines: []` means on demand. Configure real schedules separately in the agent.
 
 ```json
