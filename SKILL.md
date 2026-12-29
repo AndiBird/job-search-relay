@@ -55,7 +55,7 @@ This fictional candidate wants remote data or product analytics work from Peru, 
 | Lumen Sur · L-41 | USD 2,400–2,800 and weekly mentoring | Shortlist. Show the evidence and draft only on request. |
 | Lumen Sur on another board | Same L-41 identifier | Merge with the first listing. |
 | Cumbre Datos · C-08 | Same company, role and location as C-17; USD 2,400–2,800 gross monthly base | Shortlist. Show the evidence and draft only on request. |
-| Cumbre Datos · C-17 | Nearly identical description to C-08; distinct ATS ID; same company, role and location | Review. Verify the openings are distinct before treating them as duplicates. |
+| Cumbre Datos · C-17 | Nearly identical description to C-08; distinct ATS ID; same company, role and location | Review. Check whether these are separate openings before treating them as duplicates. |
 | Río Nube · R-12 | No salary listed | Check before suggesting submission. |
 | Sierra Alba · A-19 | USD 1,800–2,400 gross monthly base | Review. The range crosses the USD 2,000 minimum. |
 | Puerto Lino · N-33 | USD 2,500–2,900; the listing does not say whether this is base pay or total compensation | Review. Confirm whether the amount is base pay or total compensation. |
@@ -63,7 +63,7 @@ This fictional candidate wants remote data or product analytics work from Peru, 
 | Marea Azul · M-05 | No response after clicking Submit | Check for a receipt. Block a repeat submission. |
 | Papel Norte · P-61 | Requests payment before an interview | Stop and flag the risk. |
 
-> I would shortlist Lumen Sur and Cumbre Datos C-08. Lumen Sur clears your minimum, accepts candidates in Peru and needs SQL and dashboard skills. It appears twice under L-41, so I would merge those copies. C-17 has a nearly identical description and a distinct ATS ID, so I would keep it for review and verify the openings are distinct before treating them as duplicates. I would keep Sierra Alba for review because USD 1,800–2,400 crosses your USD 2,000 minimum, and Puerto Lino for review because the listing does not say whether the amount is base pay or total compensation. I would check pay at Río Nube and look for a receipt from Marea Azul. I would skip the mandatory on-call role and flag the payment request. This was a simulation. No applications were sent.
+> I would shortlist Lumen Sur and Cumbre Datos C-08. Lumen Sur clears your minimum, accepts candidates in Peru and needs SQL and dashboard skills. It appears twice under L-41, so I would merge those copies. C-17 has a nearly identical description and a distinct ATS ID, so I would keep it for review and check whether these are separate openings before treating them as duplicates. I would keep Sierra Alba for review because USD 1,800–2,400 crosses your USD 2,000 minimum, and Puerto Lino for review because the listing does not say whether the amount is base pay or total compensation. I would check pay at Río Nube and look for a receipt from Marea Azul. I would skip the mandatory on-call role and flag the payment request. This was a simulation. No applications were sent.
 
 ## 3. Scope and privacy
 

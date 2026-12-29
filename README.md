@@ -32,7 +32,7 @@ Your assistant will ask what work you are looking for and where you can work, th
 
 **One sign-in decision can cover the search.** Your assistant can choose sites and sign in within the limits you set. For each new account it will explain the opportunity, required data and visibility, then wait for your approval while checking other sources. Enter passwords and verification codes only on the official site. Applications require separate permission.
 
-[More prompts for your assistant](docs/conversaciones.en.md) · [Try the six fictional listings](SKILL.md#2-demo-only-on-request)
+[More prompts for your assistant](docs/conversaciones.en.md) · [Try the fictional listings](SKILL.md#2-demo-only-on-request)
 
 **Two decisions from the dashboard demo**
 

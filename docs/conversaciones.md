@@ -10,7 +10,7 @@ Puedes empezar con solo enviar el enlace del repositorio. Estos mensajes sirven 
 
 ## Para probar la demo
 
-> Explícame las seis decisiones ficticias de la sección 2 sin usar mis datos, abrir portales ni enviar nada.
+> Explícame las decisiones ficticias de la sección 2 sin usar mis datos, abrir portales ni enviar nada.
 
 ## Si todavía no sabes cómo se llama el cargo
 
