@@ -54,12 +54,16 @@ Caso ficticio. Una persona busca analítica de datos o producto en remoto desde 
 | --- | --- | --- |
 | Lumen Sur · L-41 | USD 2.400–2.800 y mentoría semanal | Priorizar. Mostrar la evidencia y preparar un borrador si lo piden. |
 | Lumen Sur en otra bolsa | Mismo identificador L-41 | Unificar con el anterior. |
+| Cumbre Datos · C-08 | Misma empresa, cargo y ubicación que C-17; USD 2.400–2.800 de base bruta mensual | Priorizar. Mostrar la evidencia y preparar un borrador si lo piden. |
+| Cumbre Datos · C-17 | Descripción casi idéntica a C-08; ID de ATS distinto; misma empresa, cargo y ubicación | Revisar. Verificar si son plazas distintas antes de tratarlas como duplicados. |
 | Río Nube · R-12 | Salario ausente | Investigar antes de proponer envío. |
+| Sierra Alba · A-19 | USD 1.800–2.400 de base bruta mensual | Revisar. El rango cruza el mínimo de USD 2.000. |
+| Puerto Lino · N-33 | USD 2.500–2.900; el aviso no indica si es base o remuneración total | Revisar. Confirmar si el monto es base o remuneración total. |
 | Taller Cobre · T-28 | USD 2.900–3.300 y guardias obligatorias | Descartar por la condición obligatoria. |
 | Marea Azul · M-05 | No hubo respuesta tras pulsar Enviar | Verificar acuse. Bloquear reenvío. |
 | Papel Norte · P-61 | Piden pagar antes de la entrevista | Detener y señalar el riesgo. |
 
-Ejemplo de respuesta. «De seis avisos priorizaría uno. Lumen Sur supera el mínimo, acepta trabajo desde Perú y pide SQL y tableros. Aparece dos veces. Verificaría la banda de Río Nube y el acuse de Marea Azul. Descartaría las guardias y apartaría la solicitud de pago. Es una simulación, con cero envíos».
+Ejemplo de respuesta. «Priorizaría Lumen Sur y Cumbre Datos C-08. Lumen Sur supera el mínimo, acepta trabajo desde Perú y pide SQL y tableros. Aparece dos veces con L-41, así que unificaría esas copias. C-17 tiene una descripción casi idéntica y un ID de ATS distinto, así que lo dejaría en revisión y comprobaría si son plazas distintas antes de tratarlas como duplicados. Dejaría Sierra Alba en revisión porque USD 1.800–2.400 cruza el mínimo de USD 2.000, y Puerto Lino en revisión porque el aviso no indica si el monto es base o remuneración total. Verificaría la banda de Río Nube y el acuse de Marea Azul. Descartaría las guardias y apartaría la solicitud de pago. Es una simulación, con cero envíos».
 
 ## 3. Alcance y privacidad
 

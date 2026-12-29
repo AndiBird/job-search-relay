@@ -4,6 +4,7 @@
 
 Changes merged after 1.4.0 on 2026-12-26. No version tag yet.
 
+- The fictional example in `SKILL.md` and `SKILL.es.md` now shows a posted range that crosses the minimum kept for review, a listed amount with an unclear base-versus-total basis kept for review, and two openings with nearly identical descriptions and distinct ATS IDs checked before they are treated as duplicates.
 - A new ledger in `draft` shows that the search has not started. A `paused` ledger still shows **Search paused**. Empty views explain the next step. A filter or search with no matches still shows **No records in this view.** The demo startup banner points to the ledger guide. The offline demo subtitle describes trying the filters and starting a real search.
 - The fictional demo is available at https://andibird.github.io/job-search-relay/. `.github/workflows/pages.yml` publishes it from `main`. The English and Spanish project page and dashboard guides follow the same first-run path.
 - Claude Code can load this repository as a plugin from `.claude-plugin/plugin.json`. Root `SKILL.md` remains the single skill source. Compatible-agent notes document `npx skills add AndiBird/job-search-relay` and `openclaw skills install git:AndiBird/job-search-relay@main`. Hermes Agent uses the raw Markdown URL of `SKILL.md` or `SKILL.es.md` and installs that single file. Keep `LICENSE` and `NOTICE` if you distribute copies.
@@ -14,6 +15,7 @@ Changes merged after 1.4.0 on 2026-12-26. No version tag yet.
 
 Cambios incorporados después de 1.4.0 el 26 de diciembre de 2026. Aún no hay etiqueta de versión.
 
+- El ejemplo ficticio de `SKILL.md` y `SKILL.es.md` ahora muestra un rango publicado que cruza el mínimo y queda en revisión, un monto sin aclarar si es base o remuneración total que queda en revisión, y dos vacantes con descripciones casi idénticas e IDs de ATS distintos que se comprueban antes de tratarlas como duplicados.
 - Un registro nuevo en `draft` indica que la búsqueda aún no empieza. Un registro en `paused` sigue mostrando **Búsqueda en pausa**. Las vistas vacías explican el siguiente paso. Un filtro o búsqueda sin coincidencias sigue mostrando **Sin registros para esta vista.** El aviso de arranque de la demo apunta a la guía del registro. El subtítulo de la demo sin conexión describe la prueba de filtros y el inicio de una búsqueda real.
 - La demo ficticia está en https://andibird.github.io/job-search-relay/. `.github/workflows/pages.yml` la publica desde `main`. La portada y las guías del panel en inglés y español siguen el mismo primer recorrido.
 - Claude Code puede cargar este repositorio como plugin desde `.claude-plugin/plugin.json`. `SKILL.md` en la raíz sigue siendo la única fuente de la guía. Las notas de instalación documentan `npx skills add AndiBird/job-search-relay` y `openclaw skills install git:AndiBird/job-search-relay@main`. Hermes Agent usa la URL raw en Markdown de `SKILL.md` o `SKILL.es.md` e instala ese único archivo. Conserva `LICENSE` y `NOTICE` si distribuyes copias.
