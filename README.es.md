@@ -62,7 +62,7 @@ Para que tu asistente lo prepare, dile: «Quiero el panel privado». La [guía d
 **Prueba el panel** con [Node.js](https://nodejs.org/) 22 o posterior y Git. Estos comandos inician una simulación de 24 segundos con datos ficticios.
 
 ```sh
-git clone --branch v1.5.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open

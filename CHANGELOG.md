@@ -2,7 +2,7 @@
 
 ## 1.5.0 · 2026-12-30
 
-This release packages the changes merged after 1.4.0. It is the first tagged release under Apache-2.0, so install commands now point to `v1.5.0`. The `v1.4.0` tag keeps its original license and is not retagged.
+This release packages the changes merged after 1.4.0. It is the first tagged release under Apache-2.0, and install commands now clone the default branch, which carries it. The `v1.4.0` tag keeps its original license and is not retagged.
 
 - The fictional example in `SKILL.md` and `SKILL.es.md` now shows a posted range that crosses the minimum kept for review, a listed amount with an unclear base-versus-total basis kept for review, and two openings with nearly identical descriptions and distinct ATS IDs checked before they are treated as duplicates. README links and demo prompts no longer give a fixed count for that example.
 - A new ledger in `draft` shows that the search has not started. A `paused` ledger still shows **Search paused**. Empty views explain the next step. A filter or search with no matches still shows **No records in this view.** The demo startup banner points to the ledger guide. The offline demo subtitle describes trying the filters and starting a real search.
@@ -15,7 +15,7 @@ This release packages the changes merged after 1.4.0. It is the first tagged rel
 
 ### Español
 
-Esta versión reúne los cambios incorporados después de 1.4.0. Es la primera versión etiquetada con Apache-2.0, así que los comandos de instalación ahora apuntan a `v1.5.0`. La etiqueta `v1.4.0` conserva su licencia original y no se vuelve a etiquetar.
+Esta versión reúne los cambios incorporados después de 1.4.0. Es la primera versión etiquetada con Apache-2.0, y los comandos de instalación ahora clonan la rama principal, que la incluye. La etiqueta `v1.4.0` conserva su licencia original y no se vuelve a etiquetar.
 
 - El ejemplo ficticio de `SKILL.md` y `SKILL.es.md` ahora muestra un rango publicado que cruza el mínimo y queda en revisión, un monto sin aclarar si es base o remuneración total que queda en revisión, y dos vacantes con descripciones casi idénticas e IDs de ATS distintos que se comprueban antes de tratarlas como duplicados. Los enlaces de la portada y los mensajes de la demo ya no fijan un número para ese ejemplo.
 - Un registro nuevo en `draft` indica que la búsqueda aún no empieza. Un registro en `paused` sigue mostrando **Búsqueda en pausa**. Las vistas vacías explican el siguiente paso. Un filtro o búsqueda sin coincidencias sigue mostrando **Sin registros para esta vista.** El aviso de arranque de la demo apunta a la guía del registro. El subtítulo de la demo sin conexión describe la prueba de filtros y el inicio de una búsqueda real.
