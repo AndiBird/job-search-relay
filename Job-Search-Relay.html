@@ -28,9 +28,10 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0;display:block}.
 .shortlist{background:var(--mint);color:#036448}.review{color:#875300;background:#fcf1d6}.risk{color:#a03629;background:#ffebe5}.hold{background:#e9eafa;color:#51428a}
 .symbol{font-size:20px;color:var(--sub);width:16px;text-align:center}.row[aria-expanded=true]{padding-bottom:10px;background:#f5fbf6}.explain{padding:0 56px 18px 78px;font-size:14px;color:#36584e;background:#f5fbf6}.explain p+p{margin-top:7px}.explain b{color:#134c3f}
 footer{font-size:12px;color:var(--sub);padding:26px 0 30px}footer strong{color:var(--ink)}
-dialog{margin:auto;border:1px solid var(--line);width:min(92vw,540px);border-radius:21px;padding:28px;color:var(--ink);box-shadow:0 20px 65px #152f2930}dialog::backdrop{background:#0b282777}dialog h2{font-size:24px}#close{font-size:25px;line-height:1;width:32px;height:32px;background:var(--paper);border-radius:50%}dialog p,dialog label{font-size:14px;display:block;margin:14px 0;color:var(--sub)}dialog select,dialog textarea{display:block;width:100%;border-radius:9px;background:var(--paper);border:1px solid #bacdc3;margin:6px 0;padding:12px;font-size:15px;color:var(--ink)}dialog textarea{height:198px;resize:vertical}dialog .action{width:100%}#copied{display:block;text-align:center;font-size:13px;color:var(--accent);margin-top:6px}
+dialog{margin:auto;border:1px solid var(--line);width:min(92vw,540px);border-radius:21px;padding:28px;color:var(--ink);box-shadow:0 20px 65px #152f2930}dialog::backdrop{background:#0b282777}dialog h2{font-size:24px}#close{font-size:25px;line-height:1;width:32px;height:32px;background:var(--paper);border-radius:50%}dialog p,dialog label{font-size:14px;display:block;margin:14px 0;color:var(--sub)}dialog select,dialog textarea{display:block;width:100%;border-radius:9px;background:var(--paper);border:1px solid #bacdc3;margin:6px 0;padding:12px;font-size:15px;color:var(--ink)}dialog textarea{height:clamp(110px,24vh,198px);resize:vertical}a{color:var(--accent);font-weight:600;text-underline-offset:3px}dialog .links{margin:-6px 0 14px}dialog .action{width:100%}#copied{display:block;text-align:center;font-size:13px;color:var(--accent);margin-top:6px}
 @media(max-width:900px){main{grid-template-columns:238px minmax(0,1fr);gap:16px}.pad,.top{padding:17px}.row{padding:14px;gap:10px}.explain{padding:0 22px 14px 66px}.summary small{font-size:12px}.identifier{display:none}.brand{font-size:18px}}
-@media(max-width:730px){main{grid-template-columns:1fr}.wrap{width:92%}nav .wrap{min-height:65px}.brand{gap:8px;font-size:16px}.mark{width:31px;height:31px;border-radius:9px}.mark svg{width:22px}.flex{gap:9px}.langs button{height:28px;width:31px}.action{padding:10px;gap:6px;font-size:13px}#start svg{display:none}.hero{padding:24px 0 19px}.hero p{font-size:14px}h1{letter-spacing:-1.5px;font-size:39px;margin:10px 0}.section{padding:13px 0}.profile{margin:5px 0 12px}.note{display:none}.switch+.switch{margin-top:9px}.section output{font-size:23px}.row{display:grid;grid-template-columns:38px 1fr 18px;gap:4px 9px}.initials{height:36px;width:36px}.summary strong{font-size:15px}.status{grid-column:2;justify-self:start;font-size:11px;padding:3px 8px}.symbol{grid-column:3;grid-row:1/3}.identifier{display:inline}.explain{padding:0 16px 14px 61px}.top small{font-size:11px}.top h2,h2{font-size:17px}footer{flex-wrap:wrap;gap:5px}dialog{padding:18px}}
+@media(max-width:730px){main{grid-template-columns:1fr}.wrap{width:92%}nav .wrap{min-height:65px}.brand{gap:8px;font-size:16px}.mark{width:31px;height:31px;border-radius:9px}.mark svg{width:22px}.flex{gap:9px}.langs button{height:28px;width:31px}.action{padding:10px;gap:6px;font-size:13px}#start svg{display:none}.hero{padding:24px 0 19px}.hero p{font-size:14px}h1{letter-spacing:-1.5px;font-size:39px;margin:10px 0}.section{padding:13px 0}.profile{margin:5px 0 12px}.note{padding:11px 17px;font-size:12px}.note b{display:inline;margin:0 6px 0 0}.list{order:-1}.switch{min-height:44px}.switch+.switch{margin-top:4px}input[type=range]{height:32px}#reset{min-height:24px;padding:4px 0}.section output{font-size:23px}.row{display:grid;grid-template-columns:38px 1fr 18px;gap:4px 9px}.initials{height:36px;width:36px}.summary strong{font-size:15px}.status{grid-column:2;justify-self:start;font-size:11px;padding:3px 8px}.symbol{grid-column:3;grid-row:1/3}.identifier{display:inline}.explain{padding:0 16px 14px 61px}.top small{font-size:11px}.top h2,h2{font-size:17px}footer{flex-wrap:wrap;gap:5px}dialog{padding:18px}}
+@media(max-height:640px){dialog{padding:14px}dialog p,dialog label{margin:8px 0}dialog .links{margin:-2px 0 8px}}
 @media(max-width:420px){.brand{font-size:15px}.langs button{width:25px}.action{font-size:12px}nav .wrap,nav .flex{gap:5px}.top h2{font-size:16px}}
 .langs button{width:auto;min-height:34px;padding:0 12px;font-family:inherit;font-size:14px}
 @media(max-width:560px){nav .wrap{flex-wrap:wrap;padding:10px 0;row-gap:9px}nav .flex{width:100%;justify-content:space-between}.langs button{font-size:13px}}
@@ -54,10 +55,11 @@ dialog{margin:auto;border:1px solid var(--line);width:min(92vw,540px);border-rad
 <div class="note"><b data-t="tip"></b><span data-t="tipbody"></span></div></aside>
 <section class="list"><div class="top flex"><h2 data-t="decisions"></h2><small data-t="total"></small></div><div id="rows"></div></section>
 </main>
-<footer><span><span data-t="creator"></span> <strong>Andrés Mauricio Pájaro Solano</strong> · @AndiBird</span><span data-t="footer"></span></footer>
+<footer><span><span data-t="creator"></span> <strong>Andrés Mauricio Pájaro Solano</strong> · @AndiBird</span><span><a id="repo-link" data-t="repo" href="https://github.com/AndiBird/job-search-relay" target="_blank" rel="noopener"></a> · <span data-t="footer"></span></span></footer>
 </div>
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="flex"><h2 id="dialog-title" data-t="title"></h2><button id="close">×</button></div>
 <p data-t="intro"></p>
+<p class="links"><a id="skill-link" data-t="skillfile" href="https://github.com/AndiBird/job-search-relay/blob/main/SKILL.md" target="_blank" rel="noopener"></a></p>
 <label><span data-t="mode"></span><select id="mode"><option value="research" data-t="find"></option><option value="demos" data-t="demo"></option><option value="prepare" data-t="draft"></option></select></label>
 <label><span data-t="prompt"></span><textarea id="prompt" readonly></textarea></label>
 <button class="action" id="copy" data-t="copy"></button><span id="copied" role="status"></span></dialog>
@@ -281,7 +283,7 @@ const previous = [{
 
 const el = id => document.getElementById(id);
 const words = {
-  start:['Empezar','Start'], sample:['Demo sin conexión · Datos ficticios','Offline demo · Fictional data'],
+  start:['Empezar','Start'], sample:['Demo · Datos ficticios','Demo · Sample data'],
   lead:['Seis avisos.','Six listings.'], sub:['Prueba los filtros con datos ficticios. Cuando quieras buscar de verdad, pulsa Empezar y copia el mensaje en tu asistente.','Try the filters with fictional data. When you want a real search, select Start and copy the message into your assistant.'],
   rules:['Criterios','Criteria'], reset:['Restablecer','Reset'], profile:['Analítica de datos o producto. Trabajo remoto desde Perú. Experiencia en SQL y tableros.','Data or product analytics. Remote from Peru. Experience with SQL and dashboards.'],
   floor:['Base bruta mínima al mes','Minimum monthly base, gross'],
@@ -291,7 +293,8 @@ const words = {
   footer:['Apache-2.0 · Cero envíos','Apache-2.0 · No applications sent'],
   shortlist:['Priorizar','Shortlist'], review:['Verificar','Check'], skip:['Descartar','Skip'], risk:['Riesgo','Risk'],
   hold:['No reenviar','Do not retry'], duplicate:['Duplicada','Duplicate'],
-  title:['Empieza con tu asistente','Start with your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.es.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],
+  title:['Empieza con tu asistente','Start with your assistant'], intro:['Copia el mensaje en tu chat habitual. Para buscar vacantes, tu asistente debe poder abrir enlaces y navegar; si no, podrás pegarle ofertas para que las analice. Si no puede leer el enlace, adjunta el archivo SKILL.es.md. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. To search for openings, your assistant must be able to open links and browse; otherwise you can paste listings for it to analyze. If it cannot read the link, attach SKILL.md. Sample criteria stay in this demo.'],
+  skillfile:['Abrir SKILL.es.md','Open SKILL.md'], repo:['Repositorio en GitHub','Repository on GitHub'],
   mode:['Objetivo inicial','First goal'], demo:['Probar seis avisos ficticios','Try six fictional listings'],
   find:['Encontrar oportunidades','Find opportunities'],draft:['Preparar mi candidatura','Prepare my application'],prompt:['Mensaje para tu agente','Message for your assistant'],
   copy:['Copiar mensaje','Copy message'],copied:['Mensaje copiado','Copied'],manual:['Texto seleccionado. Usa Copiar en tu dispositivo.','Text selected. Use Copy on your device.'],close:['Cerrar','Close'],
@@ -393,6 +396,7 @@ function language(n) {
   document.querySelectorAll('[data-t]').forEach(node=>{node.textContent=t(node.dataset.t);});
   for (const id of ['es','en']) el(id).setAttribute('aria-pressed',String(id===document.documentElement.lang));
   el('close').setAttribute('aria-label',t('close'));
+  el('skill-link').href = 'https://github.com/AndiBird/job-search-relay/blob/main/' + pick('SKILL.es.md','SKILL.md');
   promptText();
   render();
 }

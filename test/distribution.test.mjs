@@ -253,3 +253,11 @@ test(doc+' has an executable example and the cutoff changes the decision', async
     }
   } finally { await rm(root,{recursive:true,force:true}); }
 });
+
+test('published demo does not call itself offline and links to the repository and guide', async () => {
+  const html = await file('Job-Search-Relay.html');
+  assert.doesNotMatch(html, /Demo sin conexión · Datos ficticios|Offline demo · Fictional data/);
+  assert.match(html, /id="repo-link"[^>]*href="https:\/\/github\.com\/AndiBird\/job-search-relay"/);
+  assert.match(html, /id="skill-link"[^>]*href="https:\/\/github\.com\/AndiBird\/job-search-relay\/blob\/main\/SKILL\.md"/);
+  assert.doesNotMatch(html, /\.note\{display:none\}/);
+});

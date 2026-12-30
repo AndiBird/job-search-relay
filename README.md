@@ -28,7 +28,7 @@ ask me before creating each account. Send me up to three verified openings.
 Do not submit applications, contact anyone or publish data.
 ```
 
-Your assistant will ask what work you are looking for and where you can work, then send you up to three verified openings. If it cannot open links, attach [SKILL.md](SKILL.md) or paste its contents. You can use Dots, Grok Bot, Muse AI or another assistant. Site access depends on your tools, permissions and the site's rules. There is no official integration with those providers.
+Your assistant will ask what work you are looking for and where you can work, then send you up to three verified openings. To search for openings, your assistant needs to open links and browse the web. If it can only read text, you can paste listings for it to analyze, but it will not search for you. If it cannot open links, attach [SKILL.md](SKILL.md) or paste its contents. You can use Dots, Grok Bot, Muse AI or another assistant. Site access depends on your tools, permissions and the site's rules. There is no official integration with those providers.
 
 **One sign-in decision can cover the search.** Your assistant can choose sites and sign in within the limits you set. For each new account it will explain the opportunity, required data and visibility, then wait for your approval while checking other sources. Enter passwords and verification codes only on the official site. Applications require separate permission.
 
@@ -47,7 +47,7 @@ These dashboard examples are fictional.
 
 Open the [interactive demo](https://andibird.github.io/job-search-relay/). It runs in the browser and uses only sample data. Raise the monthly minimum from USD 2,000 to USD 2,600. Lumen Sur now needs a salary check. Select **Start** to copy a prompt for your assistant.
 
-To use the demo offline, [download Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html), then open the saved file from your downloads folder, for example with a double click. If the browser shows the page source instead of the demo, save the file and open that saved copy. The offline file works without a network connection.
+On a phone, use the interactive demo above. To use the demo offline on a computer, [download Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html), then open the saved file from your downloads folder, for example with a double click. If the browser shows the page source instead of the demo, save the file and open that saved copy. The offline file works without a network connection.
 
 ### 3. Optional local dashboard
 
@@ -57,7 +57,7 @@ To have your assistant prepare it, ask: “I want the private dashboard.” The 
 
 ## Follow the search in English or Spanish
 
-[![Job Search Relay v1.2 on a local computer. Vera is looking for remote jobs, Atlas is available and one application reached an interview. All data is fictional.](docs/panel.en.webp)](docs/panel.en.md)
+[![Job Search Relay dashboard on a local computer. Vera is looking for remote jobs, Atlas is available and one application reached an interview. All data is fictional.](docs/panel.en.webp)](docs/panel.en.md)
 
 **Try the dashboard** with [Node.js](https://nodejs.org/) 22 or later and Git. This starts a 24-second simulation with fictional data.
 
