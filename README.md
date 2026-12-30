@@ -62,7 +62,7 @@ To have your assistant prepare it, ask: “I want the private dashboard.” The 
 **Try the dashboard** with [Node.js](https://nodejs.org/) 22 or later and Git. This starts a 24-second simulation with fictional data.
 
 ```sh
-git clone --branch v1.4.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.5.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
@@ -113,7 +113,7 @@ npx skills add AndiBird/job-search-relay
 openclaw skills install git:AndiBird/job-search-relay@main
 ```
 
-**Hermes Agent.** Pass the raw Markdown URL of `SKILL.md` to Hermes: [https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.md](https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.md). Hermes installs only `SKILL.md` as a single file. It does not copy `LICENSE`, `NOTICE`, or `SKILL.es.md`. Keep the attribution header, and keep [LICENSE](LICENSE) and [NOTICE](NOTICE) from this repository if you distribute copies.
+**Hermes Agent.** Pass the raw Markdown URL of `SKILL.md` to Hermes: [https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.md](https://raw.githubusercontent.com/AndiBird/job-search-relay/main/SKILL.md). Hermes installs only `SKILL.md` as a single file. It does not copy `LICENSE`, `NOTICE`, or `SKILL.es.md`. Keep the attribution header, and keep [LICENSE](LICENSE) and [NOTICE](NOTICE) from this repository if you distribute copies. Hermes Agent 0.19.0 currently rejects this URL in its install scan. Until that changes, start in chat with no install, or use `npx skills` or OpenClaw above.
 
 **Claude Code.** The repository includes a plugin manifest, [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), and keeps `SKILL.md` at the root as the single skill source, next to `SKILL.es.md`, `LICENSE` and `NOTICE`. There is no separate `skills/` folder.
 

@@ -1,5 +1,17 @@
 # Private changelog · Historial privado
 
+## 1.5.0 · 2026-12-30
+
+- Application `history` events may include an optional `actor`. Records without it stay valid. No migration, new permissions or schedule changes.
+- A ledger in `draft` shows that the search has not started yet. A `paused` ledger still shows **Search paused**.
+- The project is licensed under Apache-2.0 from this version on.
+
+### Español
+
+- Los eventos de `history` pueden incluir `actor` opcional. Los registros sin él siguen siendo válidos. Sin migración, permisos nuevos ni cambios de horario.
+- Un registro en `draft` indica que la búsqueda aún no empieza. Un registro en `paused` sigue mostrando **Búsqueda en pausa**.
+- Desde esta versión el proyecto usa la licencia Apache-2.0.
+
 ## 1.4.0 · 2026-12-25
 
 - Share the repository link to start a real job search. The assistant asks only for missing essentials and starts once it knows the role and location. The fictional demo is available on request.

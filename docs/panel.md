@@ -28,7 +28,7 @@ Para pedirle a tu asistente que prepare el panel, usa el mensaje del inicio de e
 En una terminal del equipo local, desde una carpeta de proyectos, ejecuta lo siguiente.
 
 ```sh
-git clone --branch v1.4.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.5.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open

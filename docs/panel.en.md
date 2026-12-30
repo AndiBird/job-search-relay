@@ -28,7 +28,7 @@ To ask your assistant to prepare the dashboard, use the message at the start of 
 Run these commands in a local projects folder with Git and Node.js installed.
 
 ```sh
-git clone --branch v1.4.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --branch v1.5.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
