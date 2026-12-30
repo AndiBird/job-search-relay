@@ -62,7 +62,7 @@ To have your assistant prepare it, ask: “I want the private dashboard.” The 
 **Try the dashboard** with [Node.js](https://nodejs.org/) 22 or later and Git. This starts a 24-second simulation with fictional data.
 
 ```sh
-git clone --branch v1.5.0 --depth 1 https://github.com/AndiBird/job-search-relay.git
+git clone --depth 1 https://github.com/AndiBird/job-search-relay.git
 cd job-search-relay
 npm ci --ignore-scripts
 npm run dashboard -- --demo --open
