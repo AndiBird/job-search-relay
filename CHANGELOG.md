@@ -12,6 +12,7 @@ This release packages the changes merged after 1.4.0. It is the first tagged rel
 - The repository license is Apache-2.0. `LICENSE`, `NOTICE` and project notes now use that permissive open source license.
 - First use is clearer. The README and the demo say that searching needs an assistant that can open links and browse, and what happens otherwise. The first chat message says that signing in with existing accounts is optional. The offline download is marked as a computer option.
 - The demo works better on phones. Its label no longer says offline, the USD 2,600 tip stays visible, decisions come before criteria on narrow screens, switches and the slider have larger touch targets, and the Start dialog fits a 320 × 568 screen. The dialog links to the SKILL guide and the footer links to the repository.
+- When a listing page shows no status or date, or only a cached copy loads, the guide asks the assistant to mark the opening as not confirmed open, with the date it saw, and to prefer confirmed openings.
 
 ### Español
 
@@ -25,6 +26,7 @@ Esta versión reúne los cambios incorporados después de 1.4.0. Es la primera v
 - La licencia del repositorio es Apache-2.0. `LICENSE`, `NOTICE` y las notas del proyecto usan esa licencia permisiva de código abierto.
 - El primer uso es más claro. El README y la demo dicen que buscar requiere un asistente que pueda abrir enlaces y navegar, y qué pasa si no. El primer mensaje del chat aclara que iniciar sesión con cuentas existentes es opcional. La descarga sin conexión se presenta como opción para computadora.
 - La demo funciona mejor en el celular. La etiqueta ya no dice «sin conexión», la sugerencia de USD 2.600 sigue visible, en pantallas angostas las decisiones aparecen antes que los criterios, los interruptores y el control deslizante tienen áreas táctiles más grandes, y el diálogo Empezar cabe en 320 × 568. El diálogo enlaza la guía SKILL y el pie enlaza el repositorio.
+- Si la página de una vacante no muestra estado ni fecha, o solo carga una copia guardada, la guía pide marcarla como sin confirmar si sigue abierta, con la fecha de lo que se vio, y priorizar las confirmadas.
 
 ## 1.4.0 · 2026-12-25
 
