@@ -28,7 +28,7 @@ consúltame antes de crear cada cuenta. Tráeme hasta tres vacantes verificadas.
 No envíes candidaturas, no contactes a nadie ni publiques datos.
 ```
 
-Tu asistente te preguntará qué trabajo buscas y desde dónde puedes trabajar, y te traerá hasta tres vacantes verificadas. Si no puede abrir enlaces, adjunta [SKILL.es.md](SKILL.es.md) o pega su contenido. Puedes usar Dots, Grok Bot, Muse AI u otro asistente. El acceso depende de tus herramientas, permisos y las reglas del portal. El proyecto no tiene integración oficial con esos proveedores.
+Tu asistente te preguntará qué trabajo buscas y desde dónde puedes trabajar, y te traerá hasta tres vacantes verificadas. Para buscar vacantes, tu asistente necesita abrir enlaces y navegar por la web. Si solo puede leer texto, podrás pegarle ofertas para que las analice, pero no buscará por ti. Si no puede abrir enlaces, adjunta [SKILL.es.md](SKILL.es.md) o pega su contenido. Puedes usar Dots, Grok Bot, Muse AI u otro asistente. El acceso depende de tus herramientas, permisos y las reglas del portal. El proyecto no tiene integración oficial con esos proveedores.
 
 **Una autorización para iniciar sesión puede cubrir toda la búsqueda.** El agente puede elegir portales y entrar con tus cuentas dentro de los límites que fijes. Para cada cuenta nueva te explicará la oportunidad, los datos requeridos y la visibilidad. Mientras espera tu aprobación seguirá buscando en otras fuentes. Introduce contraseñas y códigos de verificación solo en el sitio oficial. Postularte requiere permiso aparte.
 
@@ -47,7 +47,7 @@ Son ejemplos ficticios del panel.
 
 Abre la [demo interactiva](https://andibird.github.io/job-search-relay/). Funciona en el navegador y usa solo datos ficticios. Sube el mínimo mensual de USD 2.000 a USD 2.600. Ahora hace falta verificar el salario de Lumen Sur. Pulsa **Empezar** para copiar un mensaje para tu asistente.
 
-Para usar la demo sin conexión, [descarga Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html) y abre el archivo guardado desde tu carpeta de descargas, por ejemplo con doble clic. Si el navegador muestra el código de la página en vez de la demo, guarda el archivo y abre esa copia guardada. El archivo sin conexión funciona sin red.
+En el celular, usa la demo interactiva de arriba. Para usar la demo sin conexión en una computadora, [descarga Job-Search-Relay.html](https://github.com/AndiBird/job-search-relay/raw/refs/heads/main/Job-Search-Relay.html) y abre el archivo guardado desde tu carpeta de descargas, por ejemplo con doble clic. Si el navegador muestra el código de la página en vez de la demo, guarda el archivo y abre esa copia guardada. El archivo sin conexión funciona sin red.
 
 ### 3. Panel local opcional
 
@@ -57,7 +57,7 @@ Para que tu asistente lo prepare, dile: «Quiero el panel privado». La [guía d
 
 ## Sigue tu búsqueda en español o inglés
 
-[![Panel local de Job Search Relay v1.2. Vera busca vacantes remotas, Atlas está disponible y una candidatura llegó a entrevista. Datos ficticios.](docs/panel.webp)](docs/panel.md)
+[![Panel local de Job Search Relay. Vera busca vacantes remotas, Atlas está disponible y una candidatura llegó a entrevista. Datos ficticios.](docs/panel.webp)](docs/panel.md)
 
 **Prueba el panel** con [Node.js](https://nodejs.org/) 22 o posterior y Git. Estos comandos inician una simulación de 24 segundos con datos ficticios.
 

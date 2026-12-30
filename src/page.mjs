@@ -1,6 +1,6 @@
 const el = id => document.getElementById(id);
 const words = {
-  start:['Empezar','Start'], sample:['Demo sin conexión · Datos ficticios','Offline demo · Fictional data'],
+  start:['Empezar','Start'], sample:['Demo · Datos ficticios','Demo · Sample data'],
   lead:['Seis avisos.','Six listings.'], sub:['Prueba los filtros con datos ficticios. Cuando quieras buscar de verdad, pulsa Empezar y copia el mensaje en tu asistente.','Try the filters with fictional data. When you want a real search, select Start and copy the message into your assistant.'],
   rules:['Criterios','Criteria'], reset:['Restablecer','Reset'], profile:['Analítica de datos o producto. Trabajo remoto desde Perú. Experiencia en SQL y tableros.','Data or product analytics. Remote from Peru. Experience with SQL and dashboards.'],
   floor:['Base bruta mínima al mes','Minimum monthly base, gross'],
@@ -10,7 +10,8 @@ const words = {
   footer:['Apache-2.0 · Cero envíos','Apache-2.0 · No applications sent'],
   shortlist:['Priorizar','Shortlist'], review:['Verificar','Check'], skip:['Descartar','Skip'], risk:['Riesgo','Risk'],
   hold:['No reenviar','Do not retry'], duplicate:['Duplicada','Duplicate'],
-  title:['Empieza con tu asistente','Start with your assistant'], intro:['Copia el mensaje en tu chat habitual. Si tu agente no puede leer el enlace, adjunta el archivo SKILL.es.md del proyecto. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. If your assistant cannot read the link, attach SKILL.md from the project. Sample criteria stay in this demo.'],
+  title:['Empieza con tu asistente','Start with your assistant'], intro:['Copia el mensaje en tu chat habitual. Para buscar vacantes, tu asistente debe poder abrir enlaces y navegar; si no, podrás pegarle ofertas para que las analice. Si no puede leer el enlace, adjunta el archivo SKILL.es.md. Los criterios ficticios se quedan en esta demo.','Paste this into your regular chat. To search for openings, your assistant must be able to open links and browse; otherwise you can paste listings for it to analyze. If it cannot read the link, attach SKILL.md. Sample criteria stay in this demo.'],
+  skillfile:['Abrir SKILL.es.md','Open SKILL.md'], repo:['Repositorio en GitHub','Repository on GitHub'],
   mode:['Objetivo inicial','First goal'], demo:['Probar seis avisos ficticios','Try six fictional listings'],
   find:['Encontrar oportunidades','Find opportunities'],draft:['Preparar mi candidatura','Prepare my application'],prompt:['Mensaje para tu agente','Message for your assistant'],
   copy:['Copiar mensaje','Copy message'],copied:['Mensaje copiado','Copied'],manual:['Texto seleccionado. Usa Copiar en tu dispositivo.','Text selected. Use Copy on your device.'],close:['Cerrar','Close'],
@@ -112,6 +113,7 @@ function language(n) {
   document.querySelectorAll('[data-t]').forEach(node=>{node.textContent=t(node.dataset.t);});
   for (const id of ['es','en']) el(id).setAttribute('aria-pressed',String(id===document.documentElement.lang));
   el('close').setAttribute('aria-label',t('close'));
+  el('skill-link').href = 'https://github.com/AndiBird/job-search-relay/blob/main/' + pick('SKILL.es.md','SKILL.md');
   promptText();
   render();
 }

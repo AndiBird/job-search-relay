@@ -10,6 +10,8 @@ Changes merged after 1.4.0. No version tag yet.
 - Claude Code can load this repository as a plugin from `.claude-plugin/plugin.json`. Root `SKILL.md` remains the single skill source. Compatible-agent notes document `npx skills add AndiBird/job-search-relay` and `openclaw skills install git:AndiBird/job-search-relay@main`. Hermes Agent uses the raw Markdown URL of `SKILL.md` or `SKILL.es.md` and installs that single file. Keep `LICENSE` and `NOTICE` if you distribute copies.
 - Application `history` events may include optional `actor` (`{ from, to, at, evidence, actor? }`). Records without `actor` stay valid. A provided `actor` must be a non-empty string. History remains append-only: earlier events keep their original fields. Ledger and developer docs in both languages describe the field. Existing ledgers need no migration, new permissions or schedule changes.
 - The repository license is Apache-2.0. `LICENSE`, `NOTICE` and project notes now use that permissive open source license.
+- First use is clearer. The README and the demo say that searching needs an assistant that can open links and browse, and what happens otherwise. The first chat message says that signing in with existing accounts is optional. The offline download is marked as a computer option.
+- The demo works better on phones. Its label no longer says offline, the USD 2,600 tip stays visible, decisions come before criteria on narrow screens, switches and the slider have larger touch targets, and the Start dialog fits a 320 × 568 screen. The dialog links to the SKILL guide and the footer links to the repository.
 
 ### Español
 
@@ -21,6 +23,8 @@ Cambios incorporados después de 1.4.0. Aún no hay etiqueta de versión.
 - Claude Code puede cargar este repositorio como plugin desde `.claude-plugin/plugin.json`. `SKILL.md` en la raíz sigue siendo la única fuente de la guía. Las notas de instalación documentan `npx skills add AndiBird/job-search-relay` y `openclaw skills install git:AndiBird/job-search-relay@main`. Hermes Agent usa la URL raw en Markdown de `SKILL.md` o `SKILL.es.md` e instala ese único archivo. Conserva `LICENSE` y `NOTICE` si distribuyes copias.
 - Los eventos de `history` pueden incluir `actor` opcional (`{ from, to, at, evidence, actor? }`). Los registros sin `actor` siguen siendo válidos. Si se indica, `actor` debe ser un texto no vacío. El historial sigue siendo de solo anexado: los eventos anteriores conservan sus campos originales. Las guías del registro y de desarrollo en ambos idiomas describen el campo. Los registros existentes no requieren migración, permisos nuevos ni cambios de horario.
 - La licencia del repositorio es Apache-2.0. `LICENSE`, `NOTICE` y las notas del proyecto usan esa licencia permisiva de código abierto.
+- El primer uso es más claro. El README y la demo dicen que buscar requiere un asistente que pueda abrir enlaces y navegar, y qué pasa si no. El primer mensaje del chat aclara que iniciar sesión con cuentas existentes es opcional. La descarga sin conexión se presenta como opción para computadora.
+- La demo funciona mejor en el celular. La etiqueta ya no dice «sin conexión», la sugerencia de USD 2.600 sigue visible, en pantallas angostas las decisiones aparecen antes que los criterios, los interruptores y el control deslizante tienen áreas táctiles más grandes, y el diálogo Empezar cabe en 320 × 568. El diálogo enlaza la guía SKILL y el pie enlaza el repositorio.
 
 ## 1.4.0 · 2026-12-25
 

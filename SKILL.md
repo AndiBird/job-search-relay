@@ -21,7 +21,7 @@ For a demo, use only section 2. Honor requests for explanation or development wi
 
 **Start here for a bare link or “help me find a job.”** This guide is enough for a new search. Use authorized context. Ask up to three questions about missing essentials in one short message. Skip the project summary, capability list and mode selection.
 
-> I'll check job boards and employers' own sites. What work are you looking for and where can you work? What experience do you have and what are your deal breakers? May I sign in with your existing accounts on relevant job sites for this search? I'll ask before creating each account.
+> I'll check job boards and employers' own sites. What work are you looking for and where can you work? What experience do you have and what are your deal breakers? May I sign in with your existing accounts on relevant job sites for this search? If not, I'll use open sources. I'll ask before creating each account.
 
 **Once you know the role or field and location, search in the same turn.** Start immediately if you have both. If the person doesn't know the job title, try titles supported by their experience. Use `research` for a new search without requiring a résumé, salary target, validated profile, ledger, dashboard or additional confirmation. If you can sign in but lack permission, ask once and check open sources in the meantime. If you cannot sign in, use the sources you can access. If you can only read text, say so in one sentence and ask for listings to analyze.
 
