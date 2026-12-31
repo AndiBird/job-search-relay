@@ -14,6 +14,7 @@ This release packages the changes merged after 1.4.0. It is the first tagged rel
 - The demo works better on phones. Its label no longer says offline, the USD 2,600 tip stays visible, decisions come before criteria on narrow screens, switches and the slider have larger touch targets, and the Start dialog fits a 320 × 568 screen. The dialog links to the SKILL guide and the footer links to the repository.
 - When a listing page shows no status or date, or only a cached copy loads, the guide asks the assistant to mark the opening as not confirmed open, with the date it saw, and to prefer confirmed openings.
 - When a job board won't let the assistant read a listing, the guide asks it to look for the same opening on the employer's careers page or hiring platform before dropping it.
+- The Hermes note in both READMEs explains that only Hermes 0.19.0 blocks the install over the `AGENTS.md` mention, and that Hermes 1.0 and later score it as informational.
 
 ### Español
 
